@@ -3804,3 +3804,5056 @@ const CARDS = [
   }
 ];
     CARDS.push(...EXPANSION_PACK_V23);
+
+
+    const EXPANSION_PACK_V24 = [
+  {
+    "id": "tamagotchi",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "电子宠",
+    "year": 1996,
+    "name": {
+      "zh": "拓麻歌子电子宠物",
+      "en": "Tamagotchi Digital Pet"
+    },
+    "desc": {
+      "zh": "挂在钥匙扣上的蛋形像素掌机，上课不敢掏出来喂饭，下课一看已经在屏幕里升天了。",
+      "en": "Keychain egg pet you couldn't feed during class—returned at recess to find an angel."
+    },
+    "flavor": {
+      "zh": "“老师，我真不是在玩游戏，我的电子鸡快饿死了！”",
+      "en": "\"Teacher, I swear it's an emergency—my pixel chicken is starving!\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1996 年时代切片），【定时投喂】元老蜡封",
+      "en": "SR tier (1996 cultural relic) · [Feeding Alarm] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【定时投喂】元老蜡封：每隔 2 小时提醒你上线签到，绝不允许电子宠物挨饿。",
+      "en": "[Feeding Alarm] Veteran Seal: Beeps loudly during quiet meetings demanding immediate snacks."
+    },
+    "lore": {
+      "zh": "1996 年万代推出的全球现象级电子宠物，累计销量超 9000 万台，开创了赛博养宠时代。",
+      "en": "Bandai's 1996 pocket pet sensation selling 90M+ units and pioneering virtual companionship."
+    },
+    "synergy": {
+      "zh": "最佳拍档：上课偷玩 · 天敌：忘记清理便便",
+      "en": "Partner: Desk Hiding · Counter: Forgetting to Clean"
+    }
+  },
+  {
+    "id": "psp_1000",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "PSP",
+    "year": 2004,
+    "name": {
+      "zh": "索尼 PSP-1000 掌机",
+      "en": "Sony PSP-1000"
+    },
+    "desc": {
+      "zh": "2004 年把家用机级 3D 画质塞进钢琴烤漆掌机的科幻神物，玩《怪物猎人》练出人类专属“C 手”。",
+      "en": "Packed console-grade 3D into glossy black plastic in 2004 and invented the Monster Hunter 'claw grip.'"
+    },
+    "flavor": {
+      "zh": "“左手食指按方向键，拇指推摇杆——这是猎人的勋章。”",
+      "en": "\"Left index on D-pad, thumb on nub—the sacred Monster Hunter claw.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2004 年时代切片），【猎人 C 手】操作上限突破人体工学极限，爬塔连击气势 +15。",
+      "en": "SSR tier (2004 cultural relic) · [Claw Grip Mastery] Breaks ergonomic limits for superior multi-tasking precision."
+    },
+    "trait": {
+      "zh": "【猎人 C 手】操作上限突破人体工学极限，爬塔连击气势 +15。",
+      "en": "[Claw Grip Mastery] Breaks ergonomic limits for superior multi-tasking precision."
+    },
+    "lore": {
+      "zh": "2004 年索尼初代掌机，不仅能打怪猎战神，还能看 MP4 电影与小说，堪称一代人的赛博瑞士军刀。",
+      "en": "Sony's 2004 handheld powerhouse—part gaming console, part MP4 theater, pure 2000s luxury."
+    },
+    "synergy": {
+      "zh": "最佳拍档：记忆棒转接卡 · 天敌：摇杆漂移",
+      "en": "Partner: Memory Stick Pro Duo · Counter: Analog Nub Drift"
+    }
+  },
+  {
+    "id": "flash_player",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "FLASH",
+    "year": 1996,
+    "name": {
+      "zh": "Adobe Flash 小游戏时代",
+      "en": "Adobe Flash Player"
+    },
+    "desc": {
+      "zh": "4399、7k7k 与 Newgrounds 的黄金心脏：《狂扁小朋友》《死神 VS 火影》《森林冰火人》的共同故乡。",
+      "en": "The golden engine behind Newgrounds and 4399—home to Stickman fights and Fireboy & Watergirl."
+    },
+    "flavor": {
+      "zh": "“2020 年底那个灰色拼图图标，带走了整个童年。”",
+      "en": "\"When the gray puzzle-piece icon appeared in 2020, an era ended.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1996 年时代切片），【双人同屏】元老蜡封",
+      "en": "SR tier (1996 cultural relic) · [Shared Keyboard] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【双人同屏】元老蜡封：一个键盘挤下两个人，WASD 与方向键并肩作战。",
+      "en": "[Shared Keyboard] Veteran Seal: Fits two players onto one keyboard—WASD + Arrow Keys."
+    },
+    "lore": {
+      "zh": "1996 至 2020 年统治网页动画与小游戏四分之一世纪的传奇插件，孕育了无数独立开发者。",
+      "en": "Ruled web animation and browser games from 1996 to 2020, launching countless indie creators."
+    },
+    "synergy": {
+      "zh": "最佳拍档：微机室 45 分钟 · 天敌：浏览器停止支持",
+      "en": "Partner: 45-Min Computer Lab · Counter: EOL Deprecation"
+    }
+  },
+  {
+    "id": "dvd_logo",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "DVD",
+    "year": 2001,
+    "name": {
+      "zh": "弹跳撞角 DVD 屏保",
+      "en": "Bouncing DVD Logo"
+    },
+    "desc": {
+      "zh": "全屋人停止聊天、屏住呼吸只为等那个彩色 DVD 标志精准完美撞进屏幕角落的神秘魔力。",
+      "en": "Silences entire rooms as everyone holds their breath waiting for it to hit the exact corner."
+    },
+    "flavor": {
+      "zh": "“差一像素！！刚才绝对擦到角落了，我发誓我看见了！”",
+      "en": "\"IT HIT THE CORNER! Don't tell me it didn't—I saw it!\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2001 年时代切片），【完美撞角】二创 98",
+      "en": "SR tier (2001 cultural relic) · [Corner Hit] 98 Remix"
+    },
+    "trait": {
+      "zh": "【完美撞角】二创 98：一旦精准命中角落，全员爆发欢呼并获得双倍欧气。",
+      "en": "[Corner Hit] 98 Remix: Hitting the exact corner triggers room-wide euphoria."
+    },
+    "lore": {
+      "zh": "2000 年代 DVD 播放器自带屏保，在美剧《办公室》名场面加持下成为全球最解压的等待仪式。",
+      "en": "2000s DVD screensaver immortalized by The Office as humanity's purest collective suspense."
+    },
+    "synergy": {
+      "zh": "最佳拍档：CRT 电视机 · 天敌：差两像素擦边弹走",
+      "en": "Partner: Living Room TV · Counter: Missing by 2 Pixels"
+    }
+  },
+  {
+    "id": "ms_paint",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "画图",
+    "year": 1985,
+    "name": {
+      "zh": "Windows 经典画图板",
+      "en": "Classic MS Paint"
+    },
+    "desc": {
+      "zh": "1985 年起预装在每台电脑里的简陋画板，却用鼠标抖动线条画出了半壁互联网暴走漫画江山。",
+      "en": "Preinstalled since 1985—wobbly mouse lines that birthed half of internet meme history."
+    },
+    "flavor": {
+      "zh": "“没有图层，没有压感，全靠 Ctrl+Z 和一颗抽象的心。”",
+      "en": "\"No layers, no stylus—just a mouse and pure chaotic vision.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 101,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1985 年时代切片），【灵魂鼠绘】二创 101 EX",
+      "en": "R tier (1985 cultural relic) · [Wobbly Genius] 101 EX Remix"
+    },
+    "trait": {
+      "zh": "【灵魂鼠绘】二创 101 EX：画风越潦草，表情包的传播力反而越强。",
+      "en": "[Wobbly Genius] 101 EX Remix: The cruder the mouse sketch, the more viral the meme."
+    },
+    "lore": {
+      "zh": "微软随 Windows 1.0 推出的像素画板，是无数人接触数字创作与制作沙雕 P 图的起点。",
+      "en": "Shipped with Windows 1.0 in 1985; the humble birthplace of Rage Comics and DIY edits."
+    },
+    "synergy": {
+      "zh": "最佳拍档：油漆桶填充 · 天敌：没封口的线条漏色",
+      "en": "Partner: Paint Bucket · Counter: 1-Pixel Unclosed Gap"
+    }
+  },
+  {
+    "id": "minesweeper",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "💣",
+    "year": 1990,
+    "name": {
+      "zh": "Windows 经典扫雷",
+      "en": "Classic Minesweeper"
+    },
+    "desc": {
+      "zh": "小时候靠乱点碰运气、长大后看懂数字逻辑，最后却依然死在只剩两格 50/50 盲猜上的神作。",
+      "en": "Random clicking as a kid, pure logic as an adult—still loses to a brutal 50/50 guess at the end."
+    },
+    "flavor": {
+      "zh": "“最后两个格子二选一，这根本不是逻辑游戏，这是抽卡！”",
+      "en": "\"Down to the final two tiles—a pure 50/50 coin flip.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1990 年时代切片），【50/50 终极猜雷】元老蜡封",
+      "en": "SR tier (1990 cultural relic) · [Final 50/50] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【50/50 终极猜雷】元老蜡封：将一切复杂局势简化成一场心跳加速的二选一。",
+      "en": "[Final 50/50] Veteran Seal: Reduces any complex match to a heart-stopping coin toss."
+    },
+    "lore": {
+      "zh": "1990 年随 Windows 娱乐包问世，原本用来训练用户练习鼠标左右键点击，意外风靡全球三十年。",
+      "en": "Bundled in 1990 to teach left/right mouse clicking, accidentally becoming a timeless puzzle classic."
+    },
+    "synergy": {
+      "zh": "最佳拍档：大眼回形针 Clippy · 天敌：最后一步猜错",
+      "en": "Partner: Solitaire · Counter: Unlucky 50/50 Guess"
+    }
+  },
+  {
+    "id": "solitaire_win",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "♠A",
+    "year": 1990,
+    "name": {
+      "zh": "纸牌通关瀑布特效",
+      "en": "Solitaire Winning Cascade"
+    },
+    "desc": {
+      "zh": "打通 Windows 纸牌后，扑克牌从右上角一叠叠跳出来拖着残影弹满全屏的顶级多巴胺盛宴。",
+      "en": "Victory cards bouncing in glorious trailing arcs across the green felt desktop."
+    },
+    "flavor": {
+      "zh": "“赢牌只是过程，看卡片弹满全屏才是真正目的。”",
+      "en": "\"Winning was just the warmup—the bouncing trail is pure bliss.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1990 年时代切片），【残影瀑布】元老蜡封",
+      "en": "SR tier (1990 cultural relic) · [Victory Cascade] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【残影瀑布】元老蜡封：获胜瞬间全屏弹射扑克残影，爽感拉满。",
+      "en": "[Victory Cascade] Veteran Seal: Launches celebratory bouncing card trails across the screen."
+    },
+    "lore": {
+      "zh": "1990 年由实习生 Wes Cherry 编写的 Windows 纸牌，其通关弹跳动画成为 UI 爽感教科书。",
+      "en": "Coded by Microsoft intern Wes Cherry in 1990; its bouncing card finale remains peak UI joy."
+    },
+    "synergy": {
+      "zh": "最佳拍档：经典扫雷 · 天敌：点错一牌死局",
+      "en": "Partner: Minesweeper · Counter: Unwinnable Deal"
+    }
+  },
+  {
+    "id": "pinball_3d",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "PINBALL",
+    "year": 1995,
+    "name": {
+      "zh": "三维弹球 · 太空军校生",
+      "en": "3D Pinball Space Cadet"
+    },
+    "desc": {
+      "zh": "Windows XP 断网时的救世主！敲击 Z 和 / 键把银色钢珠弹进虫洞，音效至今刻在 DNA 里。",
+      "en": "Windows XP's offline savior—mashing Z and / to launch steel balls into hyperspace."
+    },
+    "flavor": {
+      "zh": "“只要家里断网，全世界的电脑都会同时响起太空弹球。”",
+      "en": "\"The moment Wi-Fi dropped, every XP machine booted Space Cadet.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1995 年时代切片），【断网战神】元老蜡封",
+      "en": "SSR tier (1995 cultural relic) · [Offline Champion] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【断网战神】元老蜡封：在完全离线单机环境下触发双倍愉悦加成。",
+      "en": "[Offline Champion] Veteran Seal: Gains bonus joy whenever playing completely offline."
+    },
+    "lore": {
+      "zh": "1995 年 Maxis 打造的经典桌台试玩版，随 Windows 95/XP 装进数亿台电脑，成为断网标配。",
+      "en": "Maxis's 1995 Space Cadet table bundled with Windows XP, saving billions from offline boredom."
+    },
+    "synergy": {
+      "zh": "最佳拍档：Windows XP 蓝天草原 · 天敌：晃桌 TILT 锁死",
+      "en": "Partner: WinXP Bliss · Counter: TILT Lockout"
+    }
+  },
+  {
+    "id": "chrome_dino",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🦖",
+    "year": 2014,
+    "name": {
+      "zh": "Chrome 断网小恐龙",
+      "en": "Chrome Offline Dino"
+    },
+    "desc": {
+      "zh": "浏览器显示“未连接到互联网”时按下空格键立刻起跑的 8-bit 霸王龙，越跑越快甚至切黑夜模式。",
+      "en": "Hit Spacebar on 'No Internet' to leap over pixel cacti until the sky flips to night mode."
+    },
+    "flavor": {
+      "zh": "“网络恢复刷新页面的那一秒，我正好要破纪录了！”",
+      "en": "\"Wi-Fi reconnected right as I was about to beat my high score!\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "real",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2014 年时代切片），【断网起跑】二创 96",
+      "en": "SR tier (2014 cultural relic) · [No-WiFi Sprint] 96 Remix"
+    },
+    "trait": {
+      "zh": "【断网起跑】二创 96：无视网络波动，离线状态越久奔跑速度越快。",
+      "en": "[No-WiFi Sprint] 96 Remix: Runs faster the longer you stay blissfully disconnected."
+    },
+    "lore": {
+      "zh": "2014 年由 Chrome 团队设计的彩蛋小游戏，把最烦人的断网瞬间变成了全球最普及的跑酷。",
+      "en": "Created by Google Chrome designers in 2014, turning frustrating outages into an iconic runner."
+    },
+    "synergy": {
+      "zh": "最佳拍档：三维弹球 · 天敌：刚破纪录网突然好了",
+      "en": "Partner: 3D Pinball · Counter: Sudden Wi-Fi Reconnect"
+    }
+  },
+  {
+    "id": "vhs_tape",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "VHS",
+    "year": 1982,
+    "name": {
+      "zh": "录像带与雪花屏",
+      "en": "VHS Cassette & Static"
+    },
+    "desc": {
+      "zh": "黑色厚重塑料盒子里卷着棕色磁带，快进时画面满是横条雪花，看完还得礼貌倒带再还回租碟店。",
+      "en": "Chunky black tape with tracking lines—'Be Kind, Rewind' before returning to the rental store."
+    },
+    "flavor": {
+      "zh": "“租来的奥特曼录像带忘倒带，老板要扣两块钱押金。”",
+      "en": "\"Forgot to rewind the rental tape—that's a $2 late fee.\""
+    },
+    "popVal": 86,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1982 年时代切片），【模拟滤镜】元老蜡封",
+      "en": "R tier (1982 cultural relic) · [Analog Tracking] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【模拟滤镜】元老蜡封：为全场画面套上复古扫描线与微弱磁带噪点质感。",
+      "en": "[Analog Tracking] Veteran Seal: Wraps the arena in cozy VHS scanlines and tape warmth."
+    },
+    "lore": {
+      "zh": "80–90 年代家庭影视核心媒介，其独特的色差与雪花噪点如今成了蒸汽波与复古恐怖片最爱美学。",
+      "en": "80s–90s home-video standard whose tracking artifacts now define Vaporwave and analog horror."
+    },
+    "synergy": {
+      "zh": "最佳拍档：CRT 大屁股电视 · 天敌：磁头卡带绞断",
+      "en": "Partner: CRT TV · Counter: VCR Eating the Tape"
+    }
+  },
+  {
+    "id": "gba_sp",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "SP",
+    "year": 2003,
+    "name": {
+      "zh": "翻盖背光 GBA SP",
+      "en": "Game Boy Advance SP"
+    },
+    "desc": {
+      "zh": "2003 年终于自带前光/背光和翻盖保护壳的神级掌机，彻底解放了全球在被窝里打手电的少年。",
+      "en": "2003 clamshell handheld with a built-in frontlight—finally freeing kids from under-blanket flashlights."
+    },
+    "flavor": {
+      "zh": "“咔哒一声合上盖子塞进兜里，家长查房零破绽。”",
+      "en": "\"Snap it shut in 0.1s and slip under the pillow—zero trace.\""
+    },
+    "popVal": 91,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 84,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 SR（2003 年时代切片），【翻盖隐匿】清脆合盖瞬间进入休眠状态，保住进度毫发无损。",
+      "en": "SR tier (2003 cultural relic) · [Clamshell Stealth] Snaps shut cleanly, preserving your save state in total silence."
+    },
+    "trait": {
+      "zh": "【翻盖隐匿】清脆合盖瞬间进入休眠状态，保住进度毫发无损。",
+      "en": "[Clamshell Stealth] Snaps shut cleanly, preserving your save state in total silence."
+    },
+    "lore": {
+      "zh": "任天堂 2003 年推出的经典翻盖掌机，至今仍是掌机工业设计与便携美学的标杆之一。",
+      "en": "Nintendo's 2003 clamshell classic—still a benchmark for pocketable handheld design."
+    },
+    "synergy": {
+      "zh": "最佳拍档：宝可梦绿宝石 · 天敌：充电口接触不良",
+      "en": "Partner: Pokemon Emerald · Counter: Missing Charger"
+    }
+  },
+  {
+    "id": "usb_superposition",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "USB-A",
+    "year": 1996,
+    "name": {
+      "zh": "USB-A 三次才能插对定律",
+      "en": "USB-A Superposition"
+    },
+    "desc": {
+      "zh": "违背经典物理学的量子接口：第一次插不进，翻面还是插不进，再翻回第一面居然丝滑插进去了。",
+      "en": "Defies classical physics: fails side A, fails side B, then slides smoothly into side A on try #3."
+    },
+    "flavor": {
+      "zh": "“USB-A 在被观测前，始终处于四维叠加态。”",
+      "en": "\"A USB-A plug exists in 4D quantum superposition until the 3rd attempt.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 97,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1996 年时代切片），【量子三插】元老蜡封 + 二创 97",
+      "en": "SR tier (1996 cultural relic) · [Quantum 3rd Try] 97 Remix"
+    },
+    "trait": {
+      "zh": "【量子三插】元老蜡封 + 二创 97：前两次攻击必定偏斜，第三次必定精准暴击。",
+      "en": "[Quantum 3rd Try] 97 Remix: First two attempts miss; the third slides in with critical precision."
+    },
+    "lore": {
+      "zh": "1996 年普及以来困扰全人类三十年的日常玄学，直到 Type-C 出现才终于终结这场量子魔咒。",
+      "en": "Baffled humanity since 1996 until USB-C finally broke the three-flip quantum curse."
+    },
+    "synergy": {
+      "zh": "最佳拍档：机箱背面盲插 · 天敌：Type-C 接口",
+      "en": "Partner: Blind Back-Panel Plug · Counter: USB-C"
+    }
+  },
+  {
+    "id": "nokia_brick_charger",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "细孔",
+    "year": 2001,
+    "name": {
+      "zh": "万能充与七彩跑马灯",
+      "en": "Universal Battery Charger"
+    },
+    "desc": {
+      "zh": "用两个金属弹片精准对准拆下来的手机电池触点，插上插座就开始红蓝绿闪烁的神奇塑料夹子。",
+      "en": "Clamped onto removable phone batteries with two tiny pins and blinked neon rainbow LEDs all night."
+    },
+    "flavor": {
+      "zh": "“红灯充不满，绿灯亮起，电池还能再战三天！”",
+      "en": "\"Align the two metal prongs, wait for the rainbow LED blink.\""
+    },
+    "popVal": 91,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 83,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2001 年时代切片），【七彩充能】夹住任意设备强行回满电量，附带夜店级蓝红跑马灯。",
+      "en": "N tier (2001 cultural relic) · [Neon Recharge] Clips onto any battery to restore 100% power with disco LED lights."
+    },
+    "trait": {
+      "zh": "【七彩充能】夹住任意设备强行回满电量，附带夜店级蓝红跑马灯。",
+      "en": "[Neon Recharge] Clips onto any battery to restore 100% power with disco LED lights."
+    },
+    "lore": {
+      "zh": "可拆卸电池时代的国民神器，一块电池装手机里用，另一块夹在万能充上轮换永不断电。",
+      "en": "Icon of the removable-battery era—swap batteries and never be tethered to a wall again."
+    },
+    "synergy": {
+      "zh": "最佳拍档：诺基亚 3310 · 天敌：一体机不可拆电池",
+      "en": "Partner: Spare Battery · Counter: Sealed Unibody Phones"
+    }
+  },
+  {
+    "id": "icq_uhoh",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "OICQ",
+    "year": 1996,
+    "name": {
+      "zh": "QQ 滴滴滴上线咳嗽声",
+      "en": "Classic QQ 'Beep-Beep' & Cough"
+    },
+    "desc": {
+      "zh": "2000 年代网吧此起彼伏的“滴滴滴滴”消息提示音，以及好友上线时标志性的敲门与咳嗽声。",
+      "en": "The rapid-fire 'beep-beep-beep' message alert and knocking sound echoing across 2000s cybercafes."
+    },
+    "flavor": {
+      "zh": "“头像在任务栏疯狂闪动，青春的心跳加速了。”",
+      "en": "\"A flashing avatar in the taskbar—peak 2000s anticipation.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1996 年时代切片），【头像闪动】元老蜡封",
+      "en": "R tier (1996 cultural relic) · [Taskbar Flash] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【头像闪动】元老蜡封：在底部任务栏持续闪烁，强迫对手立刻点开查看。",
+      "en": "[Taskbar Flash] Veteran Seal: Blinks relentlessly until the target clicks to respond."
+    },
+    "lore": {
+      "zh": "OICQ/QQ 与 ICQ 共同塑造了第一代网民对即时通讯的听觉记忆，至今一响就能条件反射。",
+      "en": "Early IM audio cues that permanently wired a generation's Pavlovian notification reflex."
+    },
+    "synergy": {
+      "zh": "最佳拍档：QQ 挂级太阳 · 天敌：隐身对其可见",
+      "en": "Partner: QQ Sun · Counter: Invisible Status"
+    }
+  },
+  {
+    "id": "flash_drive_mp4",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "MP4",
+    "year": 2006,
+    "name": {
+      "zh": "按键砖头 MP4 播放器",
+      "en": "Brick-Screen MP4 Player"
+    },
+    "desc": {
+      "zh": "2.4 寸小屏幕却能塞进整部《火影忍者》3GP 视频和 200 本 txt 玄幻小说的宿舍夜读神器。",
+      "en": "2.4-inch screen packed with compressed anime episodes and 200 TXT novels for midnight reading."
+    },
+    "flavor": {
+      "zh": "“全宿舍围着两寸屏幕看 240p 电影，居然觉得超高清。”",
+      "en": "\"Four roommates crowded around a 2.4-inch 240p screen like IMAX.\""
+    },
+    "popVal": 86,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "real",
+    "rmxVal": 76,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 N（2006 年时代切片），【被窝影院】在熄灯后的宿舍里以最低亮度持续续航 6 小时。",
+      "en": "N tier (2006 cultural relic) · [Dorm Cinema] Runs 6 hours of 240p anime at minimum brightness after lights out."
+    },
+    "trait": {
+      "zh": "【被窝影院】在熄灯后的宿舍里以最低亮度持续续航 6 小时。",
+      "en": "[Dorm Cinema] Runs 6 hours of 240p anime at minimum brightness after lights out."
+    },
+    "lore": {
+      "zh": "智能手机普及前学生群体最宝贵的掌上娱乐终端，支持电子书、录音与视频全能播放。",
+      "en": "Pre-smartphone student treasure chest holding TXT novels, music, and tiny compressed videos."
+    },
+    "synergy": {
+      "zh": "最佳拍档：txt 电子书包 · 天敌：宿舍断电查寝",
+      "en": "Partner: TXT Novel Archive · Counter: Dorm Curfew"
+    }
+  },
+  {
+    "id": "plastic_stool",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "红凳",
+    "year": 1995,
+    "name": {
+      "zh": "大排档红色叠叠塑料凳",
+      "en": "Red Stackable Plastic Stool"
+    },
+    "desc": {
+      "zh": "中间带一个圆形抠手洞的红色注塑方凳，平时在夜市撸串坐着，关键时刻还能当“防身神器”和搬家道具。",
+      "en": "The iconic red plastic street-food stool with a center finger hole—indestructible urban furniture."
+    },
+    "flavor": {
+      "zh": "“坐过它的人，都吃过凌晨两点最香的炒粉和烧烤。”",
+      "en": "\"Seat of champions at every 2 AM street-food table.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 101,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1995 年时代切片），【十凳叠加】写实 101 EX",
+      "en": "R tier (1995 cultural relic) · [10-Stack Stool] 101 EX Realism"
+    },
+    "trait": {
+      "zh": "【十凳叠加】写实 101 EX：最多叠十把不占地方，且自带江湖烟火气防御。",
+      "en": "[10-Stack Stool] 101 EX Realism: Stacks infinitely and radiates 2 AM street-food resilience."
+    },
+    "lore": {
+      "zh": "东亚与东南亚街头大排档的绝对主角，连《鬼泣》维吉尔模组都被玩家把王座换成了塑料椅。",
+      "en": "Ubiquitous street-food icon whose plastic-chair cousin even became Vergil's modded throne."
+    },
+    "synergy": {
+      "zh": "最佳拍档：冰镇啤酒 · 天敌：一条腿劈叉",
+      "en": "Partner: 2 AM BBQ · Counter: Splayed Plastic Legs"
+    }
+  },
+  {
+    "id": "vergil_chair",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "CHAIR",
+    "year": 2020,
+    "name": {
+      "zh": "维吉尔的塑料王座",
+      "en": "Vergil's Plastic Chair"
+    },
+    "desc": {
+      "zh": "本该坐在魔界巨树王座上的冷酷剑圣，被 Mod 作者换成超市十块钱一把的白色户外塑料椅后彻底封神。",
+      "en": "The stoic demon-slaying swordsman perched majestically on a $5 white patio chair."
+    },
+    "flavor": {
+      "zh": "“风暴将至——但我这把塑料椅稳如泰山。”",
+      "en": "\"I AM THE STORM THAT IS APPROACHING — seated in $5 resin.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "dec",
+    "rmxVal": 103,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2020 年时代切片），【风暴稳坐】解构 98 + 二创 103 EX",
+      "en": "SSR tier (2020 cultural relic) · [Unmoved by the Storm] 103 EX Remix"
+    },
+    "trait": {
+      "zh": "【风暴稳坐】解构 98 + 二创 103 EX：任凭狂风暴雨吹拂，塑料椅与气场纹丝不动。",
+      "en": "[Unmoved by the Storm] 103 EX Remix: Stays utterly unbothered while hurricanes rage."
+    },
+    "lore": {
+      "zh": "2020 年《鬼泣 5》玩家制作的白色塑料椅 Mod，因极致的严肃与廉价反差成为游戏界神级热梗。",
+      "en": "2020 Devil May Cry 5 mod replacing a demon throne with a lawn chair—peak comedic contrast."
+    },
+    "synergy": {
+      "zh": "最佳拍档：大排档塑料凳 · 天敌：交抚养费",
+      "en": "Partner: Red Plastic Stool · Counter: Child Support"
+    }
+  },
+  {
+    "id": "captcha_bus",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🚦",
+    "year": 2015,
+    "name": {
+      "zh": "请选出所有包含红绿灯的图片",
+      "en": "Select All Traffic Lights"
+    },
+    "desc": {
+      "zh": "把你逼到怀疑自己究竟是不是机器人的九宫格考题：边缘多露出来 3 个像素的灯杆到底算不算红绿灯？",
+      "en": "Forces humans to question their own humanity: do those 3 pixels of pole count as a traffic light?"
+    },
+    "flavor": {
+      "zh": "“我明明是人类，为什么连错三次消防栓？！”",
+      "en": "\"I am literally human—why did I fail crosswalks three times?!\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2015 年时代切片），【图灵拷问】二创 95",
+      "en": "R tier (2015 cultural relic) · [Turing Trap] 95 Remix"
+    },
+    "trait": {
+      "zh": "【图灵拷问】二创 95：强制对手回答九宫格验证码，答错立刻刷新再考一轮。",
+      "en": "[Turing Trap] 95 Remix: Forces opponent to identify blurry bicycles before taking their turn."
+    },
+    "lore": {
+      "zh": "现代互联网人机验证日常折磨，成为“人工智能训练人类辨认红绿灯”的荒诞现代寓言。",
+      "en": "Daily web-browsing rite of passage turning humans into unpaid street-sign labelers."
+    },
+    "synergy": {
+      "zh": "最佳拍档：模糊消防栓 · 天敌：自动通过绿勾",
+      "en": "Partner: Blurry Crosswalks · Counter: Instant Green Check"
+    }
+  },
+  {
+    "id": "low_battery_1",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "1%",
+    "year": 2012,
+    "name": {
+      "zh": "手机最后 1% 电量奇迹",
+      "en": "The Immortal Last 1% Battery"
+    },
+    "desc": {
+      "zh": "从 100% 掉到 2% 只要半小时，但最后那坚挺的 1% 却能陪你聊完半小时微信再打完一局游戏。",
+      "en": "Drops from 50% to 2% in minutes, yet that heroic final 1% survives an entire boss fight."
+    },
+    "flavor": {
+      "zh": "“别急，我还有 1% 的战神电量！”",
+      "en": "\"Relax, this 1% has main-character plot armor.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2012 年时代切片），【残血锁血】血量跌至最后 1% 时触发锁血奇迹，撑过最关键的一回合。",
+      "en": "R tier (2012 cultural relic) · [1% Plot Armor] Refuses to shut down at critical HP until the match concludes."
+    },
+    "trait": {
+      "zh": "【残血锁血】血量跌至最后 1% 时触发锁血奇迹，撑过最关键的一回合。",
+      "en": "[1% Plot Armor] Refuses to shut down at critical HP until the match concludes."
+    },
+    "lore": {
+      "zh": "智能手机时代全人类共通的电池玄学，1% 的顽强续航早已超越了锂电池物理法则。",
+      "en": "Universal smartphone mystery where the final 1% outlasts the previous 20% combined."
+    },
+    "synergy": {
+      "zh": "最佳拍档：共享充电宝 · 天敌：冬天零下十度",
+      "en": "Partner: Power Bank · Counter: Freezing Winter Air"
+    }
+  },
+  {
+    "id": "rick_portal_gun",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "C-137",
+    "year": 2013,
+    "name": {
+      "zh": "跨维度绿光传送枪",
+      "en": "Interdimensional Portal Gun"
+    },
+    "desc": {
+      "zh": "装满绿色荧光液体的疯狂科学家道具，扣下扳机就能在任何墙面撕开直通平行宇宙的传送门。",
+      "en": "Glowing green sci-fi blaster tearing open portals to infinite bizarre parallel realities."
+    },
+    "flavor": {
+      "zh": "“走吧，进出只要二十分钟的轻松冒险！”",
+      "en": "\"In and out—20-minute adventure, I promise!\""
+    },
+    "popVal": 92,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2013 年时代切片），【20分钟冒险】二创 96",
+      "en": "SR tier (2013 cultural relic) · [20-Min Adventure] 96 Remix"
+    },
+    "trait": {
+      "zh": "【20分钟冒险】二创 96：开启平行宇宙通道，随机把敌方送往奇葩维度。",
+      "en": "[20-Min Adventure] 96 Remix: Opens a green vortex tossing rivals into chaotic timelines."
+    },
+    "lore": {
+      "zh": "2013 年动画《瑞克和莫蒂》标志性科幻道具，象征着脑洞大开的无限多元宇宙二创。",
+      "en": "Signature gadget of Rick and Morty (2013), fueling a decade of multiverse sci-fi memes."
+    },
+    "synergy": {
+      "zh": "最佳拍档：2016 时间线分叉点 · 天敌：传送液用光",
+      "en": "Partner: 2016 Timeline · Counter: Empty Portal Fluid"
+    }
+  },
+  {
+    "id": "ge_you_slouch",
+    "pool": "zh",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "葛优躺",
+    "year": 1993,
+    "name": {
+      "zh": "葛优躺 · 沙发灵魂融合",
+      "en": "Ge You Slouch"
+    },
+    "desc": {
+      "zh": "1993 年《我爱我家》里纪春生穿着碎花 T 恤滑进碎花沙发的传世名画，2016 年彻底统治全网。",
+      "en": "1993 sitcom frame of Ge You melting horizontally into a floral sofa—eternal weekend mood."
+    },
+    "flavor": {
+      "zh": "“什么都不想干，只想顺着沙发滑到地心。”",
+      "en": "\"Gravity has won. I am now structurally part of this sofa.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 105,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1993 年时代切片），【脊椎消失术】元老蜡封 + 二创 105 EX",
+      "en": "SSR tier (1993 cultural relic) · [Liquid Spine] Veteran Seal + 105 EX Remix"
+    },
+    "trait": {
+      "zh": "【脊椎消失术】元老蜡封 + 二创 105 EX：彻底融化在沙发里，免疫一切起身干活指令。",
+      "en": "[Liquid Spine] Veteran Seal + 105 EX Remix: Melts into the couch, immune to all chores."
+    },
+    "lore": {
+      "zh": "1993 年情景喜剧《我爱我家》经典剧照，2016 年爆火后成为中文互联网“颓废舒适美学”巅峰。",
+      "en": "1993 classic sitcom still that exploded in 2016 as China's definitive emblem of cozy laziness."
+    },
+    "synergy": {
+      "zh": "最佳拍档：摆烂咸鱼 · 天敌：腰椎间盘警告",
+      "en": "Partner: Salted Fish · Counter: Posture Reminder"
+    }
+  },
+  {
+    "id": "hei_ren_wenhao",
+    "pool": "zh",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "???",
+    "year": 2015,
+    "name": {
+      "zh": "尼克杨黑人问号脸",
+      "en": "Confused Nick Young (???)"
+    },
+    "desc": {
+      "zh": "NBA 球星尼克·杨听到母亲吐槽时一脸难以置信的定格瞬间，配上漂浮问号成为全球困惑天花板。",
+      "en": "NBA star Nick Young's iconic look of utter bewilderment ringed with floating question marks."
+    },
+    "flavor": {
+      "zh": "“？？？你刚才说啥？我每个字都听懂了，连起来完全不懂。”",
+      "en": "\"??? I understood every single word individually, yet zero of that sentence.\""
+    },
+    "popVal": 99,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 107,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2015 年时代切片），【满头问号】二创 107 EX",
+      "en": "SR tier (2015 cultural relic) · [Floating ???] 107 EX Remix"
+    },
+    "trait": {
+      "zh": "【满头问号】二创 107 EX：面对对手离谱操作自动弹出六个问号，打乱对方节奏。",
+      "en": "[Floating ???] 107 EX Remix: Spawns six question marks that baffle overly complex combos."
+    },
+    "lore": {
+      "zh": "2015 年纪录片片段截图，跨越中美互联网成为表达“大为震撼与彻底懵圈”的第一反应图。",
+      "en": "2015 documentary clip uniting global chats as the #1 expression of pure confusion."
+    },
+    "synergy": {
+      "zh": "最佳拍档：你礼貌吗 · 天敌：逻辑极其清晰的人",
+      "en": "Partner: Is That Polite · Counter: Crystal-Clear Logic"
+    }
+  },
+  {
+    "id": "xiao_ma_ge",
+    "pool": "zh",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "发哥",
+    "year": 1986,
+    "name": {
+      "zh": "小马哥钞票点烟",
+      "en": "Mark Lee Burning Cash"
+    },
+    "desc": {
+      "zh": "1986 年《英雄本色》里周润发戴着墨镜用美钞点燃香烟的潇洒镜头，港片黄金时代的气场图腾。",
+      "en": "Chow Yun-fat's iconic 1986 Hong Kong cinema swagger—lighting up with pure cinematic cool."
+    },
+    "flavor": {
+      "zh": "“我等了三年，就是要等一个机会，把这张 UR 抽出来！”",
+      "en": "\"I waited three years for one shot—to pull this exact UR.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 92,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1986 年时代切片），【港片气场】元老蜡封",
+      "en": "SR tier (1986 cultural relic) · [Golden Cinema Aura] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【港片气场】元老蜡封：墨镜一戴谁也不爱，全队潇洒值与暴击气场拉满。",
+      "en": "[Golden Cinema Aura] Veteran Seal: Sunglasses on—team swagger hits maximum."
+    },
+    "lore": {
+      "zh": "吴宇森 1986 年经典动作片名场面，成为华语影视与表情包里“霸气翻盘”的永恒象征。",
+      "en": "John Woo's 1986 classic still—forever the benchmark for cinematic cool and comebacks."
+    },
+    "synergy": {
+      "zh": "最佳拍档：张学友熊猫头 · 天敌：兜里余额不足",
+      "en": "Partner: Panda Head · Counter: Empty Wallet"
+    }
+  },
+  {
+    "id": "ruhua_nose",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "如花",
+    "year": 1994,
+    "name": {
+      "zh": "周星驰宇宙 · 经典如花",
+      "en": "Stephen Chow's Ru Hua"
+    },
+    "desc": {
+      "zh": "回眸一笑百媚生，转过身来胡茬配挖鼻孔的反差名场面，无厘头喜剧美学的最高勋章。",
+      "en": "Graceful silhouette from behind, unforgettable mustache-and-smirk turnaround—peak slapstick."
+    },
+    "flavor": {
+      "zh": "“回眸一瞬间，整个江湖都安静了。”",
+      "en": "\"One slow-motion turnaround and the whole tavern goes silent.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 93,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1994 年时代切片），【惊天回眸】元老蜡封",
+      "en": "R tier (1994 cultural relic) · [Plot-Twist Turnaround] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【惊天回眸】元老蜡封：以极致视觉反差打断对手的深情独白。",
+      "en": "[Plot-Twist Turnaround] Veteran Seal: Shatters dramatic romance with peak slapstick."
+    },
+    "lore": {
+      "zh": "李健仁在周星驰多部 90 年代经典电影中塑造的传奇配角，成为华语喜剧反差萌代名词。",
+      "en": "Unforgettable 90s Hong Kong comedy cameo that defined deadpan visual-contrast humor."
+    },
+    "synergy": {
+      "zh": "最佳拍档：摆烂咸鱼 · 天敌：纯爱战神",
+      "en": "Partner: Salted Fish · Counter: Pure Love Warrior"
+    }
+  },
+  {
+    "id": "zhuge_scold",
+    "pool": "zh",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "从未见过",
+    "year": 1994,
+    "name": {
+      "zh": "诸葛亮骂王朗 · 鬼畜祖师爷",
+      "en": "Zhuge Liang Roasts Wang Lang"
+    },
+    "desc": {
+      "zh": "“我从未见过有如此厚颜无耻之人！”——1994 版《三国演义》唐国强名台词，B 站鬼畜区永恒太阳。",
+      "en": "'I have never seen a man so shameless!' — 1994 Three Kingdoms speech powering a decade of remixes."
+    },
+    "flavor": {
+      "zh": "“皓首匹夫！苍髯老贼！——鬼畜区十万 UP 主集体起立致敬。”",
+      "en": "\"A 1994 classical roast turned into ten thousand Bilibili rap battles.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 112,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1994 年时代切片），【舌战群儒】元老蜡封 + 二创 112 EX",
+      "en": "SSR tier (1994 cultural relic) · [Classical Roast] Veteran Seal + 112 EX Remix"
+    },
+    "trait": {
+      "zh": "【舌战群儒】元老蜡封 + 二创 112 EX：连续三轮押韵暴击，直接把对手说坠马。",
+      "en": "[Classical Roast] Veteran Seal + 112 EX Remix: Delivers a devastating rhythmic verbal combo."
+    },
+    "lore": {
+      "zh": "1994 年央视《三国演义》名场面，与“元首的愤怒”并称早期中文鬼畜区双璧。",
+      "en": "1994 CCTV Three Kingdoms scene—founding pillar of Chinese rhythmic video-remix culture."
+    },
+    "synergy": {
+      "zh": "最佳拍档：华强买瓜 · 天敌：真·理亏",
+      "en": "Partner: Huaqiang Melon · Counter: Being Wrong"
+    }
+  },
+  {
+    "id": "kunkun_tie",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "背带裤",
+    "year": 2018,
+    "name": {
+      "zh": "中分背带裤套装",
+      "en": "Center-Part & Suspenders"
+    },
+    "desc": {
+      "zh": "单看只是普通时尚单品，但只要“中分 + 灰白毛衣 + 黑色背带裤”三件套凑齐，全网秒懂。",
+      "en": "Ordinary fashion items alone—combine all three and the entire Chinese internet instantly smiles."
+    },
+    "flavor": {
+      "zh": "“这套皮肤一旦凑齐，脑子里已经开始自动打节拍了。”",
+      "en": "\"Equip all three pieces and phantom basketball beats start playing.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "dec",
+    "rmxVal": 104,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2018 年时代切片），【三件套羁绊】二创 104 EX",
+      "en": "R tier (2018 cultural relic) · [3-Piece Synergy] 104 EX Remix"
+    },
+    "trait": {
+      "zh": "【三件套羁绊】二创 104 EX：与《练习时长两年半》同时拥有时，触发鬼畜共鸣。",
+      "en": "[3-Piece Synergy] 104 EX Remix: Activates hidden remix resonance with 2.5-Year Trainee."
+    },
+    "lore": {
+      "zh": "中文互联网极简符号化识别的经典案例：无需文字，仅凭配色和剪影就能完成跨圈接头。",
+      "en": "Masterclass in minimalist meme iconography—recognizable purely by silhouette and palette."
+    },
+    "synergy": {
+      "zh": "最佳拍档：练习时长两年半 · 天敌：不懂梗的路人",
+      "en": "Partner: 2.5-Year Trainee · Counter: Out-of-the-Loop Folk"
+    }
+  },
+  {
+    "id": "chengdu_rap",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "迪士尼",
+    "year": 2024,
+    "name": {
+      "zh": "成都迪士尼打卡点",
+      "en": "Chengdu 'Disneyland' Spot"
+    },
+    "desc": {
+      "zh": "居民楼下普普通通的户外健身器材，因为一句魔性说唱歌词一夜变成全网年轻人排队朝圣的“迪士尼”。",
+      "en": "Ordinary neighborhood exercise gear turned overnight into a viral youth pilgrimage landmark."
+    },
+    "flavor": {
+      "zh": "“谢帝谢帝我要 diss 你——阿姨在楼上看得满头问号。”",
+      "en": "\"Ordinary park fitness bars suddenly hosting a 200-person queue.\""
+    },
+    "popVal": 90,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2024 年时代切片），【线下朝圣】二创 96",
+      "en": "R tier (2024 cultural relic) · [Instant Landmark] 96 Remix"
+    },
+    "trait": {
+      "zh": "【线下朝圣】二创 96：把平平无奇的角落瞬间变成全网打卡热点。",
+      "en": "[Instant Landmark] 96 Remix: Turns any mundane corner into a trending viral hotspot."
+    },
+    "lore": {
+      "zh": "2024 年春季现象级线下抽象打卡事件，展现了短视频时代造梗速度与现实互动的奇观。",
+      "en": "2024 viral offline pilgrimage showing how fast a rap hook can reshape a real city block."
+    },
+    "synergy": {
+      "zh": "最佳拍档：全场显眼包 · 天敌：小区物业大喇叭",
+      "en": "Partner: Scene-Stealer · Counter: Neighborhood Security"
+    }
+  },
+  {
+    "id": "city_not_city",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "CITY",
+    "year": 2024,
+    "name": {
+      "zh": "City 不 City 啊",
+      "en": "City or Not City?"
+    },
+    "desc": {
+      "zh": "外国博主用魔性中文语调询问“这里好 City 啊”，迅速演变成 2024 年形容时髦洋气的全网口头禅。",
+      "en": "Playful bilingual catchphrase asking if a vibe is 'City' (stylish/cool)—2024's top slang."
+    },
+    "flavor": {
+      "zh": "“撕 3D 铝箔卡包，这波到底 City 不 City 啊？好 City 啊！”",
+      "en": "\"Ripping 3D WebGL foil packs—City or not City? SO City!\""
+    },
+    "popVal": 92,
+    "popSide": "pop",
+    "decVal": 90,
+    "decSide": "dec",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2024 年时代切片），【时髦鉴定】一句话判定当前操作是否足够洋气，通过则全队魅力 +20。",
+      "en": "R tier (2024 cultural relic) · [Vibe Check] Certifies whether your play is stylish enough for a +20 charisma buff."
+    },
+    "trait": {
+      "zh": "【时髦鉴定】一句话判定当前操作是否足够洋气，通过则全队魅力 +20。",
+      "en": "[Vibe Check] Certifies whether your play is stylish enough for a +20 charisma buff."
+    },
+    "lore": {
+      "zh": "2024 年随 144 小时过境免签旅游热潮走红的中英混搭流行语，轻快魔性极易模仿。",
+      "en": "2024 viral bilingual travel catchphrase celebrating playful cross-cultural curiosity."
+    },
+    "synergy": {
+      "zh": "最佳拍档：双语切换按钮 · 天敌：太土的操作",
+      "en": "Partner: Bilingual Toggle · Counter: Boring Plays"
+    }
+  },
+  {
+    "id": "hard_control",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "硬控",
+    "year": 2024,
+    "name": {
+      "zh": "被硬控 30 秒",
+      "en": "Hard-CC'd for 30 Seconds"
+    },
+    "desc": {
+      "zh": "原本是 MOBA 游戏里的强控制技能术语，如今用来形容被一只小猫、一道美食或魔性视频死死钉在原地。",
+      "en": "MOBA crowd-control slang repurposed for being utterly hypnotized by a cat video or snack."
+    },
+    "flavor": {
+      "zh": "“本来只想拆一包就睡，结果被 3D 铝箔硬控到凌晨两点。”",
+      "en": "\"Planned to open one pack—got hard-CC'd by 3D foil until 2 AM.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 91,
+    "decSide": "dec",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2024 年时代切片），【绝对硬控】令目标原地停留 30 秒无法滑走，专注力锁定 100%。",
+      "en": "R tier (2024 cultural relic) · [Total Lockdown] Locks target's attention in place for 30 straight seconds."
+    },
+    "trait": {
+      "zh": "【绝对硬控】令目标原地停留 30 秒无法滑走，专注力锁定 100%。",
+      "en": "[Total Lockdown] Locks target's attention in place for 30 straight seconds."
+    },
+    "lore": {
+      "zh": "2024 年由游戏圈破圈进入全网日常的年度热词，精准描绘了现代人的注意力被瞬间俘获的体验。",
+      "en": "2024 gaming-to-mainstream slang capturing instant hypnotic fascination."
+    },
+    "synergy": {
+      "zh": "最佳拍档：电子榨菜 · 天敌：手机没电关机",
+      "en": "Partner: Digital Pickles · Counter: Dead Battery"
+    }
+  },
+  {
+    "id": "ban_wei",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "班味",
+    "year": 2024,
+    "name": {
+      "zh": "去班味急救包",
+      "en": "Office-Vibe Detox Kit"
+    },
+    "desc": {
+      "zh": "形容打工人素颜、疲惫眼神和帆布包自带的淡淡“上班气息”，唯有周五晚上与短途旅行能瞬间净化。",
+      "en": "The unmistakable tired aura of weekday office life—cured instantly by Friday 6 PM."
+    },
+    "flavor": {
+      "zh": "“周末去公园躺二十分钟，成功去除 80% 班味。”",
+      "en": "\"20 minutes on park grass—80% of weekday office aura cleansed.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2024 年时代切片），【公园二十分钟】在周末或摸鱼间隙触发净化，清除所有职场疲惫状态。",
+      "en": "R tier (2024 cultural relic) · [20-Min Park Effect] Cleanses weekday fatigue and restores weekend sparkle."
+    },
+    "trait": {
+      "zh": "【公园二十分钟】在周末或摸鱼间隙触发净化，清除所有职场疲惫状态。",
+      "en": "[20-Min Park Effect] Cleanses weekday fatigue and restores weekend sparkle."
+    },
+    "lore": {
+      "zh": "2024 年职场圈极具共鸣的自嘲热词，衍生出“公园 20 分钟效应”等温和治愈的生活方式讨论。",
+      "en": "2024 workplace cultural meme celebrating small, healing weekend escapes."
+    },
+    "synergy": {
+      "zh": "最佳拍档：续命冰美式 / 带薪摸鱼 · 天敌：周日晚上十点",
+      "en": "Partner: Paid Slacking · Counter: Sunday 10 PM"
+    }
+  },
+  {
+    "id": "passionate_water",
+    "pool": "zh",
+    "rarity": "N",
+    "img": null,
+    "watermark": "快乐水",
+    "year": 2019,
+    "name": {
+      "zh": "冰镇肥宅快乐水",
+      "en": "Ice-Cold Happy Water (Cola)"
+    },
+    "desc": {
+      "zh": "拉开拉环发出“呲——”一声、气泡在冰块间疯狂炸裂的碳酸神药，一口下去所有烦恼减半。",
+      "en": "Crack the tab—'Pssshhh!'—fizzy iced cola that cuts every problem in half on the first sip."
+    },
+    "flavor": {
+      "zh": "“加冰可乐第一口下去打出的嗝，是人类最高级的享受。”",
+      "en": "\"That first ice-cold sip is peak human civilization.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 87,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2019 年时代切片），【气泡回血】拉开拉环发出清脆声响，立刻回复 30 点快乐值。",
+      "en": "N tier (2019 cultural relic) · [Fizzy Refresh] Crisp tab-crack sound immediately restores +30 joy."
+    },
+    "trait": {
+      "zh": "【气泡回血】拉开拉环发出清脆声响，立刻回复 30 点快乐值。",
+      "en": "[Fizzy Refresh] Crisp tab-crack sound immediately restores +30 joy."
+    },
+    "lore": {
+      "zh": "中文互联网对可乐最传神的昵称，与空调、Wi-Fi、西瓜并称夏日四大终极救赎。",
+      "en": "Beloved Chinese internet nickname for iced cola—essential pillar of summer comfort."
+    },
+    "synergy": {
+      "zh": "最佳拍档：大排档塑料凳 · 天敌：跑气的常温可乐",
+      "en": "Partner: Ice Cubes · Counter: Warm Flat Soda"
+    }
+  },
+  {
+    "id": "ac_wifi_melon",
+    "pool": "zh",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "夏神",
+    "year": 2015,
+    "name": {
+      "zh": "空调 Wi-Fi 西瓜三巨头",
+      "en": "AC, Wi-Fi & Watermelon"
+    },
+    "desc": {
+      "zh": "四十度盛夏里唯一能留住人类灵魂的三位一体结界，缺任何一样夏天都将失去意义。",
+      "en": "The sacred summer trinity—lose any one of the three and July becomes unlivable."
+    },
+    "flavor": {
+      "zh": "“我的命是空调给的，另外一半是冰镇半个西瓜给的。”",
+      "en": "\"Half my life force is air conditioning; the other half is cold watermelon.\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2015 年时代切片），【盛夏结界】三件套齐聚时免疫一切酷暑与焦虑，进入绝对舒适区。",
+      "en": "SR tier (2015 cultural relic) · [Summer Sanctuary] Complete immunity to heatwaves and outdoor errands."
+    },
+    "trait": {
+      "zh": "【盛夏结界】三件套齐聚时免疫一切酷暑与焦虑，进入绝对舒适区。",
+      "en": "[Summer Sanctuary] Complete immunity to heatwaves and outdoor errands."
+    },
+    "lore": {
+      "zh": "每年夏天准时霸屏的国民级生活梗，用最朴素的三样日常道尽当代人的幸福公式。",
+      "en": "Annual summer meme formula capturing pure, uncomplicated seasonal bliss."
+    },
+    "synergy": {
+      "zh": "最佳拍档：葛优躺 · 天敌：停电一小时",
+      "en": "Partner: Ge You Slouch · Counter: Summer Blackout"
+    }
+  },
+  {
+    "id": "read_no_reply",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "轮回",
+    "year": 2018,
+    "name": {
+      "zh": "已读不回 · 沉默暴击",
+      "en": "Seen 14:02 (No Reply)"
+    },
+    "desc": {
+      "zh": "对话框底下冷冰冰的两个字“已读”，比任何争吵都更具穿透力的现代社交冷暴力天花板。",
+      "en": "Cold 'Seen 14:02' below your paragraph—hits harder than any boss ultimate."
+    },
+    "flavor": {
+      "zh": "“消息发出去三小时了，对方甚至还发了条朋友圈。”",
+      "en": "\"Left on read for 3 hours—then they posted a story.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2018 年时代切片），【沉默结界】对敌方施加持续胡思乱想 Debuff，无声胜有声。",
+      "en": "R tier (2018 cultural relic) · [Silent Read Receipt] Inflicts lingering overthinking without typing a single word."
+    },
+    "trait": {
+      "zh": "【沉默结界】对敌方施加持续胡思乱想 Debuff，无声胜有声。",
+      "en": "[Silent Read Receipt] Inflicts lingering overthinking without typing a single word."
+    },
+    "lore": {
+      "zh": "即时通讯软件普及后全人类共同的社交痛点，衍生出无数心理戏拉满的幽默表情包。",
+      "en": "Universal modern messaging dread inspiring endless dramatic reaction memes."
+    },
+    "synergy": {
+      "zh": "最佳拍档：正在输入中… · 天敌：秒回狂魔",
+      "en": "Partner: 'Typing...' · Counter: Instant Repliers"
+    }
+  },
+  {
+    "id": "typing_forever",
+    "pool": "zh",
+    "rarity": "N",
+    "img": null,
+    "watermark": "输入中",
+    "year": 2017,
+    "name": {
+      "zh": "对方正在输入…（发来一个嗯）",
+      "en": "Typing for 5 Min... ('k')"
+    },
+    "desc": {
+      "zh": "顶部状态栏足足闪烁了五分钟“对方正在输入…”，你以为对方在写论文，结果只发来一个“嗯”。",
+      "en": "Watched 'Typing...' pulse for five agonizing minutes—only to receive a single 'k.'"
+    },
+    "flavor": {
+      "zh": "“那五分钟里，对方到底删掉了多少句真心话？”",
+      "en": "\"Five minutes of typing for one letter—what novel got deleted?\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2017 年时代切片），【心理博弈】持续闪烁输入状态，制造长达一回合的悬念压迫。",
+      "en": "N tier (2017 cultural relic) · [Suspense Bubble] Pulses menacingly to drain opponent's patience."
+    },
+    "trait": {
+      "zh": "【心理博弈】持续闪烁输入状态，制造长达一回合的悬念压迫。",
+      "en": "[Suspense Bubble] Pulses menacingly to drain opponent's patience."
+    },
+    "lore": {
+      "zh": "微信与 iMessage 时代最经典的悬疑剧场，每个人都在屏幕前经历过这种过山车。",
+      "en": "The purest modern suspense thriller, played out daily inside chat headers."
+    },
+    "synergy": {
+      "zh": "最佳拍档：已读不回 · 天敌：直接发语音",
+      "en": "Partner: Seen Receipt · Counter: 60s Voice Message"
+    }
+  },
+  {
+    "id": "voice_60s",
+    "pool": "zh",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "60\"",
+    "year": 2016,
+    "name": {
+      "zh": "一连十条 60 秒语音方阵",
+      "en": "Ten 60-Second Voice Notes"
+    },
+    "desc": {
+      "zh": "打开聊天框映入眼帘的绿色长城：十条顶满 59 秒的长语音，且最后一条才说到真正重点。",
+      "en": "A terrifying green wall of ten consecutive 59-second voice messages—the point is at 9:58."
+    },
+    "flavor": {
+      "zh": "“求求你打字吧，我耳机没带，还在开会啊！！”",
+      "en": "\"Please just type it—I'm in a meeting with no earbuds!!\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2016 年时代切片），【语音长城】发射十连 59 秒语音，让社恐对手当场陷入彻底绝望。",
+      "en": "SR tier (2016 cultural relic) · [Wall of Audio] Unleashes ten 59s voice clips that paralyze text-first introverts."
+    },
+    "trait": {
+      "zh": "【语音长城】发射十连 59 秒语音，让社恐对手当场陷入彻底绝望。",
+      "en": "[Wall of Audio] Unleashes ten 59s voice clips that paralyze text-first introverts."
+    },
+    "lore": {
+      "zh": "中文社交软件最令打工人闻风丧胆的沟通形态，语音转文字功能的头号刚需推手。",
+      "en": "The most feared sight in Chinese messaging apps, driving the rise of auto-transcription."
+    },
+    "synergy": {
+      "zh": "最佳拍档：语音转文字乱码 · 天敌：文字党",
+      "en": "Partner: Garbled Transcript · Counter: 'Just Text Me'"
+    }
+  },
+  {
+    "id": "final_v8",
+    "pool": "zh",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "终版",
+    "year": 2017,
+    "name": {
+      "zh": "最终版_绝不改了_v8.pptx",
+      "en": "Final_v8_REALLY_FINAL.pptx"
+    },
+    "desc": {
+      "zh": "每个设计师与打工人桌面文件夹里的哲学奇观：你永远不知道“终稿”后面还能接多少个定语。",
+      "en": "Desktop folder archaeology: nobody truly knows how many suffixes can follow 'Final.'"
+    },
+    "flavor": {
+      "zh": "“最终版_确认版_还是用第一版吧_v12.psd”",
+      "en": "\"Final_Approved_UseV1Instead_Final2.psd\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2017 年时代切片），【无限迭代】二创 98",
+      "en": "SSR tier (2017 cultural relic) · [Infinite Revision] 98 Remix"
+    },
+    "trait": {
+      "zh": "【无限迭代】二创 98：每次即将定稿时自动分裂出 v+1 新版本，生生不息。",
+      "en": "[Infinite Revision] 98 Remix: Automatically spawns v+1 the moment you declare it done."
+    },
+    "lore": {
+      "zh": "全球设计、运营与程序猿共通的职场永恒噩梦，精准浓缩了反复改需求的荒诞日常。",
+      "en": "Universal creative-industry nightmare shared by designers, devs, and PMs worldwide."
+    },
+    "synergy": {
+      "zh": "最佳拍档：经典蓝屏 BSOD · 天敌：甲方一次过",
+      "en": "Partner: Classic BSOD · Counter: First-Draft Approval"
+    }
+  },
+  {
+    "id": "cat_loaf",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "猫砖",
+    "year": 2016,
+    "name": {
+      "zh": "标准揣手手猫面包",
+      "en": "Perfect 10/10 Cat Loaf"
+    },
+    "desc": {
+      "zh": "把四只爪子和尾巴严丝合缝藏进毛茸茸肚皮底下、宛如刚出炉吐司面包的高级猫咪形态。",
+      "en": "All four paws and tail tucked seamlessly beneath fluff—achieving a flawless bakery loaf."
+    },
+    "flavor": {
+      "zh": "“烤色均匀，无爪外露，评委给出 10/10 满分面包！”",
+      "en": "\"Zero visible paws, golden crust—judges award a 10/10 loaf!\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 88,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2016 年时代切片），【完美烘烤】用极致治愈外形瓦解对手战意，全队心情值 +25。",
+      "en": "R tier (2016 cultural relic) · [10/10 Bake] Disarms hostile opponents with flawless toasted-loaf serenity."
+    },
+    "trait": {
+      "zh": "【完美烘烤】用极致治愈外形瓦解对手战意，全队心情值 +25。",
+      "en": "[10/10 Bake] Disarms hostile opponents with flawless toasted-loaf serenity."
+    },
+    "lore": {
+      "zh": "全球吸猫文化里最经典的造型评级体系，从“露爪不及格”到“完美吐司”衍生无数晒猫二创。",
+      "en": "Beloved global cat-rating standard judging how cleanly a feline hides its paws."
+    },
+    "synergy": {
+      "zh": "最佳拍档：哈基米 · 天敌：逗猫棒晃动",
+      "en": "Partner: Hakimi · Counter: Laser Pointer"
+    }
+  },
+  {
+    "id": "gong_xi_fa_cai",
+    "pool": "zh",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "恭喜发财",
+    "year": 2005,
+    "name": {
+      "zh": "超市解冻神曲《恭喜发财》",
+      "en": "Supermarket Defrosting Anthem"
+    },
+    "desc": {
+      "zh": "每年腊月准时在各大商超解冻循环的刘德华经典贺岁曲，旋律一响就知道快放年假了。",
+      "en": "Andy Lau's festive classic thawing out in every Chinese supermarket every January like clockwork."
+    },
+    "flavor": {
+      "zh": "“刘德华已经解冻 99%，准备进入超市循环！”",
+      "en": "\"Andy Lau defrost progress: 99% — Lunar New Year imminent!\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2005 年时代切片），【岁末解冻】二创 96",
+      "en": "SR tier (2005 cultural relic) · [Seasonal Defrost] 96 Remix"
+    },
+    "trait": {
+      "zh": "【岁末解冻】二创 96：每年春节前自动觉醒，全员红包掉落率翻倍。",
+      "en": "[Seasonal Defrost] 96 Remix: Awakens every winter to boost lucky-pack energy."
+    },
+    "lore": {
+      "zh": "2005 年发行至今二十年不衰的春节背景音，与欧美玛丽亚·凯莉圣诞解冻梗遥相呼应。",
+      "en": "2005 New Year staple sharing the exact annual 'defrosting' meme energy as Mariah Carey."
+    },
+    "synergy": {
+      "zh": "最佳拍档：压岁钱红包 · 天敌：大年初七开工",
+      "en": "Partner: Red Envelopes · Counter: Back-to-Work Day"
+    }
+  },
+  {
+    "id": "hotpot_yuan_yang",
+    "pool": "zh",
+    "rarity": "R",
+    "img": null,
+    "watermark": "鸳鸯锅",
+    "year": 2015,
+    "name": {
+      "zh": "重庆人的底线 · 鸳鸯锅",
+      "en": "The Half-Spicy Compromise Pot"
+    },
+    "desc": {
+      "zh": "一边红油翻滚如岩浆、一边清汤飘着两颗红枣——餐桌上维系南北友谊的伟大外交妥协。",
+      "en": "Molten chili oil on one side, gentle clear broth on the other—a masterpiece of dinner diplomacy."
+    },
+    "flavor": {
+      "zh": "“微辣是我最后的倔强，清汤那边千万别溅进去！”",
+      "en": "\"'Mild spicy' is my final diplomatic compromise!\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2015 年时代切片），【南北平衡】同时兼容重口味硬核与清淡派，化解队伍内部一切分歧。",
+      "en": "R tier (2015 cultural relic) · [Culinary Diplomacy] Harmonizes fierce spice lovers and gentle broth fans alike."
+    },
+    "trait": {
+      "zh": "【南北平衡】同时兼容重口味硬核与清淡派，化解队伍内部一切分歧。",
+      "en": "[Culinary Diplomacy] Harmonizes fierce spice lovers and gentle broth fans alike."
+    },
+    "lore": {
+      "zh": "中国饮食文化极具趣味的地域梗，衍生出“微辣在重庆到底有多辣”等无数欢笑讨论。",
+      "en": "Iconic Chinese dining meme celebrating the eternal playful debate over spice tolerance."
+    },
+    "synergy": {
+      "zh": "最佳拍档：冰镇快乐水 · 天敌：一勺红油滴进清汤",
+      "en": "Partner: Iced Cola · Counter: Chili Splash in Clear Broth"
+    }
+  },
+  {
+    "id": "milk_tea_zero",
+    "pool": "zh",
+    "rarity": "N",
+    "img": null,
+    "watermark": "三分糖",
+    "year": 2020,
+    "name": {
+      "zh": "三分糖去冰加双份小料",
+      "en": "30% Sugar, No Ice, Extra Boba"
+    },
+    "desc": {
+      "zh": "嘴上喊着减肥控糖点“三分糖”，手却诚实地勾上了芝士奶盖、黑糖波霸和布丁三连加料。",
+      "en": "Orders 30% sugar for 'health,' then adds cheese foam, brown-sugar boba, and pudding."
+    },
+    "flavor": {
+      "zh": "“去掉冰块等于没热量，三分糖等于在喝养生茶！”",
+      "en": "\"30% sugar + double toppings basically counts as health tea.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2020 年时代切片），【零卡心理】用“三分糖”完美说服自己毫无心理负担，回复满满幸福感。",
+      "en": "N tier (2020 cultural relic) · [Zero-Guilt Math] Convinces your brain that extra toppings cancel out with 30% sugar."
+    },
+    "trait": {
+      "zh": "【零卡心理】用“三分糖”完美说服自己毫无心理负担，回复满满幸福感。",
+      "en": "[Zero-Guilt Math] Convinces your brain that extra toppings cancel out with 30% sugar."
+    },
+    "lore": {
+      "zh": "当代年轻人点单暗号的集大成者，精准演绎了“既要养生又要放纵”的可爱心理。",
+      "en": "Modern boba-ordering ritual capturing the lovable contradiction of 'healthy indulgence.'"
+    },
+    "synergy": {
+      "zh": "最佳拍档：疯狂星期四 · 天敌：上体重秤",
+      "en": "Partner: Crazy Thursday · Counter: Bathroom Scale"
+    }
+  },
+  {
+    "id": "uno_reverse",
+    "pool": "en",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "⇄",
+    "year": 1971,
+    "name": {
+      "zh": "UNO 终极反转卡",
+      "en": "UNO Reverse Card"
+    },
+    "desc": {
+      "zh": "口袋里随时备着一张绿色或蓝色反转牌——无论对手甩出什么离谱攻击，轻轻一拍原路奉还。",
+      "en": "Kept ready in every wallet—slap it down to bounce literally any argument straight back."
+    },
+    "flavor": {
+      "zh": "“你说我非酋？不好意思——UNO 反转！”",
+      "en": "\"You think I'm losing? *slaps UNO Reverse on the table*\""
+    },
+    "popVal": 99,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 108,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1971 年时代切片），【绝对反弹】元老蜡封 + 二创 108 EX",
+      "en": "UR tier (1971 cultural relic) · [Absolute Reflect] Veteran Seal + 108 EX Remix"
+    },
+    "trait": {
+      "zh": "【绝对反弹】元老蜡封 + 二创 108 EX：将对手的终极技能 100% 原封不动反弹回去。",
+      "en": "[Absolute Reflect] Veteran Seal + 108 EX Remix: Bounces any enemy attack 100% back."
+    },
+    "lore": {
+      "zh": "1971 年诞生的桌面纸牌游戏机制，在互联网时代升格为全人类通用的“反弹一切”终极法宝。",
+      "en": "1971 tabletop classic card elevated by internet culture into the ultimate universal counter."
+    },
+    "synergy": {
+      "zh": "最佳拍档：+4 友谊终结卡 · 天敌：另一张 UNO 反转卡",
+      "en": "Partner: +4 Wild Card · Counter: Another UNO Reverse"
+    }
+  },
+  {
+    "id": "uno_plus4",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "+4",
+    "year": 1971,
+    "name": {
+      "zh": "UNO +4 友谊终结者",
+      "en": "UNO Wild Draw Four (+4)"
+    },
+    "desc": {
+      "zh": "一张能瞬间让欢声笑语的聚会桌面鸦雀无声、甚至当场绝交十年的终极黑卡。",
+      "en": "Turns a cheerful game night dead silent in 0.5 seconds—the ultimate friendship stress test."
+    },
+    "flavor": {
+      "zh": "“我选红色，顺便请你摸四张牌，谢谢。”",
+      "en": "\"I choose red—and please draw four, former friend.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 97,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1971 年时代切片），【友谊粉碎】元老蜡封 + 二创 97",
+      "en": "SR tier (1971 cultural relic) · [Friendship Breaker] 97 Remix"
+    },
+    "trait": {
+      "zh": "【友谊粉碎】元老蜡封 + 二创 97：强行塞给对手四张麻烦牌，并改写当前战场属性。",
+      "en": "[Friendship Breaker] 97 Remix: Forces opponent to draw 4 and changes the arena color."
+    },
+    "lore": {
+      "zh": "桌游史上破坏力最强的单卡之一，连官方推特澄清“+4 不能叠加”都被全球玩家集体无视。",
+      "en": "One of tabletop gaming's most chaotic cards—players worldwide still refuse the 'no stacking' rule."
+    },
+    "synergy": {
+      "zh": "最佳拍档：UNO 反转卡 · 天敌：对面也有 +4 叠加",
+      "en": "Partner: UNO Reverse · Counter: Stacked +4 Chain"
+    }
+  },
+  {
+    "id": "expanding_math",
+    "pool": "en",
+    "rarity": "R",
+    "img": null,
+    "watermark": "√π",
+    "year": 2016,
+    "name": {
+      "zh": "满屏公式困惑女主",
+      "en": "Math Lady / Confused Nazaré"
+    },
+    "desc": {
+      "zh": "巴西肥皂剧女主眼神迷离、面前飘满微积分与几何公式，专治“算了一堆但其实很简单”的瞬间。",
+      "en": "Brazilian telenovela heroine staring intensely through floating calculus equations."
+    },
+    "flavor": {
+      "zh": "“十个空包换一个基础包，再拆三张卡卖碎片……我算明白了！”",
+      "en": "\"10 empty packs into 1 pack, plus shards from dupes... *floating trigonometry*\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 99,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2016 年时代切片），【高数演算】二创 99",
+      "en": "R tier (2016 cultural relic) · [Floating Calculus] 99 Remix"
+    },
+    "trait": {
+      "zh": "【高数演算】二创 99：花 10 秒进行复杂心算，精准找出全场最优出牌路线。",
+      "en": "[Floating Calculus] 99 Remix: Runs dramatic mental equations to spot the winning play."
+    },
+    "lore": {
+      "zh": "2004 年巴西剧集画面于 2016 年加上几何公式图层后风靡全球，成为深度思考的万能配图。",
+      "en": "2004 Brazilian drama clip overlaid with geometry in 2016—global shorthand for overthinking."
+    },
+    "synergy": {
+      "zh": "最佳拍档：宇宙大脑 · 天敌：其实答案是 2",
+      "en": "Partner: Galaxy Brain · Counter: Simple Arithmetic"
+    }
+  },
+  {
+    "id": "roll_safe",
+    "pool": "en",
+    "rarity": "R",
+    "img": null,
+    "watermark": "👉🧠",
+    "year": 2017,
+    "name": {
+      "zh": "指头机智哥 Roll Safe",
+      "en": "Roll Safe (Tapping Temple)"
+    },
+    "desc": {
+      "zh": "嘴角含笑用食指轻点太阳穴：“只要你不去拆包，就永远不会抽到重复 N 卡！”",
+      "en": "Smiling smugly while tapping his temple: 'Can't pull bad RNG if you never open the pack.'"
+    },
+    "flavor": {
+      "zh": "“只要不看余额，我就永远没有花钱。”",
+      "en": "\"Can't lose a Tower fight if you only pick winning matchups.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 101,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2017 年时代切片），【歪理天才】二创 101 EX",
+      "en": "R tier (2017 cultural relic) · [Loophole Logic] 101 EX Remix"
+    },
+    "trait": {
+      "zh": "【歪理天才】二创 101 EX：用看似荒谬却无法反驳的逻辑直接绕过规则限制。",
+      "en": "[Loophole Logic] 101 EX Remix: Bypasses tough constraints with hilariously airtight excuses."
+    },
+    "lore": {
+      "zh": "2016 年英国喜剧短片角色于 2017 年爆火，成为“用聪明表情讲离谱歪理”的经典图腾。",
+      "en": "2016 British web-series character that exploded in 2017 as the king of galaxy-brain loopholes."
+    },
+    "synergy": {
+      "zh": "最佳拍档：股市上涨男 Stonks · 天敌：认真较真",
+      "en": "Partner: Stonks · Counter: Literal Fact-Checking"
+    }
+  },
+  {
+    "id": "change_my_mind",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "DEBATE",
+    "year": 2018,
+    "name": {
+      "zh": "露天桌牌：来辩倒我",
+      "en": "Change My Mind Table"
+    },
+    "desc": {
+      "zh": "端着马克杯淡定坐在户外折叠桌前，桌布上写着一句暴论，欢迎全网路人坐下来辩论。",
+      "en": "Sipping calmly behind a folding table banner daring the entire internet to prove him wrong."
+    },
+    "flavor": {
+      "zh": "“实体 3D 撕铝箔比纯点按钮爽十倍——不服来辩。”",
+      "en": "\"3D foil ripping beats plain gacha buttons 10-to-1. Change my mind.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 102,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2018 年时代切片），【暴论擂台】二创 102 EX",
+      "en": "SR tier (2018 cultural relic) · [Hot-Take Booth] 102 EX Remix"
+    },
+    "trait": {
+      "zh": "【暴论擂台】二创 102 EX：在战场支起折叠桌，迫使对手必须先辩赢你才能发动攻击。",
+      "en": "[Hot-Take Booth] 102 EX Remix: Sets up a debate table forcing rivals to argue first."
+    },
+    "lore": {
+      "zh": "2018 年走红全球的观点表达模板，以极高的可读性成为 Reddit 与 X 上最常用的讨论开场白。",
+      "en": "2018 viral debate-table template that became the web's cleanest way to drop a bold opinion."
+    },
+    "synergy": {
+      "zh": "最佳拍档：终极硬汉 Gigachad · 天敌：没人理你",
+      "en": "Partner: Gigachad · Counter: Empty Chair"
+    }
+  },
+  {
+    "id": "always_has_been",
+    "pool": "en",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "🔫👨‍🚀",
+    "year": 2020,
+    "name": {
+      "zh": "宇航员：原来一直都是？",
+      "en": "Always Has Been Astronauts"
+    },
+    "desc": {
+      "zh": "两名宇航员漂浮在太空俯瞰地球，前面那位震惊发现真相，背后那位举起枪冷静回答：“一直都是。”",
+      "en": "Astronaut gasps at Earth's secret; the one behind calmly aims: 'Always has been.'"
+    },
+    "flavor": {
+      "zh": "“等等，原来整个互联网全都是表情包做的？”“一直都是。”",
+      "en": "\"Wait, it's all memes?\" — \"Always has been.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 105,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2020 年时代切片），【真相揭晓】二创 105 EX",
+      "en": "SSR tier (2020 cultural relic) · [Orbital Twist] 105 EX Remix"
+    },
+    "trait": {
+      "zh": "【真相揭晓】二创 105 EX：在太空轨道揭露终极反转，直接改写对手认知。",
+      "en": "[Orbital Twist] 105 EX Remix: Reveals a cosmic plot twist from behind in zero gravity."
+    },
+    "lore": {
+      "zh": "2020 年从“Wait, it's all Ohio?”一路演变成全球最高级反转笑话模板的太空神作。",
+      "en": "Evolved in 2020 from 'Wait, it's all Ohio?' into a beloved universal plot-twist template."
+    },
+    "synergy": {
+      "zh": "最佳拍档：2016 时间线分叉点 · 天敌：回头看一眼",
+      "en": "Partner: 2016 Timeline · Counter: Looking Behind You"
+    }
+  },
+  {
+    "id": "surprised_pika",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": ":O",
+    "year": 2018,
+    "name": {
+      "zh": "震惊张嘴电鼠",
+      "en": "Surprised Open-Mouth Face"
+    },
+    "desc": {
+      "zh": "低像素卡通小黄鼠张着圆圆的 O 型嘴一脸震惊，专门用来嘲笑“自己作死却假装很意外”的瞬间。",
+      "en": "Low-res wide-eyed :O shock deployed whenever entirely predictable consequences arrive."
+    },
+    "flavor": {
+      "zh": "“熬夜到凌晨三点 → 早上起不来 → :O 怎么会这样！”",
+      "en": "\"Stayed up till 3 AM → Exhausted at 8 AM → :O\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 104,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2018 年时代切片），【意料之中】二创 104 EX",
+      "en": "SR tier (2018 cultural relic) · [Predictable Shock] 104 EX Remix"
+    },
+    "trait": {
+      "zh": "【意料之中】二创 104 EX：当对手自食其果时露出无辜震惊脸，造成双倍精神嘲讽。",
+      "en": "[Predictable Shock] 104 EX Remix: Responds to self-inflicted mistakes with deadpan :O awe."
+    },
+    "lore": {
+      "zh": "2018 年从动画截帧中挖出的极简震惊表情，靠极度传神的圆嘴弧度统治全网评论区至今。",
+      "en": "Unearthed from a 90s anime frame in 2018, still ruling chats as peak sarcastic surprise."
+    },
+    "synergy": {
+      "zh": "最佳拍档：淡定火场狗 · 天敌：真的出乎意料",
+      "en": "Partner: This Is Fine · Counter: Genuine Plot Twist"
+    }
+  },
+  {
+    "id": "cat_vibing",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🥁🐱",
+    "year": 2020,
+    "name": {
+      "zh": "点头摇摆白猫",
+      "en": "Cat Vibing to Drums"
+    },
+    "desc": {
+      "zh": "无论旁边是在敲街头手鼓还是在演世界末日，这只白猫都闭着眼睛踩着节拍疯狂点头摇摆。",
+      "en": "Eyes closed, head bobbing strictly on beat to street percussion while chaos unfolds nearby."
+    },
+    "flavor": {
+      "zh": "“别管胜负了，先把这首手鼓摇起来！”",
+      "en": "\"Ignore the scoreboard—just bob your head on beat.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 92,
+    "decSide": "dec",
+    "rmxVal": 101,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2020 年时代切片），【绝对律动】二创 101 EX",
+      "en": "SR tier (2020 cultural relic) · [Unstoppable Groove] 101 EX Remix"
+    },
+    "trait": {
+      "zh": "【绝对律动】二创 101 EX：随着节拍晃动头部，无视一切负面焦虑状态。",
+      "en": "[Unstoppable Groove] 101 EX Remix: Bobs on beat, shaking off every stress debuff."
+    },
+    "lore": {
+      "zh": "2020 年白猫点头视频与土耳其鼓手 Bilal Göregen 梦幻联动，成为当年最治愈的全球热梗。",
+      "en": "2020's joyous crossover pairing a bobbing white cat with Turkish drummer Bilal Goregen."
+    },
+    "synergy": {
+      "zh": "最佳拍档：哈基米 / 弹琴橘猫 · 天敌：节拍掉帧",
+      "en": "Partner: Keyboard Cat · Counter: Audio Desync"
+    }
+  },
+  {
+    "id": "mariah_defrost",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🎄",
+    "year": 2019,
+    "name": {
+      "zh": "圣诞解冻女王",
+      "en": "Holiday Anthem Defrosting"
+    },
+    "desc": {
+      "zh": "每年 10 月 31 日万圣节钟声刚过 0.1 秒，冰块碎裂，全球商场准时响起熟悉的高音圣诞旋律。",
+      "en": "The exact millisecond Halloween ends, the ice shatters and every mall echoes with festive bells."
+    },
+    "flavor": {
+      "zh": "“IT'S TIIIIIME! 解冻进度 100%，全员进入节日循环。”",
+      "en": "\"November 1st, 00:00:01 — defrosting complete.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2019 年时代切片），【十一月觉醒】二创 98",
+      "en": "SR tier (2019 cultural relic) · [November Awakening] 98 Remix"
+    },
+    "trait": {
+      "zh": "【十一月觉醒】二创 98：在节日节点爆发超高声浪，气场覆盖全球商圈。",
+      "en": "[November Awakening] 98 Remix: Shatters the ice block for massive festive resonance."
+    },
+    "lore": {
+      "zh": "欧美互联网每年秋季准时上演的集体倒计时热梗，与华语超市《恭喜发财》解冻梗堪称东西双绝。",
+      "en": "Annual global countdown meme mirroring China's supermarket Lunar New Year defrost joke."
+    },
+    "synergy": {
+      "zh": "最佳拍档：超市解冻《恭喜发财》 · 天敌：夏天七月",
+      "en": "Partner: Gong Xi Fa Cai · Counter: July Heatwave"
+    }
+  },
+  {
+    "id": "grumpy_cat",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "NO.",
+    "year": 2012,
+    "name": {
+      "zh": "不爽猫 Grumpy Cat",
+      "en": "Grumpy Cat (Tardar Sauce)"
+    },
+    "desc": {
+      "zh": "天生自带一副“对全宇宙都不满意”臭脸的传奇小猫，用极简的一个“NO.”征服了 2010 年代互联网。",
+      "en": "Born with a permanent scowl of cosmic disapproval—ruled 2010s memes with a single 'NO.'"
+    },
+    "flavor": {
+      "zh": "“玩得开心吗？——不。抽到好卡了吗？——还行吧。”",
+      "en": "\"I had fun once. It was awful.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 91,
+    "decSide": "dec",
+    "rmxVal": 97,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2012 年时代切片），【冷漠拒绝】二创 97",
+      "en": "SR tier (2012 cultural relic) · [Deadpan NO] 97 Remix"
+    },
+    "trait": {
+      "zh": "【冷漠拒绝】二创 97：用一张极度嫌弃的猫脸冷静否决对手的炫耀。",
+      "en": "[Deadpan NO] 97 Remix: Shuts down enemy bragging with one unimpressed glare."
+    },
+    "lore": {
+      "zh": "2012 年爆红全球的萌宠巨星 Tardar Sauce，不仅是早期顶流网红猫，还拥有自己的蜡像与电影。",
+      "en": "Tardar Sauce rose to global stardom in 2012, becoming one of the internet's first pet legends."
+    },
+    "synergy": {
+      "zh": "最佳拍档：餐桌吼猫 · 天敌：盲目乐观",
+      "en": "Partner: Salad Cat · Counter: Toxic Positivity"
+    }
+  },
+  {
+    "id": "success_kid",
+    "pool": "en",
+    "rarity": "R",
+    "img": null,
+    "watermark": "✊",
+    "year": 2007,
+    "name": {
+      "zh": "握拳成功宝宝",
+      "en": "Success Kid"
+    },
+    "desc": {
+      "zh": "海滩上紧紧攥着一把沙子、满脸写着“稳了！”的婴儿抓拍，成为表达一切小确幸的初代图腾。",
+      "en": "Beach toddler clenching a determined fist—the internet's original emblem of tiny victories."
+    },
+    "flavor": {
+      "zh": "“最后一包保底出金——握拳！”",
+      "en": "\"Pulled a UR on the very last pack—*clenches fist*\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 88,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2007 年时代切片），【小确幸暴击】元老级反应图",
+      "en": "R tier (2007 cultural relic) · [Small Victory] Classic reaction boost celebrating every clutch pull."
+    },
+    "trait": {
+      "zh": "【小确幸暴击】元老级反应图：每当达成微小胜利，立刻额外获得 +15 士气。",
+      "en": "[Small Victory] Classic reaction boost celebrating every clutch pull."
+    },
+    "lore": {
+      "zh": "2007 年由母亲抓拍的照片，曾陪伴无数 2010 年代初的网友庆祝“没堵车”“多找一块鸡块”等日常喜悦。",
+      "en": "2007 beach snapshot that spent a decade celebrating green lights and bonus chicken nuggets."
+    },
+    "synergy": {
+      "zh": "最佳拍档：强颜欢笑大爷 · 天敌：翻车现场",
+      "en": "Partner: Harold · Counter: Last-Second Whiff"
+    }
+  },
+  {
+    "id": "disaster_girl",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🔥😏",
+    "year": 2005,
+    "name": {
+      "zh": "火场微笑小女孩",
+      "en": "Disaster Girl"
+    },
+    "desc": {
+      "zh": "背后是一栋熊熊燃烧的演习房屋，镜头前的小女孩回头露出意味深长的淡定微笑，故事感拉满。",
+      "en": "Looking calmly back at the camera with a knowing smirk while a house burns behind her."
+    },
+    "flavor": {
+      "zh": "“我什么也没做，它自己就变成这样的。”",
+      "en": "\"I have no idea how that server caught fire.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2005 年时代切片），【幕后推手】二创 98",
+      "en": "SR tier (2005 cultural relic) · [Chaotic Mastermind] 98 Remix"
+    },
+    "trait": {
+      "zh": "【幕后推手】二创 98：在战场制造一片混乱后，回头对着镜头露出微笑。",
+      "en": "[Chaotic Mastermind] 98 Remix: Leaves chaos in the background with an innocent smirk."
+    },
+    "lore": {
+      "zh": "2005 年在消防演习现场抓拍的经典照片，原图后来更以高价创下数字艺术拍卖传奇。",
+      "en": "2005 controlled-burn photo that became an iconic symbol of playful chaotic energy."
+    },
+    "synergy": {
+      "zh": "最佳拍档：淡定火场狗 · 天敌：消防车及时赶到",
+      "en": "Partner: This Is Fine Dog · Counter: Fire Department"
+    }
+  },
+  {
+    "id": "is_this_pigeon",
+    "pool": "en",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🦋",
+    "year": 2011,
+    "name": {
+      "zh": "指着蝴蝶问：这是鸽子吗？",
+      "en": "Is This a Pigeon?"
+    },
+    "desc": {
+      "zh": "90 年代动画男主一脸虔诚地指着一只蝴蝶问“这是鸽子吗”，精准嘲讽一切指鹿为马的误判。",
+      "en": "90s anime character gesturing earnestly at a butterfly: 'Is this a pigeon?'"
+    },
+    "flavor": {
+      "zh": "“指着 3D 抽卡模拟器问：这是生产效率工具吗？”",
+      "en": "\"Gesturing at a meme pack game: 'Is this a productivity app?'\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 99,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2011 年时代切片），【灵魂误判】二创 99",
+      "en": "R tier (2011 cultural relic) · [Earnest Mislabel] 99 Remix"
+    },
+    "trait": {
+      "zh": "【灵魂误判】二创 99：一本正经地把对手的大招认成普通小鸟，羞辱性拉满。",
+      "en": "[Earnest Mislabel] 99 Remix: Sincerely misidentifies the enemy's ultimate as a harmless bug."
+    },
+    "lore": {
+      "zh": "源自 1991 年动画《太阳勇者》，2011 年起在 Tumblr 和 Reddit 爆发成为万能反讽金句。",
+      "en": "From 1991 anime The Brave Fighter of Sun Fighbird, reborn in 2011 as an iconic mislabeling meme."
+    },
+    "synergy": {
+      "zh": "最佳拍档：满屏公式女主 · 天敌：百科全书",
+      "en": "Partner: Math Lady · Counter: Fact-Checkers"
+    }
+  },
+  {
+    "id": "two_buttons",
+    "pool": "en",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🔴🔴",
+    "year": 2015,
+    "name": {
+      "zh": "汗流浃背二选一红按钮",
+      "en": "Daily Struggle Two Buttons"
+    },
+    "desc": {
+      "zh": "面对控制台上两个互相矛盾的红色按钮，角色掏出手帕狂擦冷汗，完美演绎现代人选择困难症。",
+      "en": "Sweating bullets with a handkerchief while staring at two contradictory red buttons."
+    },
+    "flavor": {
+      "zh": "“按钮 A：早点睡觉 · 按钮 B：再拆五包把保底吃掉。”",
+      "en": "\"Button A: Sleep early. Button B: Rip 5 more packs for pity.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2015 年时代切片），【选择困难】二创 98",
+      "en": "R tier (2015 cultural relic) · [Sweaty Dilemma] 98 Remix"
+    },
+    "trait": {
+      "zh": "【选择困难】二创 98：强迫对手在两个同样棘手的选项间犹豫到满头大汗。",
+      "en": "[Sweaty Dilemma] 98 Remix: Locks the rival in agonizing indecision between two buttons."
+    },
+    "lore": {
+      "zh": "漫画家 Jake Clark 于 2015 年创作的四格图，精准戳中了无数人日常面临的两难处境。",
+      "en": "Jake Clark's 2015 comic panel capturing every impossible daily contradiction."
+    },
+    "synergy": {
+      "zh": "最佳拍档：Drake 二选一 · 天敌：两个一起按",
+      "en": "Partner: Drake Format · Counter: Pressing Both"
+    }
+  },
+  {
+    "id": "doom_bfg",
+    "pool": "en",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "BFG",
+    "year": 1993,
+    "name": {
+      "zh": "毁灭战士 BFG 9000",
+      "en": "DOOM BFG 9000"
+    },
+    "desc": {
+      "zh": "1993 年 FPS 鼻祖的终极绿光等离子巨炮——顺便一提，人类已经成功在验孕棒和冰箱上运行了《DOOM》。",
+      "en": "The 1993 FPS icon's screen-clearing plasma cannon—also proven to run on fridges and calculators."
+    },
+    "flavor": {
+      "zh": "“只要一块带屏幕的芯片，人类就能在上面跑 DOOM。”",
+      "en": "\"If it has a screen and a CPU, someone will port DOOM to it.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 104,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1993 年时代切片），【万物皆可跑 DOOM】元老蜡封 + 二创 104 EX",
+      "en": "UR tier (1993 cultural relic) · [Runs on Anything] Veteran Seal + 104 EX Remix"
+    },
+    "trait": {
+      "zh": "【万物皆可跑 DOOM】元老蜡封 + 二创 104 EX：无视设备配置，强行在任何平台满帧运行。",
+      "en": "[Runs on Anything] Veteran Seal + 104 EX Remix: Executes smoothly on literally any hardware."
+    },
+    "lore": {
+      "zh": "1993 年 id Software 打造的 FPS 里程碑，“Can it run DOOM?”成为极客圈流传三十年的终极测试梗。",
+      "en": "id Software's 1993 legend whose 'Can it run DOOM?' challenge remains tech culture's favorite benchmark."
+    },
+    "synergy": {
+      "zh": "最佳拍档：CRT 显像管 · 天敌：没有屏幕的石头",
+      "en": "Partner: CRT Monitor · Counter: Literal Rocks"
+    }
+  },
+  {
+    "id": "portal_cake",
+    "pool": "en",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "CAKE",
+    "year": 2007,
+    "name": {
+      "zh": "传送门 · 蛋糕是个谎言",
+      "en": "The Cake Is a Lie"
+    },
+    "desc": {
+      "zh": "光圈科技实验室里承诺通关就送的美味黑森林蛋糕，墙后密密麻麻的涂鸦却写满了“蛋糕是个谎言”。",
+      "en": "Aperture Science promised delicious cake at test completion—scribbled walls warn otherwise."
+    },
+    "flavor": {
+      "zh": "“完成所有测试，我们真的为你准备了蛋糕（大概吧）。”",
+      "en": "\"Complete the test chamber for cake. Trust GLaDOS.\""
+    },
+    "popVal": 93,
+    "popSide": "niche",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2007 年时代切片），【测试承诺】硬核 93 + 二创 98",
+      "en": "SSR tier (2007 cultural relic) · [Aperture Promise] 98 Remix"
+    },
+    "trait": {
+      "zh": "【测试承诺】硬核 93 + 二创 98：用诱人奖励诱敌深入，最后揭晓精彩反转。",
+      "en": "[Aperture Promise] 98 Remix: Lures opponents forward with irresistible promises of dessert."
+    },
+    "lore": {
+      "zh": "2007 年 Valve 神作《传送门》留给游戏史最经典的台词梗，堪称黑色幽默叙事巅峰。",
+      "en": "Valve's 2007 Portal masterpiece—one of video gaming's most quoted dark-comedy gags."
+    },
+    "synergy": {
+      "zh": "最佳拍档：跨维度传送枪 · 天敌：同行方块",
+      "en": "Partner: Portal Gun · Counter: Weighted Companion Cube"
+    }
+  },
+  {
+    "id": "arrow_knee",
+    "pool": "en",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🏹",
+    "year": 2011,
+    "name": {
+      "zh": "直到我的膝盖中了一箭",
+      "en": "Arrow in the Knee"
+    },
+    "desc": {
+      "zh": "天际省每一个城镇卫兵都曾是仗剑走天涯的传奇冒险者，直到他们的膝盖精准中了一箭。",
+      "en": "Every Skyrim guard was once a fearless adventurer—until one very specific knee injury."
+    },
+    "flavor": {
+      "zh": "“我以前也像你一样天天肝图鉴，直到我的膝盖中了一箭。”",
+      "en": "\"I used to be a pack-ripper like you, then I took an arrow in the knee.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "dec",
+    "rmxVal": 100,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2011 年时代切片），【膝盖狙击】二创 100 EX",
+      "en": "SR tier (2011 cultural relic) · [Guard Retirement] 100 EX Remix"
+    },
+    "trait": {
+      "zh": "【膝盖狙击】二创 100 EX：精准打断对手的宏大冒险宣言，迫使其原地转职保安。",
+      "en": "[Guard Retirement] 100 EX Remix: Halts epic quests with one suspiciously common injury."
+    },
+    "lore": {
+      "zh": "2011 年《上古卷轴 5：天际》NPC 高频循环台词，迅速出圈成为游戏史最著名台词梗之一。",
+      "en": "2011 Skyrim guard bark that snowballed into one of gaming's most immortalized catchphrases."
+    },
+    "synergy": {
+      "zh": "最佳拍档：传火篝火 · 天敌：重甲护膝",
+      "en": "Partner: Dark Souls Bonfire · Counter: Heavy Kneepads"
+    }
+  },
+  {
+    "id": "sans_eye",
+    "pool": "en",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "💀🔵",
+    "year": 2015,
+    "name": {
+      "zh": "审判长廊蓝眼 Sans",
+      "en": "Megalovania Blue Eye"
+    },
+    "desc": {
+      "zh": "平时爱讲冷笑话的懒散骷髅，一旦左眼亮起蓝色火焰、《Megalovania》前奏响起，就是全游最难之战。",
+      "en": "Lazy pun-loving skeleton—until one eye glows cyan and four unforgettable notes begin."
+    },
+    "flavor": {
+      "zh": "“今天天气真好，鸟儿在歌唱……你准备好度过一段糟糕时光了吗？”",
+      "en": "\"Do you wanna have a bad time? *four iconic notes play*\""
+    },
+    "popVal": 94,
+    "popSide": "niche",
+    "decVal": 96,
+    "decSide": "dec",
+    "rmxVal": 105,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2015 年时代切片），【四音审判】硬核 94 + 二创 105 EX",
+      "en": "SSR tier (2015 cultural relic) · [Four-Note Judgment] 105 EX Remix"
+    },
+    "trait": {
+      "zh": "【四音审判】硬核 94 + 二创 105 EX：前奏四个音符一响，闪避率拉满并发动高能弹幕。",
+      "en": "[Four-Note Judgment] 105 EX Remix: Dodges incoming hits the moment Megalovania drops."
+    },
+    "lore": {
+      "zh": "2015 年独立游戏神作《传说之下》高人气角色，其主题曲成为 YouTube 二创混音殿堂级神曲。",
+      "en": "2015 indie masterpiece Undertale's breakout icon whose theme conquered global remix culture."
+    },
+    "synergy": {
+      "zh": "最佳拍档：番茄酱瓶 · 天敌：一击必中",
+      "en": "Partner: Ketchup Bottle · Counter: Staying Determined"
+    }
+  },
+  {
+    "id": "tetris_line",
+    "pool": "en",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "████",
+    "year": 1984,
+    "name": {
+      "zh": "俄罗斯方块天降 I 型长条",
+      "en": "The Long Straight I-Piece"
+    },
+    "desc": {
+      "zh": "当你把方块堆到屏幕顶端只留最右侧一条深沟、呼吸几乎停止时，天降一根笔直长条一举消除四行！",
+      "en": "Stacked to the ceiling with one narrow trench left—then a gleaming straight bar drops for a Tetris!"
+    },
+    "flavor": {
+      "zh": "“人类历史上最纯粹的多巴胺瞬间，没有之一。”",
+      "en": "\"Purest four-line dopamine rush since 1984.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 103,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1984 年时代切片），【四行清屏】元老蜡封 + 写实 103 EX",
+      "en": "UR tier (1984 cultural relic) · [4-Line Clear] Veteran Seal + 103 EX Realism"
+    },
+    "trait": {
+      "zh": "【四行清屏】元老蜡封 + 写实 103 EX：关键时刻精准补位，瞬间清空全场压力。",
+      "en": "[4-Line Clear] Veteran Seal + 103 EX Realism: Drops at the clutch moment to clear all pressure."
+    },
+    "lore": {
+      "zh": "1984 年阿列克谢·帕基特诺夫发明的电子游戏不朽奇迹，一根长条定义了四十年的爽感曲线。",
+      "en": "Alexey Pajitnov's 1984 eternal puzzle miracle—one straight bar defining 40 years of game feel."
+    },
+    "synergy": {
+      "zh": "最佳拍档：任天堂 Game Boy · 天敌：连来五个 Z 字块",
+      "en": "Partner: Game Boy · Counter: Five Z-Pieces in a Row"
+    }
+  },
+  {
+    "id": "konami_code",
+    "pool": "en",
+    "rarity": "LR",
+    "img": null,
+    "watermark": "↑↑↓↓",
+    "year": 1986,
+    "name": {
+      "zh": "科乐美秘籍 ↑↑↓↓←→←→BA",
+      "en": "The Konami Code"
+    },
+    "desc": {
+      "zh": "1986 年《宇宙巡航机》测试员忘删的调试秘籍，在《魂斗罗》里送出 30 条命，成为人类最神圣的按键咒语。",
+      "en": "A 1986 debug code left in by accident that granted 30 Contra lives—gaming's sacred incantation."
+    },
+    "flavor": {
+      "zh": "“上上下下左右左右 B A —— 三十条命在手，天下我有！”",
+      "en": "\"Up, Up, Down, Down, Left, Right, Left, Right, B, A — 30 lives unlocked!\""
+    },
+    "popVal": 105,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 104,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 LR（1986 年时代切片），【三十条命咒语】元老蜡封 + 双 EX（流行 105 / 二创 104）",
+      "en": "LR tier (1986 cultural relic) · [30-Life Cheat] Veteran Seal + Dual EX"
+    },
+    "trait": {
+      "zh": "【三十条命咒语】元老蜡封 + 双 EX（流行 105 / 二创 104）：在任何绝境中触发隐藏彩蛋翻盘。",
+      "en": "[30-Life Cheat] Veteran Seal + Dual EX: Triggers hidden developer-mode comeback power."
+    },
+    "lore": {
+      "zh": "1986 年桥本和久设计的传奇作弊码，四十年来被无数网站、游戏甚至智能音箱当作致敬彩蛋。",
+      "en": "Kazuhisa Hashimoto's 1986 cheat code, honored as an Easter egg across apps and games for 40 years."
+    },
+    "synergy": {
+      "zh": "最佳拍档：小霸王学习机 · 天敌：按错最后一个 A",
+      "en": "Partner: Subor Famiclone · Counter: Missing the Final A"
+    }
+  }
+];
+    CARDS.push(...EXPANSION_PACK_V24);
+
+
+    // v2.5: Split out dedicated 50-card Retro Pack (pool='retro') + 49 new Basic cards (Total 220!)
+    const RETRO_MIGRATE_V25 = new Set(["a4tech", "ball_mouse", "bbk_tape", "blue_screen", "cafe_ashtray", "clippy", "crt_monitor", "dvd_logo", "enamel_mug", "flash_drive_mp4", "flash_player", "floppy_disk", "gameboy", "gba_sp", "green_train", "icq_uhoh", "imac_g3", "kingsoft_lion", "minesweeper", "modem_56k", "mp3_stick", "ms_paint", "nokia", "nokia_brick_charger", "nokia_n95", "pinball_3d", "ps2_red", "psp_1000", "qq_sun", "shoe_covers", "snake_game", "solitaire_win", "subor_fc", "tamagotchi", "ttplayer", "vhs_tape", "walkman", "winrar_trial", "winxp_hill"]);
+    CARDS.forEach(c => { if (RETRO_MIGRATE_V25.has(c.id)) c.pool = 'retro'; });
+    const EXPANSION_PACK_V25 = [
+  {
+    "id": "brick_9999",
+    "pool": "retro",
+    "rarity": "R",
+    "img": null,
+    "watermark": "9999合1",
+    "year": 1995,
+    "name": {
+      "zh": "9999 合 1 掌上俄罗斯方块",
+      "en": "9999-in-1 Brick Game"
+    },
+    "desc": {
+      "zh": "外壳印着“内含 9999 款大作”，打开一看全是俄罗斯方块和赛车换了 9998 种速度。",
+      "en": "Box promised 9,999 games—inside were Tetris and block racing at 9,998 slightly different speeds."
+    },
+    "flavor": {
+      "zh": "“买它那年，我觉得自己拥有了全世界。”",
+      "en": "\"The day I got this, I felt richer than a console king.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 85,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1995 年时代切片），【9999倍虚标】元老蜡封",
+      "en": "R tier (1995 cultural relic) · [9999 Modes] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【9999倍虚标】元老蜡封：宣称拥有 9999 种技能，实际用同一招就能打穿全场。",
+      "en": "[9999 Modes] Veteran Seal: Claims 9,999 moves, yet wins with one classic block drop."
+    },
+    "lore": {
+      "zh": "90 年代夜市与文具店十块钱一台的启蒙掌机，清脆按键音与黑白方格陪伴无数长途车程。",
+      "en": "Ten-dollar 90s LCD handheld staple whose chirpy beeps kept millions entertained on road trips."
+    },
+    "synergy": {
+      "zh": "最佳拍档：两节五号电池 · 天敌：液晶漏液黑块",
+      "en": "Partner: 2 AA Batteries · Counter: Leaking LCD"
+    }
+  },
+  {
+    "id": "raccoon_cards",
+    "pool": "retro",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "水浒108",
+    "year": 1999,
+    "name": {
+      "zh": "小浣熊干脆面水浒卡",
+      "en": "Raccoon Noodle Hero Cards"
+    },
+    "desc": {
+      "zh": "为了集齐 108 将，捏碎了整整一个夏天的干脆面，把面饼分给同学只为留下里面那张塑料卡。",
+      "en": "Crushed a summer's worth of dry ramen packs, giving away the noodles just to chase the 108 hero cards."
+    },
+    "flavor": {
+      "zh": "“老板，来两包烤肉味——我只想要那张闪卡！”",
+      "en": "\"Give away the noodles, keep the foil card—the original Chinese gacha.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 103,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1999 年时代切片），【童年抽卡鼻祖】元老蜡封 + 写实 103 EX",
+      "en": "SSR tier (1999 cultural relic) · [OG Chinese Gacha] Veteran Seal + 103 EX Realism"
+    },
+    "trait": {
+      "zh": "【童年抽卡鼻祖】元老蜡封 + 写实 103 EX：中国初代实体抽卡启蒙，自带抽包玄学光环。",
+      "en": "[OG Chinese Gacha] Veteran Seal + 103 EX Realism: The original childhood card-pack addiction."
+    },
+    "lore": {
+      "zh": "1999 年统一小浣熊干脆面附赠的水浒英雄卡，堪称中国 80/90 后最早的集换式抽卡启蒙。",
+      "en": "1999 snack-pack collectible cards that introduced an entire generation in China to pack-ripping."
+    },
+    "synergy": {
+      "zh": "最佳拍档：MEMEGACHA 铝箔包 · 天敌：吃腻烤肉味调料包",
+      "en": "Partner: Foil Booster Packs · Counter: Noodle Fatigue"
+    }
+  },
+  {
+    "id": "mini4wd",
+    "pool": "retro",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "双钻",
+    "year": 1998,
+    "name": {
+      "zh": "奥迪双钻四驱车",
+      "en": "Mini 4WD Racing Car"
+    },
+    "desc": {
+      "zh": "装上金超霸马达和橡胶导轮，在小区塑料跑道上追着跑了三公里只为喊一句“冲啊旋风冲锋”！",
+      "en": "Upgraded with a high-RPM motor and guide rollers—chased it down the block yelling 'Go Magnum!'"
+    },
+    "flavor": {
+      "zh": "“旋风冲锋龙卷风！！——哎呀飞出跑道掉沟里了。”",
+      "en": "\"Cyclone Magnum Tornado!! — oops, it flew straight into the bushes.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1998 年时代切片），【龙卷风过弯】元老蜡封",
+      "en": "SR tier (1998 cultural relic) · [Tornado Drift] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【龙卷风过弯】元老蜡封：高速冲刺无视减速带，但有 10% 概率飞出屏幕。",
+      "en": "[Tornado Drift] Veteran Seal: Blistering speed with a 10% chance of launching off-track."
+    },
+    "lore": {
+      "zh": "1998 年随《四驱兄弟》热播席卷全国小学门口的组装神物，每个男孩的第一个机械工程课。",
+      "en": "1998 schoolyard racing obsession that served as millions of kids' first mechanical workshop."
+    },
+    "synergy": {
+      "zh": "最佳拍档：充电镍氢电池 · 天敌：塑料跑道缺口",
+      "en": "Partner: Rechargeable Batteries · Counter: Missing Track Wall"
+    }
+  },
+  {
+    "id": "wenquxing",
+    "pool": "retro",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "英雄坛说",
+    "year": 1999,
+    "name": {
+      "zh": "文曲星电子词典",
+      "en": "Wenquxing E-Dictionary"
+    },
+    "desc": {
+      "zh": "爸妈花三百块买来查英语单词，结果全班都在黑白屏上通宵刷《黄金英雄坛说》和《猜数字》。",
+      "en": "Bought for English vocabulary—used 99% of the time for monochrome RPGs under the desk."
+    },
+    "flavor": {
+      "zh": "“我在查这个生词的意思（屏幕上正在打平安镇大盗）。”",
+      "en": "\"Just looking up a verb, Mom (secretly grinding a monochrome RPG).\""
+    },
+    "popVal": 90,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1999 年时代切片），【课桌武林】元老蜡封",
+      "en": "SR tier (1999 cultural relic) · [Desk Wuxia] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【课桌武林】元老蜡封：伪装成学习工具，在任何严厉巡查下保持 100% 隐蔽。",
+      "en": "[Desk Wuxia] Veteran Seal: Disguises itself as a study tool during every teacher patrol."
+    },
+    "lore": {
+      "zh": "90 年代末至 2000 年代初风靡中学的电子词典，《英雄坛说》成了无数人的文字 RPG 初恋。",
+      "en": "Turn-of-the-century Chinese electronic dictionary famed for its hidden monochrome RPG."
+    },
+    "synergy": {
+      "zh": "最佳拍档：小霸王学习机 · 天敌：没收至期末",
+      "en": "Partner: Subor Famiclone · Counter: Confiscated Till Finals"
+    }
+  },
+  {
+    "id": "tin_frog",
+    "pool": "retro",
+    "rarity": "R",
+    "img": null,
+    "watermark": "发条",
+    "year": 1988,
+    "name": {
+      "zh": "铁皮发条跳跳青蛙",
+      "en": "Wind-Up Tin Frog"
+    },
+    "desc": {
+      "zh": "拧紧侧面铁皮发条放在水泥地上，“咔哒咔哒”一跳一跳能蹦出三米远的复古铁皮玩具。",
+      "en": "Crank the side key and watch the painted tin frog hop clackety-clack across the floor."
+    },
+    "flavor": {
+      "zh": "“不需要 Wi-Fi，不需要充电，拧三圈就能开心一下午。”",
+      "en": "\"No Wi-Fi, no charging—three twists for an entire afternoon of joy.\""
+    },
+    "popVal": 89,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 78,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 R（1988 年时代切片），【机械发条】元老蜡封",
+      "en": "R tier (1988 cultural relic) · [Clockwork Hop] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【机械发条】元老蜡封：零电量依赖，越拧越有劲的纯粹机械快乐。",
+      "en": "[Clockwork Hop] Veteran Seal: Zero battery required—pure spring-loaded joy."
+    },
+    "lore": {
+      "zh": "80/90 年代经典中国铁皮发条玩具，鲜艳的绿底花纹至今仍是复古市集的头号镇摊宝。",
+      "en": "Classic 80s painted tin wind-up toy, still a beloved icon of Chinese retro nostalgia."
+    },
+    "synergy": {
+      "zh": "最佳拍档：掉瓷大搪瓷缸 · 天敌：拧断发条弹簧",
+      "en": "Partner: Enamel Mug · Counter: Overwound Spring"
+    }
+  },
+  {
+    "id": "white_rabbit",
+    "pool": "retro",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "大白兔",
+    "year": 1959,
+    "name": {
+      "zh": "大白兔奶糖（带糯米纸）",
+      "en": "White Rabbit Creamy Candy"
+    },
+    "desc": {
+      "zh": "外面裹着一层入口即化的神秘透明糯米纸，咬下去奶香浓郁——冬天冻硬了还能用来崩掉乳牙。",
+      "en": "Wrapped in magical edible rice paper—rich milky chew that turns rock-hard in winter."
+    },
+    "flavor": {
+      "zh": "“小时候一直以为外面那层透明塑料纸不能吃，剥了半天。”",
+      "en": "\"Spent half my childhood peeling off the edible rice paper by mistake.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 102,
+    "decSide": "real",
+    "rmxVal": 86,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 SR（1959 年时代切片），【糯米纸护盾】元老蜡封 + 写实 102 EX",
+      "en": "SR tier (1959 cultural relic) · [Edible Rice Paper] Veteran Seal + 102 EX Realism"
+    },
+    "trait": {
+      "zh": "【糯米纸护盾】元老蜡封 + 写实 102 EX：甜蜜奶香回复全队状态，顺便治愈一切坏心情。",
+      "en": "[Edible Rice Paper] Veteran Seal + 102 EX Realism: Sweet nostalgia that heals any bad mood."
+    },
+    "lore": {
+      "zh": "1959 年上海诞生的国民奶糖传奇，七颗大白兔等于一杯牛奶的广告语流传半个多世纪。",
+      "en": "Shanghai's iconic 1959 milk candy wrapped in edible rice paper, loved worldwide for decades."
+    },
+    "synergy": {
+      "zh": "最佳拍档：过年糖果盒 · 天敌：冬天零下咬太猛",
+      "en": "Partner: New Year Candy Tin · Counter: Winter Freeze"
+    }
+  },
+  {
+    "id": "jianlibao",
+    "pool": "retro",
+    "rarity": "R",
+    "img": null,
+    "watermark": "魔水",
+    "year": 1984,
+    "name": {
+      "zh": "健力宝橙色易拉罐",
+      "en": "Jianlibao Orange Soda Can"
+    },
+    "desc": {
+      "zh": "1984 年洛杉矶奥运会一战成名的“东方魔水”，过年饭桌上能喝到一罐橙色拉环就是最高规格。",
+      "en": "China's 1984 Olympic 'Magic Water'—popping an orange honey-citrus can meant peak festival luxury."
+    },
+    "flavor": {
+      "zh": "“小时候喝一口橙蜜味健力宝，觉得自己就是奥运冠军。”",
+      "en": "\"One sip of honey-orange fizz and you felt like an Olympian.\""
+    },
+    "popVal": 90,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 80,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 R（1984 年时代切片），【东方魔水】元老蜡封",
+      "en": "R tier (1984 cultural relic) · [Olympic Fizz] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【东方魔水】元老蜡封：蜂蜜橙香唤醒 80/90 年代黄金活力，全属性 +12。",
+      "en": "[Olympic Fizz] Veteran Seal: Honey-orange nostalgia sparks +12 golden-era energy."
+    },
+    "lore": {
+      "zh": "1984 年诞生的中国初代国民运动饮料，亮橙色易拉罐是几代人年夜饭桌上的金色回忆。",
+      "en": "1984 Chinese sports-soda legend whose bright orange cans defined family festival dinners."
+    },
+    "synergy": {
+      "zh": "最佳拍档：大白兔奶糖 · 天敌：摇晃后拉环喷泉",
+      "en": "Partner: White Rabbit Candy · Counter: Shaken Can"
+    }
+  },
+  {
+    "id": "kartrider",
+    "pool": "retro",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "漂移",
+    "year": 2006,
+    "name": {
+      "zh": "跑跑卡丁车 · 城镇高速",
+      "en": "KartRider Town Highway"
+    },
+    "desc": {
+      "zh": "在网吧把键盘方向键和 Shift 漂移键敲得噼啪作响，只为了练出连喷双喷冲进 1 分 50 秒！",
+      "en": "Hammering Arrow Keys and Shift in cybercafes just to chain double-drifts under 1:50."
+    },
+    "flavor": {
+      "zh": "“棉花糖 SR、尖峰 Pro——起跑喷火慢 0.1 秒就输了！”",
+      "en": "\"Miss the start boost by 0.1s and the whole cybercafe laughs.\""
+    },
+    "popVal": 92,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2006 年时代切片），【最佳化连喷】在过弯瞬间攒满蓝色氮气，一脚油门反超全场。",
+      "en": "SR tier (2006 cultural relic) · [Chain Drift Boost] Charges blue nitro around tight corners for a photo-finish overtake."
+    },
+    "trait": {
+      "zh": "【最佳化连喷】在过弯瞬间攒满蓝色氮气，一脚油门反超全场。",
+      "en": "[Chain Drift Boost] Charges blue nitro around tight corners for a photo-finish overtake."
+    },
+    "lore": {
+      "zh": "2006 年风靡全国的国民竞速网游，“城镇高速公路”成为一代人闭着眼都能背出来的地图。",
+      "en": "2006 racing phenomenon whose Town Highway drift lines live permanently in gamers' muscle memory."
+    },
+    "synergy": {
+      "zh": "最佳拍档：双飞燕鼠标键盘 · 天敌：终点线前被水苍蝇砸中",
+      "en": "Partner: Cybercafe Keyboard · Counter: Water Fly at Finish"
+    }
+  },
+  {
+    "id": "mir2_saber",
+    "pool": "retro",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "屠龙",
+    "year": 2001,
+    "name": {
+      "zh": "热血传奇 · 屠龙宝刀",
+      "en": "Legend of Mir Dragon Saber"
+    },
+    "desc": {
+      "zh": "2001 年全网吧围观一台电脑的至高荣耀——沙巴克城主扛在肩上的那把沉重玄铁巨刃。",
+      "en": "The 2001 cybercafe crown jewel—an entire room crowding behind one CRT just to glimpse it."
+    },
+    "flavor": {
+      "zh": "“沙巴克攻城战打响！今晚全网吧通宵不睡！”",
+      "en": "\"Siege of Sabuk starts at 8 PM—every CRT in town lights up!\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（2001 年时代切片），【沙城霸主】2001 传奇圣物",
+      "en": "UR tier (2001 cultural relic) · [Sabuk Overlord] 2001 MMO Relic"
+    },
+    "trait": {
+      "zh": "【沙城霸主】2001 传奇圣物：一刀烈火剑法劈开全场，自带网吧围观光环。",
+      "en": "[Sabuk Overlord] 2001 MMO Relic: Unleashes Flaming Sword aura drawing a crowd behind your chair."
+    },
+    "lore": {
+      "zh": "2001 年《热血传奇》最具传奇色彩的终极武器，定义了中国网游史整整二十年的“神装”想象。",
+      "en": "The 2001 MMO blade that defined high-tier loot prestige across two decades of Chinese gaming."
+    },
+    "synergy": {
+      "zh": "最佳拍档：网吧塑料烟灰缸 · 天敌：红名爆装备",
+      "en": "Partner: Cybercafe Ashtray · Counter: PK Drop"
+    }
+  },
+  {
+    "id": "pal_sword",
+    "pool": "retro",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "仙剑",
+    "year": 1995,
+    "name": {
+      "zh": "仙剑奇侠传 · 十里坡剑神",
+      "en": "PAL95 Ten-Mile Slope Sword"
+    },
+    "desc": {
+      "zh": "1995 年 DOS 时代的国产 RPG 巅峰：有人因为没找到船夫，硬生生在十里坡砍了半年小怪练到 71 级。",
+      "en": "1995 DOS RPG masterpiece—legend of a player who missed the boatman and grinded to Lv.71 on slimes."
+    },
+    "flavor": {
+      "zh": "“既不回头，何必不忘——以及，十里坡的小怪已经见我就跑了。”",
+      "en": "\"Grinded starter mobs for six months until unlocking Sword God.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1995 年时代切片），【十里坡苦修】元老蜡封 + 二创 96",
+      "en": "UR tier (1995 cultural relic) · [Starter-Zone God] Veteran Seal + 96 Remix"
+    },
+    "trait": {
+      "zh": "【十里坡苦修】元老蜡封 + 二创 96：在新手村刷满 999 次后出山即无敌。",
+      "en": "[Starter-Zone God] Veteran Seal + 96 Remix: Over-levels so hard in zone 1 that bosses surrender."
+    },
+    "lore": {
+      "zh": "1995 年大宇资讯经典 RPG，“十里坡剑神”真实玩家轶事更成为华语游戏圈流传至今的佳话。",
+      "en": "1995 Taiwanese RPG legend whose 'Ten-Mile Slope Sword God' grinding tale is Chinese gaming folklore."
+    },
+    "synergy": {
+      "zh": "最佳拍档：酒剑仙葫芦 · 天敌：锁妖塔迷宫",
+      "en": "Partner: Wine Sword Immortal · Counter: Demon Lock Maze"
+    }
+  },
+  {
+    "id": "ra2_apoc",
+    "pool": "retro",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "天启",
+    "year": 2000,
+    "name": {
+      "zh": "红警 2 · 天启坦克",
+      "en": "Red Alert 2 Apocalypse Tank"
+    },
+    "desc": {
+      "zh": "双管巨炮配履带轰鸣，点击出厂时低沉的“Soviet power supreme”响彻整间局域网机房。",
+      "en": "Twin-barrel treads rolling out to 'Soviet power supreme' across every 2000s LAN party."
+    },
+    "flavor": {
+      "zh": "“基洛夫空艇正在接近！快拉十辆天启坦克出来！”",
+      "en": "\"Kirov reporting! Roll out ten Apocalypse Tanks immediately!\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 93,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2000 年时代切片），【钢铁洪流】元老蜡封",
+      "en": "SSR tier (2000 cultural relic) · [Iron Treads] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【钢铁洪流】元老蜡封：双管主炮 + 防空导弹，正面平推一切花里胡哨。",
+      "en": "[Iron Treads] Veteran Seal: Twin cannons plus AA missiles crush every fragile gimmick."
+    },
+    "lore": {
+      "zh": "2000 年《红色警戒 2》最具统治力的标志性单位，是无数人局域网联机的启蒙神作。",
+      "en": "Westwood's iconic 2000 RTS juggernaut that ruled LAN parties across an entire generation."
+    },
+    "synergy": {
+      "zh": "最佳拍档：基洛夫空艇 · 天敌：尤里心灵控制",
+      "en": "Partner: Kirov Airship · Counter: Yuri Mind Control"
+    }
+  },
+  {
+    "id": "bubble_wrap",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "POP!",
+    "year": 1960,
+    "name": {
+      "zh": "快递防震气泡膜",
+      "en": "Endless Bubble Wrap"
+    },
+    "desc": {
+      "zh": "拆完快递后本体被扔在一边，所有人围着这张透明泡泡纸噼里啪啦捏半小时停不下来。",
+      "en": "Ignore the actual package—everyone sits popping tiny air bubbles for thirty straight minutes."
+    },
+    "flavor": {
+      "zh": "“啪！啪！啪！——比任何解压 App 都管用。”",
+      "en": "\"Pop. Pop. Pop. Superior to every meditation app ever coded.\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 84,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 N（1960 年时代切片），【无限解压】每次捏爆气泡清除 1 层焦虑，手感媲美撕铝箔卡包。",
+      "en": "N tier (1960 cultural relic) · [Tactile Zen] Each pop melts away stress—second only to tearing a 3D foil pack."
+    },
+    "trait": {
+      "zh": "【无限解压】每次捏爆气泡清除 1 层焦虑，手感媲美撕铝箔卡包。",
+      "en": "[Tactile Zen] Each pop melts away stress—second only to tearing a 3D foil pack."
+    },
+    "lore": {
+      "zh": "原本 1957 年被发明当立体壁纸，阴差阳错成了全人类最上头的物理减压神器。",
+      "en": "Invented in 1957 as textured wallpaper, accidentally becoming humanity's favorite stress toy."
+    },
+    "synergy": {
+      "zh": "最佳拍档：拆快递小刀 · 天敌：全是捏不响的泄气泡",
+      "en": "Partner: Box Cutter · Counter: Pre-Popped Sheet"
+    }
+  },
+  {
+    "id": "rubber_duck",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🦆",
+    "year": 1999,
+    "name": {
+      "zh": "程序员调试小黄鸭",
+      "en": "Rubber Duck Debugger"
+    },
+    "desc": {
+      "zh": "坐在显示器旁的塑料小黄鸭：只要你把 Bug 一行行讲给它听，讲到一半你自己就突然找到原因了。",
+      "en": "Explain your broken code line by line to a silent plastic duck—and magically spot the bug halfway."
+    },
+    "flavor": {
+      "zh": "“谢谢你小黄鸭，你一句话没说却帮我修好了线上事故。”",
+      "en": "\"Thanks, duck. You said nothing and saved production.\""
+    },
+    "popVal": 89,
+    "popSide": "niche",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1999 年时代切片），【静默顿悟】元老蜡封",
+      "en": "R tier (1999 cultural relic) · [Silent Epiphany] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【静默顿悟】元老蜡封：对着小黄鸭复盘一遍卡组，立刻发现隐藏最优解。",
+      "en": "[Silent Epiphany] Veteran Seal: Explaining your strategy out loud reveals the winning play."
+    },
+    "lore": {
+      "zh": "源自 1999 年经典编程书《程序员修炼之道》的“小黄鸭调试法”，全球极客工位必备吉祥物。",
+      "en": "Born from 1999's The Pragmatic Programmer, now the patron saint of every developer desk."
+    },
+    "synergy": {
+      "zh": "最佳拍档：经典蓝屏 BSOD · 天敌：讲完三遍还没找到 Bug",
+      "en": "Partner: Stack Overflow · Counter: Heisenbug"
+    }
+  },
+  {
+    "id": "wifi_router_reboot",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "重启",
+    "year": 2005,
+    "name": {
+      "zh": "万能修理法：重启路由器",
+      "en": "Unplug It for 10 Seconds"
+    },
+    "desc": {
+      "zh": "不管网速卡顿、游戏 460 还是网页打不开，拔掉电源默数十秒再插上，90% 的科技故障当场痊愈。",
+      "en": "Lag spike? Dropped packets? Unplug power, count to ten, plug back in—90% of tech cured."
+    },
+    "flavor": {
+      "zh": "“IT 工程师的第一条圣经：你重启试过了吗？”",
+      "en": "\"IT Support Rule #1: Have you tried turning it off and on again?\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2005 年时代切片），【十秒圣光】拔电重启重置所有异常状态，专治一切玄学卡顿。",
+      "en": "R tier (2005 cultural relic) · [10-Second Reset] Cycles power to cleanse every mysterious lag debuff."
+    },
+    "trait": {
+      "zh": "【十秒圣光】拔电重启重置所有异常状态，专治一切玄学卡顿。",
+      "en": "[10-Second Reset] Cycles power to cleanse every mysterious lag debuff."
+    },
+    "lore": {
+      "zh": "互联网时代最朴素也最有效的故障排查魔法，跨越软硬件通用至今。",
+      "en": "The most reliable troubleshooting spell of the digital age across every device on Earth."
+    },
+    "synergy": {
+      "zh": "最佳拍档：Chrome 小恐龙 · 天敌：运营商欠费停机",
+      "en": "Partner: Chrome Dino · Counter: Unpaid Internet Bill"
+    }
+  },
+  {
+    "id": "ctrl_z",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "Ctrl+Z",
+    "year": 1983,
+    "name": {
+      "zh": "人类最伟大的发明 Ctrl+Z",
+      "en": "Undo Shortcut (Ctrl+Z)"
+    },
+    "desc": {
+      "zh": "写错字、误删段落、手滑改坏图层时拯救人类理智的神圣组合键——可惜现实生活里按不到。",
+      "en": "Saves human sanity from typos and ruined layers—if only real life had one."
+    },
+    "flavor": {
+      "zh": "“刚把咖啡打翻在键盘上，下意识按了一下 Ctrl+Z。”",
+      "en": "\"Spilled coffee on my desk and reflexively reached for Ctrl+Z.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 102,
+    "decSide": "real",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1983 年时代切片），【时间回溯】元老蜡封 + 写实 102 EX",
+      "en": "SR tier (1983 cultural relic) · [Time Rewind] Veteran Seal + 102 EX Realism"
+    },
+    "trait": {
+      "zh": "【时间回溯】元老蜡封 + 写实 102 EX：撤销刚刚发生的一次致命失误。",
+      "en": "[Time Rewind] Veteran Seal + 102 EX Realism: Erases one catastrophic mistake cleanly."
+    },
+    "lore": {
+      "zh": "1983 年起成为图形界面撤销标准，如今已深深植入现代人的大脑反射弧。",
+      "en": "Graphical UI standard since 1983, wired so deeply into brains we try using it on paper."
+    },
+    "synergy": {
+      "zh": "最佳拍档：Ctrl+S 软盘 · 天敌：撤销步数已达上限",
+      "en": "Partner: Ctrl+S · Counter: Undo History Full"
+    }
+  },
+  {
+    "id": "dark_mode",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🌙",
+    "year": 2018,
+    "name": {
+      "zh": "深色模式护眼结界",
+      "en": "Dark Mode Sanctuary"
+    },
+    "desc": {
+      "zh": "凌晨两点打开一个纯白背景网站瞬间被闪瞎双眼后，切换深色模式仿佛回到宇宙母港。",
+      "en": "Opening a blinding white webpage at 2 AM vs. toggling Dark Mode—instant ocular salvation."
+    },
+    "flavor": {
+      "zh": "“光亮吸引飞蛾，暗黑吸引程序员和夜猫子。”",
+      "en": "\"Light attracts bugs; Dark Mode attracts legends.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2018 年时代切片），【暗夜美学】贴合 MEMEGACHA 深炭鎏金舞台，全屏视觉舒适度 +50%。",
+      "en": "R tier (2018 cultural relic) · [Midnight Comfort] Harmonizes with obsidian-gold aesthetics for +50% eye comfort."
+    },
+    "trait": {
+      "zh": "【暗夜美学】贴合 MEMEGACHA 深炭鎏金舞台，全屏视觉舒适度 +50%。",
+      "en": "[Midnight Comfort] Harmonizes with obsidian-gold aesthetics for +50% eye comfort."
+    },
+    "lore": {
+      "zh": "2018 年起席卷所有操作系统与应用的界面革命，彻底拯救了全球熬夜党的视网膜。",
+      "en": "The 2018 OS-wide UI revolution that rescued late-night browsers worldwide."
+    },
+    "synergy": {
+      "zh": "最佳拍档：沙二队友闪光弹（天敌） · 天敌：强制纯白登录页",
+      "en": "Partner: 2 AM Browsing · Counter: Pure White Flashbang"
+    }
+  },
+  {
+    "id": "incognito_hat",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🕶️",
+    "year": 2008,
+    "name": {
+      "zh": "无痕浏览墨镜侦探",
+      "en": "Incognito Mode Hat"
+    },
+    "desc": {
+      "zh": "戴着礼帽与圆墨镜的神秘小图标——主要用于查一些不好意思留在搜索历史里的奇怪冷知识。",
+      "en": "Fedora and shades icon—primarily used to Google embarrassing spelling questions."
+    },
+    "flavor": {
+      "zh": "“我开无痕只是想查一下‘尴尬’两个字怎么写！”",
+      "en": "\"Opened Incognito purely to check how to spell 'definitely.'\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2008 年时代切片），【不留痕迹】二创 95",
+      "en": "R tier (2008 cultural relic) · [Zero History] 95 Remix"
+    },
+    "trait": {
+      "zh": "【不留痕迹】二创 95：悄悄完成一次高风险操作而不被记录在案。",
+      "en": "[Zero History] 95 Remix: Pulls off questionable searches with spotless browser logs."
+    },
+    "lore": {
+      "zh": "2008 年随 Chrome 普及的隐私模式图标，成为互联网最心照不宣的幽默符号之一。",
+      "en": "Iconic 2008 Chrome privacy emblem, immortalized in countless harmless self-roast jokes."
+    },
+    "synergy": {
+      "zh": "最佳拍档：奇怪的知识增加了 · 天敌：路由器后台日志",
+      "en": "Partner: Weird Knowledge Cat · Counter: ISP Logs"
+    }
+  },
+  {
+    "id": "battery_aa",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "AA",
+    "year": 1990,
+    "name": {
+      "zh": "遥控器拍打回血五号电池",
+      "en": "TV Remote Slap-to-Revive AA"
+    },
+    "desc": {
+      "zh": "电视遥控器没电时不需要换新电池——打开后盖把两节五号电池互相调换位置再拍两下，又能撑半年。",
+      "en": "Dead TV remote? Never buy new batteries—just swap the two AAs, spin them, and slap it twice."
+    },
+    "flavor": {
+      "zh": "“调换一下位置再搓两下，物理化学奇迹发生了！”",
+      "en": "\"Swap their slots and spin them—six more months of channel surfing!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（1990 年时代切片），【搓电池玄学】元老蜡封",
+      "en": "N tier (1990 cultural relic) · [Battery Spin] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【搓电池玄学】元老蜡封：在资源见底时强行榨出额外 20% 续航。",
+      "en": "[Battery Spin] Veteran Seal: Squeezes an impossible extra 20% juice out of empty cells."
+    },
+    "lore": {
+      "zh": "跨越全球家庭的奇妙共识：几乎每个人都曾通过拍打和旋转遥控器电池成功延寿数月。",
+      "en": "Global household sorcery practiced on every living-room couch since the 1980s."
+    },
+    "synergy": {
+      "zh": "最佳拍档：任天堂 Game Boy · 天敌：电池漏液白粉",
+      "en": "Partner: Game Boy · Counter: Acid Corrosion"
+    }
+  },
+  {
+    "id": "instant_noodle_lid",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "泡面盖",
+    "year": 1998,
+    "name": {
+      "zh": "泡面压盖神器（Kindle/课本）",
+      "en": "Instant Noodle Lid Weight"
+    },
+    "desc": {
+      "zh": "热水冲进泡面桶后，手边最贵重的电子书阅读器或高数课本瞬间沦为三分钟压盖配重块。",
+      "en": "Pour boiling water, then place your most expensive e-reader or textbook on top for 3 minutes."
+    },
+    "flavor": {
+      "zh": "“买前生产力，买后盖泡面——三分钟刚刚好！”",
+      "en": "\"Bought for productivity; achieved enlightenment holding down ramen steam.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1998 年时代切片），【三分钟等待】用最昂贵的设备压住最朴素的泡面，香气弥漫全场。",
+      "en": "R tier (1998 cultural relic) · [3-Minute Steam] Deploys high-end tech for humble ramen thermodynamics."
+    },
+    "trait": {
+      "zh": "【三分钟等待】用最昂贵的设备压住最朴素的泡面，香气弥漫全场。",
+      "en": "[3-Minute Steam] Deploys high-end tech for humble ramen thermodynamics."
+    },
+    "lore": {
+      "zh": "全球网友对 Kindle 与厚重教材最具爱意的调侃，三分钟揭盖瞬间香气无敌。",
+      "en": "Universal joke uniting e-reader owners and late-night college students everywhere."
+    },
+    "synergy": {
+      "zh": "最佳拍档：绿皮火车硬座 · 天敌：忘记放调料包",
+      "en": "Partner: Green Train Seat · Counter: Forgot Flavor Packet"
+    }
+  },
+  {
+    "id": "lego_brick",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "🧱",
+    "year": 1958,
+    "name": {
+      "zh": "地毯上隐形的 2×4 乐高积木",
+      "en": "Stepping on a 2x4 LEGO Brick"
+    },
+    "desc": {
+      "zh": "平时是最具创造力的拼搭艺术，但只要在关灯的卧室地毯上光脚踩到一颗，伤害直逼 99999 点。",
+      "en": "Peak creative engineering by day; a 99,999-damage barefoot landmine in the dark by night."
+    },
+    "flavor": {
+      "zh": "“那一秒的无声呐喊，响彻了整个银河系。”",
+      "en": "\"A silent scream heard across three galaxies.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 104,
+    "decSide": "real",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1958 年时代切片），【暗夜地雷】元老蜡封 + 写实 104 EX",
+      "en": "SSR tier (1958 cultural relic) · [Barefoot Mine] Veteran Seal + 104 EX Realism"
+    },
+    "trait": {
+      "zh": "【暗夜地雷】元老蜡封 + 写实 104 EX：布设隐形积木陷阱，造成无视护甲的足底真实暴击。",
+      "en": "[Barefoot Mine] Veteran Seal + 104 EX Realism: Deals armor-piercing true damage in the dark."
+    },
+    "lore": {
+      "zh": "1958 年定型的丹麦精密塑料积木，以超越钢铁的棱角硬度成为全球幽默伤害计量巅峰。",
+      "en": "Precision Danish plastic since 1958—scientifically the sharpest object known to bare feet."
+    },
+    "synergy": {
+      "zh": "最佳拍档：诺基亚 3310 · 天敌：厚底拖鞋",
+      "en": "Partner: Nokia 3310 · Counter: Thick Slippers"
+    }
+  },
+  {
+    "id": "tangled_earbuds",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "🎧",
+    "year": 2004,
+    "name": {
+      "zh": "放进口袋自动打死结的有线耳机",
+      "en": "Self-Knotting Wired Earbuds"
+    },
+    "desc": {
+      "zh": "放进裤兜前明明整整齐齐绕成了圆圈，三分钟后拿出来却演变成了拓扑学教授都解不开的死结。",
+      "en": "Coiled neatly before entering your pocket—emerges three minutes later as a PhD topology knot."
+    },
+    "flavor": {
+      "zh": "“它在口袋里一定偷偷长出了两只手自己打结。”",
+      "en": "\"Spontaneous pocket entropy defies all known laws of physics.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2004 年时代切片），【拓扑缠绕】强行把对手的出牌顺序拧成一团乱麻，拖慢对方节奏。",
+      "en": "N tier (2004 cultural relic) · [Pocket Entropy] Ties the opponent's combo into an unsolvable mathematical knot."
+    },
+    "trait": {
+      "zh": "【拓扑缠绕】强行把对手的出牌顺序拧成一团乱麻，拖慢对方节奏。",
+      "en": "[Pocket Entropy] Ties the opponent's combo into an unsolvable mathematical knot."
+    },
+    "lore": {
+      "zh": "蓝牙耳机普及前全人类每天必做的手指解谜训练，甚至真有物理学家专门发过论文研究它。",
+      "en": "Real physicists literally published papers explaining why earbud cords knot themselves."
+    },
+    "synergy": {
+      "zh": "最佳拍档：256MB 口香糖 MP3 · 天敌：蓝牙真无线",
+      "en": "Partner: USB MP3 Stick · Counter: Wireless Earbuds"
+    }
+  },
+  {
+    "id": "alarm_snooze",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "再睡5分",
+    "year": 2008,
+    "name": {
+      "zh": "连设八个的 5 分钟贪睡闹钟",
+      "en": "Eight 5-Minute Snooze Alarms"
+    },
+    "desc": {
+      "zh": "07:00、07:05、07:10、07:15、07:20……结果在 07:25 那次直接关掉睡到了 09:30。",
+      "en": "7:00, 7:05, 7:10, 7:15, 7:20... accidentally dismissed at 7:25 and woke up at 9:30."
+    },
+    "flavor": {
+      "zh": "“再眯五分钟，就五分钟——怎么天亮这么透了？！”",
+      "en": "\"Just five more minutes—why is the sun directly overhead?!\""
+    },
+    "popVal": 97,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2008 年时代切片），【时间折叠术】闭眼 5 分钟，睁眼瞬间快进 2 小时。",
+      "en": "R tier (2008 cultural relic) · [Time Warp] Closing your eyes for 5 minutes fast-forwards reality by 2 hours."
+    },
+    "trait": {
+      "zh": "【时间折叠术】闭眼 5 分钟，睁眼瞬间快进 2 小时。",
+      "en": "[Time Warp] Closing your eyes for 5 minutes fast-forwards reality by 2 hours."
+    },
+    "lore": {
+      "zh": "现代智能手机闹钟界面最真实的众生相，每排绿色开关都是昨晚充满希望的自己。",
+      "en": "Every row of green alarm toggles represents last night's optimistic self-deception."
+    },
+    "synergy": {
+      "zh": "最佳拍档：早八人黑眼圈 · 天敌：妈妈掀被子",
+      "en": "Partner: 8 AM Dark Circles · Counter: Mom Pulling Blanket"
+    }
+  },
+  {
+    "id": "captcha_loading",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "99%",
+    "year": 2006,
+    "name": {
+      "zh": "永远卡在 99% 的进度条",
+      "en": "Stuck at 99% Progress Bar"
+    },
+    "desc": {
+      "zh": "前 99% 只用了三秒钟，最后那 1% 却让你深情凝视了整整二十分钟，丝毫不敢点取消。",
+      "en": "First 99% took three seconds; that final 1% holds you hostage for twenty agonizing minutes."
+    },
+    "flavor": {
+      "zh": "“它到底是在工作，还是已经死机了？！”",
+      "en": "\"Is it finishing or frozen forever? Dare not click Cancel.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2006 年时代切片），【99% 悬念】让对手陷入无限等待与焦虑，心理防线逐步瓦解。",
+      "en": "N tier (2006 cultural relic) · [Eternal 99%] Suspends the rival in agonizing suspense between hope and reboot."
+    },
+    "trait": {
+      "zh": "【99% 悬念】让对手陷入无限等待与焦虑，心理防线逐步瓦解。",
+      "en": "[Eternal 99%] Suspends the rival in agonizing suspense between hope and reboot."
+    },
+    "lore": {
+      "zh": "计算机史上最神秘的时间膨胀现象，验证了爱因斯坦相对论在软件安装界面的真实存在。",
+      "en": "Software's greatest proof of relativity: the last 1% takes 90% of the total time."
+    },
+    "synergy": {
+      "zh": "最佳拍档：经典蓝屏 BSOD · 天敌：固态硬盘秒加载",
+      "en": "Partner: Classic BSOD · Counter: NVMe SSD"
+    }
+  },
+  {
+    "id": "sticky_note_pwd",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "123456",
+    "year": 1995,
+    "name": {
+      "zh": "贴在显示器边框的密码便利贴",
+      "en": "Password Sticky Note on Monitor"
+    },
+    "desc": {
+      "zh": "系统要求包含大小写、数字、特殊符号和莎士比亚十四行诗，于是所有人把它写在了黄色便利贴上。",
+      "en": "Requires uppercase, symbol, haiku, and moon phase—so everyone wrote it on a yellow sticky note."
+    },
+    "flavor": {
+      "zh": "“最严密的安全策略，最终败给了显示器右下角。”",
+      "en": "\"Military-grade password rules defeated by a 3-inch Post-it.\""
+    },
+    "popVal": 92,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（1995 年时代切片），【明文加密】元老蜡封",
+      "en": "N tier (1995 cultural relic) · [Plaintext Bluff] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【明文加密】元老蜡封：看似破绽百出，反而让高阶黑客怀疑是陷阱。",
+      "en": "[Plaintext Bluff] Veteran Seal: So blatantly visible that master hackers assume it's a trap."
+    },
+    "lore": {
+      "zh": "全球办公室最常见的信息安全冷笑话，与“忘记密码 → 新密码不能与旧密码相同”并称双绝。",
+      "en": "Office cybersecurity's favorite irony alongside 'New password cannot match old password.'"
+    },
+    "synergy": {
+      "zh": "最佳拍档：大眼回形针 · 天敌：密码管理器",
+      "en": "Partner: Clippy · Counter: Password Manager"
+    }
+  },
+  {
+    "id": "new_pwd_same",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "密码",
+    "year": 2012,
+    "name": {
+      "zh": "新密码不能与当前密码相同",
+      "en": "New Password Cannot Match Old"
+    },
+    "desc": {
+      "zh": "输入密码提示错误，点“忘记密码”重置，输入你刚试的那个密码——系统报错：不能与旧密码相同！",
+      "en": "Login says wrong password. Reset password. Type the exact same one: 'Cannot reuse current password!'"
+    },
+    "flavor": {
+      "zh": "“那你刚才为什么说我输错了啊？！！”",
+      "en": "\"THEN WHY DIDN'T YOU LET ME LOG IN FIVE SECONDS AGO?!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 93,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2012 年时代切片），【逻辑悖论】强行让对手陷入自我怀疑，顺手消耗对方一回合。",
+      "en": "R tier (2012 cultural relic) · [Auth Paradox] Traps the opponent in an infuriating circular validation loop."
+    },
+    "trait": {
+      "zh": "【逻辑悖论】强行让对手陷入自我怀疑，顺手消耗对方一回合。",
+      "en": "[Auth Paradox] Traps the opponent in an infuriating circular validation loop."
+    },
+    "lore": {
+      "zh": "互联网用户血压飙升榜常年冠军，几乎每个人都和登录框吵过这一架。",
+      "en": "Perennial #1 cause of harmless keyboard frustration across the entire World Wide Web."
+    },
+    "synergy": {
+      "zh": "最佳拍档：请选出红绿灯 · 天敌：一键扫码登录",
+      "en": "Partner: Traffic Light Captcha · Counter: Passkeys"
+    }
+  },
+  {
+    "id": "skip_intro",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "跳过片头",
+    "year": 2017,
+    "name": {
+      "zh": "流媒体救星「跳过片头」按钮",
+      "en": "The Sacred 'Skip Intro' Button"
+    },
+    "desc": {
+      "zh": "刷剧连看十集时屏幕右下角亮起的金色神按钮，轻轻一点省下 90 秒立刻接上高能剧情。",
+      "en": "The glowing corner button during binge sessions—saves 90 seconds straight to the cliffhanger."
+    },
+    "flavor": {
+      "zh": "“除了《灌篮高手》和《边缘行者》，其他片头我全跳！”",
+      "en": "\"Skipped every intro—except the absolute bangers.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 92,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2017 年时代切片），【直奔高潮】开启极速节奏，跳过所有废话前摇直接结算爽点。",
+      "en": "R tier (2017 cultural relic) · [Straight to Action] Skips slow build-up and jumps right to the payoff."
+    },
+    "trait": {
+      "zh": "【直奔高潮】开启极速节奏，跳过所有废话前摇直接结算爽点。",
+      "en": "[Straight to Action] Skips slow build-up and jumps right to the payoff."
+    },
+    "lore": {
+      "zh": "2017 年流媒体平台推出的神级微交互，被网友评为近十年最贴心的 UI 设计之一。",
+      "en": "2017 streaming micro-interaction celebrated worldwide as peak quality-of-life UX."
+    },
+    "synergy": {
+      "zh": "最佳拍档：电子榨菜 · 天敌：好听到舍不得跳的 OP",
+      "en": "Partner: Digital Pickles · Counter: Unskippable Banger OP"
+    }
+  },
+  {
+    "id": "tab_hoarder",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "99+",
+    "year": 2015,
+    "name": {
+      "zh": "浏览器开了 147 个标签页",
+      "en": "147 Open Browser Tabs (:D)"
+    },
+    "desc": {
+      "zh": "顶部标签栏已经缩成密密麻麻的小图标，手机 Chrome 的数字早变成了微笑的 `:D`，但每个都不能关！",
+      "en": "Desktop tabs shrunk to microscopic slivers, mobile tab count turned into ':D'—yet every single one is 'important.'"
+    },
+    "flavor": {
+      "zh": "“别关！！那第 83 个标签页我下个月一定会看的！”",
+      "en": "\"DON'T CLOSE IT! I'm totally going to read Tab #83 next month!\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2015 年时代切片），【内存吞噬】每多保留 10 个未读标签页，卡组知识储备（心理上）+100%。",
+      "en": "SR tier (2015 cultural relic) · [RAM Devourer] Emotionally increases knowledge by +100% while eating 16GB of memory."
+    },
+    "trait": {
+      "zh": "【内存吞噬】每多保留 10 个未读标签页，卡组知识储备（心理上）+100%。",
+      "en": "[RAM Devourer] Emotionally increases knowledge by +100% while eating 16GB of memory."
+    },
+    "lore": {
+      "zh": "当代数字松鼠症的真实写照，关掉所有标签页那一刻的解脱感堪比搬新家。",
+      "en": "Digital hoarding at its finest—closing all 147 tabs feels like spiritual rebirth."
+    },
+    "synergy": {
+      "zh": "最佳拍档：经典蓝屏 BSOD · 天敌：浏览器意外崩溃",
+      "en": "Partner: 32GB RAM · Counter: Browser Crash"
+    }
+  },
+  {
+    "id": "autocorrect_fail",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "手滑",
+    "year": 2011,
+    "name": {
+      "zh": "输入法社死自动联想",
+      "en": "Chaotic Autocorrect Fail"
+    },
+    "desc": {
+      "zh": "明明想给领导回复“收到，马上改”，输入法却自作聪明发出去一句让你连夜买站票逃离地球的话。",
+      "en": "Meant to reply 'Got it, on it!'—autocorrect fired off a sentence requiring immediate witness protection."
+    },
+    "flavor": {
+      "zh": "“两分钟撤回时限，是人类史上最漫长的 120 秒。”",
+      "en": "\"Two-minute unsend window—the longest 120 seconds in history.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 94,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2011 年时代切片），【随机整活】把原本平淡的台词替换成全场爆笑的离谱错别字。",
+      "en": "N tier (2011 cultural relic) · [Ducking Typo] Replaces serious lines with hilarious accidental comedy."
+    },
+    "trait": {
+      "zh": "【随机整活】把原本平淡的台词替换成全场爆笑的离谱错别字。",
+      "en": "[Ducking Typo] Replaces serious lines with hilarious accidental comedy."
+    },
+    "lore": {
+      "zh": "拼音九宫格与英文自动纠错联手制造了互联网一半以上的群聊名场面。",
+      "en": "Responsible for at least half of all legendary group-chat screenshot comedy."
+    },
+    "synergy": {
+      "zh": "最佳拍档：撤回一条消息 · 天敌：超过两分钟不能撤回",
+      "en": "Partner: Unsend Button · Counter: 2-Minute Limit"
+    }
+  },
+  {
+    "id": "unsend_mystery",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "已撤回",
+    "year": 2015,
+    "name": {
+      "zh": "「对方撤回了一条消息」",
+      "en": "'Message Was Unsent'"
+    },
+    "desc": {
+      "zh": "比任何明文挑衅都更能勾起全群好奇心的七个字：到底发了什么见不得人的惊天大瓜？！",
+      "en": "Seven words that instantly awaken 100% detective mode in every single group member."
+    },
+    "flavor": {
+      "zh": "“我刚才隐约瞥见三个字，快老实交代你撤回了啥！”",
+      "en": "\"I saw half a word in the preview—confess immediately!\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 93,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2015 年时代切片），【悬念拉满】撤回一张关键牌，让对手整局都在猜测你藏了什么底牌。",
+      "en": "R tier (2015 cultural relic) · [Peak Curiosity] Hides a move to trigger maximum paranoia in the group chat."
+    },
+    "trait": {
+      "zh": "【悬念拉满】撤回一张关键牌，让对手整局都在猜测你藏了什么底牌。",
+      "en": "[Peak Curiosity] Hides a move to trigger maximum paranoia in the group chat."
+    },
+    "lore": {
+      "zh": "聊天软件撤回功能上线后，反而把“发错字”升级成了全群吃瓜的头号互动事件。",
+      "en": "Intended to hide mistakes; instead turned typos into group-wide mystery investigations."
+    },
+    "synergy": {
+      "zh": "最佳拍档：输入法社死 · 天敌：开了防撤回插件的群友",
+      "en": "Partner: Autocorrect Fail · Counter: Fast Notification Reader"
+    }
+  },
+  {
+    "id": "capybara_zen",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "卡皮巴拉",
+    "year": 2022,
+    "name": {
+      "zh": "情绪稳定卡皮巴拉",
+      "en": "Unbothered Capybara"
+    },
+    "desc": {
+      "zh": "头顶顶着橘子、泡在热腾腾温泉里、任凭鳄鱼和小鸟趴在背上也眼神波澜不惊的佛系水豚。",
+      "en": "Balancing a tangerine on its head in a hot spring while birds and gators chill nearby."
+    },
+    "flavor": {
+      "zh": "“天塌下来，也不能打扰卡皮巴拉泡温泉。”",
+      "en": "\"The sky could fall and this capybara wouldn't blink.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 90,
+    "decSide": "real",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2022 年时代切片），【绝对情绪稳定】二创 96",
+      "en": "SR tier (2022 cultural relic) · [Ultimate Chill] 96 Remix"
+    },
+    "trait": {
+      "zh": "【绝对情绪稳定】二创 96：免疫一切破防、挑衅与焦虑负面效果。",
+      "en": "[Ultimate Chill] 96 Remix: Completely immune to tilt, rage, and bad-RNG anxiety."
+    },
+    "lore": {
+      "zh": "2022 年起借“豚门”与洗脑神曲走红全球的治愈系顶流，成为当代年轻人最向往的精神状态。",
+      "en": "Global 2022 icon of unshakeable calm—the internet's undisputed spirit animal of peace."
+    },
+    "synergy": {
+      "zh": "最佳拍档：顶橘子温泉 · 天敌：无（万物皆可贴贴）",
+      "en": "Partner: Hot Spring Tangerine · Counter: None (Friends with All)"
+    }
+  },
+  {
+    "id": "orange_cat_brain",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "橘猫",
+    "year": 2021,
+    "name": {
+      "zh": "全宇宙共享一颗脑细胞的橘猫",
+      "en": "One Orange Braincell"
+    },
+    "desc": {
+      "zh": "据全球铲屎官观测，全世界所有橘猫加起来只共享一颗脑细胞，而且今天显然没轮到你家这只。",
+      "en": "Scientific consensus: all orange cats on Earth share a single braincell, and today isn't his turn."
+    },
+    "flavor": {
+      "zh": "“大橘为重——虽然不太聪明，但饭盆空了第一个知道。”",
+      "en": "\"Zero thoughts behind those eyes, 100% pure lovable chaos.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 91,
+    "decSide": "real",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2021 年时代切片），【单核超频】二创 95",
+      "en": "SR tier (2021 cultural relic) · [Shared Braincell] 95 Remix"
+    },
+    "trait": {
+      "zh": "【单核超频】二创 95：偶尔接通宇宙脑细胞时爆发出惊人神操作。",
+      "en": "[Shared Braincell] 95 Remix: When the cosmic signal connects, delivers unexpected genius."
+    },
+    "lore": {
+      "zh": "全球吸猫社区最欢乐的跨文化共识，用满满爱意调侃胖橘呆萌又干饭积极的日常。",
+      "en": "Beloved global cat-community lore celebrating goofy, food-motivated orange tabbies."
+    },
+    "synergy": {
+      "zh": "最佳拍档：弹琴橘猫 / 哈基米 · 天敌：空猫粮碗",
+      "en": "Partner: Keyboard Cat · Counter: Empty Food Bowl"
+    }
+  },
+  {
+    "id": "midnight_fridge",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "冰箱",
+    "year": 2010,
+    "name": {
+      "zh": "凌晨两点反复打开的冰箱门",
+      "en": "The 2 AM Fridge Check"
+    },
+    "desc": {
+      "zh": "明知里面只有半瓶矿泉水和一根葱，还是隔二十分钟就打开门降低期望再凝视一遍。",
+      "en": "Knows full well it only holds water and a lemon—opens it again 20 minutes later with lower standards."
+    },
+    "flavor": {
+      "zh": "“也许这次打开，里面会自己刷出一盘炸鸡呢？”",
+      "en": "\"Checking again just in case snacks spawned since 1:40 AM.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2010 年时代切片），【降低标准】每次重开冰箱都会自动下调心理预期，直到半块饼干都像大餐。",
+      "en": "N tier (2010 cultural relic) · [Lowered Standards] Re-checks empty inventory until even a cracker feels legendary."
+    },
+    "trait": {
+      "zh": "【降低标准】每次重开冰箱都会自动下调心理预期，直到半块饼干都像大餐。",
+      "en": "[Lowered Standards] Re-checks empty inventory until even a cracker feels legendary."
+    },
+    "lore": {
+      "zh": "全人类共通的深夜厨房仪式，被网友戏称为“现实生活中的存档点”。",
+      "en": "Universal midnight ritual affectionately nicknamed 'opening your real-life save menu.'"
+    },
+    "synergy": {
+      "zh": "最佳拍档：疯狂星期四 · 天敌：打开只剩冰块",
+      "en": "Partner: Late-Night Hunger · Counter: Only Condiments"
+    }
+  },
+  {
+    "id": "ikea_shark",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "🦈",
+    "year": 2014,
+    "name": {
+      "zh": "宜家一米大鲨鱼 Blåhaj",
+      "en": "IKEA Blåhaj Plush Shark"
+    },
+    "desc": {
+      "zh": "眼神呆萌、嘴角微微上扬的蓝灰毛绒大鲨鱼，从家居卖场一路逆袭成全球年轻人卧室顶流室友。",
+      "en": "Goofy blue plush shark that swam out of IKEA showrooms into millions of bedrooms worldwide."
+    },
+    "flavor": {
+      "zh": "“一米长的大鲨鱼，抱起来刚好挡住所有生活烦恼。”",
+      "en": "\"One meter of soft plush shark absorbing all modern stress.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 91,
+    "decSide": "real",
+    "rmxVal": 95,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2014 年时代切片），【毛绒拥抱】二创 95",
+      "en": "SR tier (2014 cultural relic) · [Plush Shield] 95 Remix"
+    },
+    "trait": {
+      "zh": "【毛绒拥抱】二创 95：柔软防御吸收一切精神暴击，治愈感拉满。",
+      "en": "[Plush Shield] 95 Remix: Absorbs emotional crits with one meter of cuddly comfort."
+    },
+    "lore": {
+      "zh": "2014 年起在全球社交网络爆红的毛绒鲨鱼，衍生出穿西装、看电脑、逛超市等海量拟人晒图。",
+      "en": "Iconic 2014 plush shark celebrated worldwide in photos sitting at desks and eating dinner."
+    },
+    "synergy": {
+      "zh": "最佳拍档：卡皮巴拉 · 天敌：洗衣机甩干变形",
+      "en": "Partner: Capybara · Counter: Overstuffed Washer"
+    }
+  },
+  {
+    "id": "mechanical_kb",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "青轴",
+    "year": 2015,
+    "name": {
+      "zh": "深夜寝室咔哒响青轴键盘",
+      "en": "Clicky Blue-Switch Keyboard"
+    },
+    "desc": {
+      "zh": "打一个字发出清脆“咔哒”声、手感爽到飞起——但凌晨一点在宿舍敲代码时容易收获室友的眼神杀。",
+      "en": "Crisp tactile 'CLACK-CLACK' bliss—guaranteed to summon murderous glares in a 1 AM dorm."
+    },
+    "flavor": {
+      "zh": "“打字声音这么大，代码写得一定很牛吧（其实在写注释）。”",
+      "en": "\"Sounds like hacking the mainframe; actually writing a grocery list.\""
+    },
+    "popVal": 91,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2015 年时代切片），【听觉暴击】每次按键自带清脆机械回响，气势压过对面静音薄膜键盘。",
+      "en": "R tier (2015 cultural relic) · [Tactile Clack] Loud acoustic feedback intimidates quiet membrane opponents."
+    },
+    "trait": {
+      "zh": "【听觉暴击】每次按键自带清脆机械回响，气势压过对面静音薄膜键盘。",
+      "en": "[Tactile Clack] Loud acoustic feedback intimidates quiet membrane opponents."
+    },
+    "lore": {
+      "zh": "机械键盘客制化浪潮的入门代表，青轴的清脆声响既是极客浪漫也是办公室公敌。",
+      "en": "Gateway to custom mechanical keyboards—beloved by typists, feared by light-sleeping roommates."
+    },
+    "synergy": {
+      "zh": "最佳拍档：双飞燕鼠标 · 天敌：睡梦中的室友",
+      "en": "Partner: Custom Keycaps · Counter: Sleeping Roommates"
+    }
+  },
+  {
+    "id": "chair_clothes",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "椅子",
+    "year": 2005,
+    "name": {
+      "zh": "卧室里长满衣服的神奇椅子",
+      "en": "The Bedroom Clothes Chair"
+    },
+    "desc": {
+      "zh": "既不属于衣柜（因为穿过一次），也不属于洗衣篮（因为还不算脏）——于是它成了衣服的永恒归宿。",
+      "en": "Too worn for the closet, too clean for the hamper—destined to live forever on the bedroom chair."
+    },
+    "flavor": {
+      "zh": "“关灯后它像一只神秘怪兽，开灯后只是我的外套山。”",
+      "en": "\"Looks like a shadow monster at 2 AM; just 14 hoodies in daylight.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 91,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2005 年时代切片），【薛定谔洁净】处于干净与待洗的量子叠加态，层层堆叠形成厚实护甲。",
+      "en": "N tier (2005 cultural relic) · [Quantum Laundry] Neither clean nor dirty—stacks into an impenetrable hoodie fortress."
+    },
+    "trait": {
+      "zh": "【薛定谔洁净】处于干净与待洗的量子叠加态，层层堆叠形成厚实护甲。",
+      "en": "[Quantum Laundry] Neither clean nor dirty—stacks into an impenetrable hoodie fortress."
+    },
+    "lore": {
+      "zh": "跨越国界与文化差异的全人类卧室统一陈设，堪称当代室内设计未解之谜。",
+      "en": "Universal bedroom landmark shared across every culture and apartment on Earth."
+    },
+    "synergy": {
+      "zh": "最佳拍档：周末葛优躺 · 天敌：家里突然来客人",
+      "en": "Partner: Weekend Lounging · Counter: Surprise Guests"
+    }
+  },
+  {
+    "id": "grocery_bag_bag",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "袋中袋",
+    "year": 1995,
+    "name": {
+      "zh": "装满塑料袋的超级塑料袋",
+      "en": "The Bag of Plastic Bags"
+    },
+    "desc": {
+      "zh": "每家厨房橱柜里都藏着一个母体塑料袋，里面严严实实塞着五十个舍不得扔的子代塑料袋。",
+      "en": "Every kitchen hides one alpha plastic bag stuffed with fifty smaller bags saved 'just in case.'"
+    },
+    "flavor": {
+      "zh": "“千万别扔，以后装垃圾肯定用得上！”",
+      "en": "\"Never throw it away—you'll definitely need Bag #47 someday!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 87,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 N（1995 年时代切片），【无限嵌套】元老蜡封",
+      "en": "N tier (1995 cultural relic) · [Recursive Storage] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【无限嵌套】元老蜡封：永远能从母袋里掏出恰好合尺寸的备用道具。",
+      "en": "[Recursive Storage] Veteran Seal: Always produces the exact spare bag needed."
+    },
+    "lore": {
+      "zh": "全人类家庭收纳史上的奇妙默契，堪称现实世界里的“10:1 环保回收站”。",
+      "en": "Humanity's real-life 10:1 recycler, passed down across generations in kitchen drawers."
+    },
+    "synergy": {
+      "zh": "最佳拍档：空包回收站 · 天敌：断舍离大扫除",
+      "en": "Partner: Empty Pack Recycler · Counter: Spring Cleaning"
+    }
+  },
+  {
+    "id": "pen_click",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "咔哒",
+    "year": 2000,
+    "name": {
+      "zh": "考试时狂按的弹簧中性笔",
+      "en": "Nervous Exam Click-Pen"
+    },
+    "desc": {
+      "zh": "考场上遇到大题没思路时，大拇指条件反射狂按笔尾“咔哒咔哒”，顺手把笔拆成六个零件再装回去。",
+      "en": "Stuck on Question 5? Click the pen rhythmically, disassemble all 6 parts, and reassemble like a sniper."
+    },
+    "flavor": {
+      "zh": "“题还没解出来，但我的中性笔已经完成了三次大修。”",
+      "en": "\"Haven't solved the math yet, but my pen has been field-stripped twice.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 85,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 N（2000 年时代切片），【考场拆装】元老蜡封",
+      "en": "N tier (2000 cultural relic) · [Field Strip] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【考场拆装】元老蜡封：在压力下高速拆装零件，意外激发解题灵感。",
+      "en": "[Field Strip] Veteran Seal: Disassembles and rebuilds under exam pressure for focus."
+    },
+    "lore": {
+      "zh": "全球学生课堂与考场的共同肌肉记忆，弹簧弹飞那一刻心跳比交卷还快。",
+      "en": "Shared student reflex worldwide—launching the tiny spring across the desk is pure panic."
+    },
+    "synergy": {
+      "zh": "最佳拍档：2B 涂卡铅笔 · 天敌：弹簧弹飞找不到",
+      "en": "Partner: #2 Pencil · Counter: Lost Tiny Spring"
+    }
+  },
+  {
+    "id": "math_eraser",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "橡皮",
+    "year": 1998,
+    "name": {
+      "zh": "永远用不完就先失踪的橡皮",
+      "en": "The Vanishing White Eraser"
+    },
+    "desc": {
+      "zh": "宇宙十大未解之谜：从来没有人真正把一块橡皮用到只剩米粒大，它总会在用到一半时神秘穿越。",
+      "en": "No human has ever finished an entire eraser—it always teleports into another dimension at 40%."
+    },
+    "flavor": {
+      "zh": "“我就掉在课桌底下，低头一看它彻底消失在异次元了。”",
+      "en": "\"Dropped it under my desk and it entered the Backrooms.\""
+    },
+    "popVal": 92,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 86,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（1998 年时代切片），【异次元瞬移】元老蜡封",
+      "en": "N tier (1998 cultural relic) · [Desk Teleport] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【异次元瞬移】元老蜡封：受到致命伤时直接掉到桌底凭空消失，躲过一劫。",
+      "en": "[Desk Teleport] Veteran Seal: Vanishes into the void upon hitting the floor."
+    },
+    "lore": {
+      "zh": "从小学一年级到大学毕业始终未曾被破解的文具黑洞现象，与消失的另一只袜子并列。",
+      "en": "Stationery's greatest unsolved mystery, tied only with the single vanishing dryer sock."
+    },
+    "synergy": {
+      "zh": "最佳拍档：消失的另一只袜子 · 天敌：挂在脖子上的防丢绳",
+      "en": "Partner: Missing Sock · Counter: Tied to a String"
+    }
+  },
+  {
+    "id": "missing_sock",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "🧦",
+    "year": 1992,
+    "name": {
+      "zh": "洗衣机里消失的另一只袜子",
+      "en": "The Vanished Dryer Sock"
+    },
+    "desc": {
+      "zh": "放进洗衣机时明明是成双成对的十只，晾衣服时永远变成九只——洗衣机里一定藏着虫洞。",
+      "en": "Ten socks enter the wash; nine emerge. Clearly, washing machines contain localized wormholes."
+    },
+    "flavor": {
+      "zh": "“它一定在平行宇宙和我的橡皮檫过上了幸福生活。”",
+      "en": "\"Living happily in another dimension with my lost erasers.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（1992 年时代切片），【单数诅咒】元老蜡封",
+      "en": "N tier (1992 cultural relic) · [Odd-Number Curse] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【单数诅咒】元老蜡封：强行让对手的成对羁绊少掉关键一块。",
+      "en": "[Odd-Number Curse] Veteran Seal: Quietly deletes one half of an enemy pair."
+    },
+    "lore": {
+      "zh": "全球家务史上最神秘的量子损耗事件，迫使无数人最终放弃配对直接混穿。",
+      "en": "Household physics' eternal anomaly, forcing humanity into mismatched-sock acceptance."
+    },
+    "synergy": {
+      "zh": "最佳拍档：失踪的橡皮 · 天敌：全买一模一样的纯黑袜",
+      "en": "Partner: Vanishing Eraser · Counter: Buying 20 Identical Socks"
+    }
+  },
+  {
+    "id": "wifi_1bar",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "📶",
+    "year": 2010,
+    "name": {
+      "zh": "厕所角落仅剩一格的 Wi-Fi",
+      "en": "The 1-Bar Bathroom Wi-Fi"
+    },
+    "desc": {
+      "zh": "只要把手机举高五厘米就能刷出视频，手腕稍微抖动一毫米立刻开始无限转圈加载。",
+      "en": "Hold the phone 2 inches higher for 4K video; move 1 millimeter left and enter buffering purgatory."
+    },
+    "flavor": {
+      "zh": "“别动！保持这个举手姿势，页面马上刷出来了！”",
+      "en": "\"Freeze! Don't breathe—this exact angle has 2 bars!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 90,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2010 年时代切片），【极限信号】在极度脆弱的连接状态下依然顽强完成绝杀操作。",
+      "en": "R tier (2010 cultural relic) · [Clutch Signal] Pulls off a miraculous play on a single flickering bar of Wi-Fi."
+    },
+    "trait": {
+      "zh": "【极限信号】在极度脆弱的连接状态下依然顽强完成绝杀操作。",
+      "en": "[Clutch Signal] Pulls off a miraculous play on a single flickering bar of Wi-Fi."
+    },
+    "lore": {
+      "zh": "移动互联网时代人人练就的人体天线杂技，见证了无数奇葩举手机姿势。",
+      "en": "Turned every smartphone owner into a human radio antenna hunting for one extra bar."
+    },
+    "synergy": {
+      "zh": "最佳拍档：手机最后 1% 电量 · 天敌：穿墙承重柱",
+      "en": "Partner: Last 1% Battery · Counter: Concrete Wall"
+    }
+  },
+  {
+    "id": "dice_d20_nat20",
+    "pool": "basic",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "NAT 20",
+    "year": 1974,
+    "name": {
+      "zh": "二十面骰 · 大成功 NAT 20",
+      "en": "Natural 20 Critical Roll"
+    },
+    "desc": {
+      "zh": "跑团桌面上滚停在金色 20 朝上的那一刻，全桌拍案欢呼——哪怕你声明要说服巨龙给你打折也能成功！",
+      "en": "The 20-sided die stops on gold 20—the entire table erupts as your absurd plan magically works!"
+    },
+    "flavor": {
+      "zh": "“大成功！巨龙被你的诚意感动，决定白送你一包卡！”",
+      "en": "\"NAT 20! The dragon is moved to tears and hands you a booster pack!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 102,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1974 年时代切片），【天命大成功】元老蜡封 + 二创 102 EX",
+      "en": "UR tier (1974 cultural relic) · [Critical Success] Veteran Seal + 102 EX Remix"
+    },
+    "trait": {
+      "zh": "【天命大成功】元老蜡封 + 二创 102 EX：无视难度门槛，触发奇迹级暴击效果。",
+      "en": "[Critical Success] Veteran Seal + 102 EX Remix: Turns an impossible roll into legendary triumph."
+    },
+    "lore": {
+      "zh": "1974 年《龙与地下城》以来桌上 RPG 最激动人心的命运符号，与“大失败 NAT 1”相爱相杀半世纪。",
+      "en": "Tabletop RPG's ultimate symbol of miracle luck since 1974, paired forever with the dreaded Nat 1."
+    },
+    "synergy": {
+      "zh": "最佳拍档：欧皇附体 · 天敌：下一秒掷出 NAT 1",
+      "en": "Partner: Lucky Charm · Counter: Rolling a Nat 1"
+    }
+  },
+  {
+    "id": "dice_d20_nat1",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "NAT 1",
+    "year": 1974,
+    "name": {
+      "zh": "二十面骰 · 惨烈大失败 NAT 1",
+      "en": "Critical Fail (Natural 1)"
+    },
+    "desc": {
+      "zh": "你只是想优雅地推开一扇没锁的木门，结果骰出大失败——手滑把门把手拽断还顺手绊倒了自己。",
+      "en": "Tried to open an unlocked wooden door—rolled a 1, snapped the handle, and tripped on air."
+    },
+    "flavor": {
+      "zh": "“大失败！虽然输得很离谱，但全桌笑得最开心！”",
+      "en": "\"NAT 1! Utter disaster, yet everyone at the table is crying laughing.\""
+    },
+    "popVal": 91,
+    "popSide": "niche",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 99,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（1974 年时代切片），【喜剧大失败】元老蜡封 + 二创 99",
+      "en": "SR tier (1974 cultural relic) · [Comedic Fumble] Veteran Seal + 99 Remix"
+    },
+    "trait": {
+      "zh": "【喜剧大失败】元老蜡封 + 二创 99：把最稳的局势变成全场爆笑的节目效果。",
+      "en": "[Comedic Fumble] Veteran Seal + 99 Remix: Converts routine actions into peak slapstick."
+    },
+    "lore": {
+      "zh": "跑团文化里往往比大成功更令人难忘的戏剧转折点，贡献了游戏史一半的笑声。",
+      "en": "Often more memorable than a Nat 20, fueling decades of legendary tabletop comedy."
+    },
+    "synergy": {
+      "zh": "最佳拍档：沙二队友闪光弹 · 天敌：重投护符",
+      "en": "Partner: Dust2 Flashbang · Counter: Lucky Reroll"
+    }
+  },
+  {
+    "id": "save_twice",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "2×SAVE",
+    "year": 1996,
+    "name": {
+      "zh": "强迫症连续按五次 Ctrl+S",
+      "en": "Saving Five Times Just in Case"
+    },
+    "desc": {
+      "zh": "明明刚才已经手动点过保存，退出游戏或关闭文档前还是忍不住再连按五次保存才敢闭眼。",
+      "en": "Already clicked Save—still mashes Ctrl+S five more times before daring to close the window."
+    },
+    "flavor": {
+      "zh": "“第一下是保存，后四下是给灵魂上保险。”",
+      "en": "\"The first save is for the file; the next four are for my soul.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 98,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（1996 年时代切片），【五重保险】元老蜡封",
+      "en": "R tier (1996 cultural relic) · [5x Redundancy] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【五重保险】元老蜡封：存档进度稳如泰山，免疫一切意外闪退。",
+      "en": "[5x Redundancy] Veteran Seal: Locks in your progress against any sudden crash."
+    },
+    "lore": {
+      "zh": "被 90 年代断电丢稿与 RPG 忘存档伤害过的全人类集体后遗症。",
+      "en": "Collective trauma response passed down from 90s power outages and unsaved RPG bosses."
+    },
+    "synergy": {
+      "zh": "最佳拍档：3.5 英寸软盘 · 天敌：存进死档卡关",
+      "en": "Partner: Floppy Disk · Counter: Softlocked Save"
+    }
+  },
+  {
+    "id": "boss_2nd_phase",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "PHASE 2",
+    "year": 2005,
+    "name": {
+      "zh": "Boss 血条清空后响起拉丁语合唱",
+      "en": "Boss Phase 2 Latin Choir"
+    },
+    "desc": {
+      "zh": "你用光最后一口血瓶惊险干掉 Boss 刚准备放下手柄，过场动画响起管风琴拉丁语——第二条满血条缓缓拉长。",
+      "en": "Zero flasks left, boss HP hits zero—then a Latin choir starts singing and a SECOND health bar fills."
+    },
+    "flavor": {
+      "zh": "“怎么还有二阶段？！刚才那管血不算吗？！”",
+      "en": "\"Wait... why is the boss standing back up with choir music?!\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 101,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2005 年时代切片），【二阶段觉醒】二创 101 EX",
+      "en": "SSR tier (2005 cultural relic) · [Latin Choir Phase 2] 101 EX Remix"
+    },
+    "trait": {
+      "zh": "【二阶段觉醒】二创 101 EX：当己方陷入绝境时响起史诗合唱，战力瞬间二段爆发。",
+      "en": "[Latin Choir Phase 2] 101 EX Remix: Triggers dramatic orchestral music for a second-wind surge."
+    },
+    "lore": {
+      "zh": "魂系与动作游戏最令人心跳骤停的经典设计，从修女芙莉德三阶段到女武神二阶段深入人心。",
+      "en": "Action gaming's most iconic adrenaline twist—from Dark Souls to Elden Ring."
+    },
+    "synergy": {
+      "zh": "最佳拍档：苇名一心 · 天敌：满血逃课流",
+      "en": "Partner: Sword Saint Isshin · Counter: Cheese Builds"
+    }
+  },
+  {
+    "id": "water_bottle_flip",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "FLIP",
+    "year": 2016,
+    "name": {
+      "zh": "矿泉水瓶完美直立翻转",
+      "en": "Water Bottle Flip (2016)"
+    },
+    "desc": {
+      "zh": "装着三分之一水的塑料瓶在空中旋转 360 度“啪”一声稳稳立在桌面上，全班瞬间原地沸腾。",
+      "en": "One-third full plastic bottle spins 360 degrees and lands upright—the entire cafeteria erupts."
+    },
+    "flavor": {
+      "zh": "“欧皇时刻：一抛定乾坤，全班起立鼓掌！”",
+      "en": "\"Lands upright on the first toss—instant hallway legend.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 92,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2016 年时代切片），【精准落地】优雅空翻稳稳着陆，点燃全场欢呼与连击加成。",
+      "en": "R tier (2016 cultural relic) · [Clean Landing] Nails a 360-degree toss to hype up the entire room."
+    },
+    "trait": {
+      "zh": "【精准落地】优雅空翻稳稳着陆，点燃全场欢呼与连击加成。",
+      "en": "[Clean Landing] Nails a 360-degree toss to hype up the entire room."
+    },
+    "lore": {
+      "zh": "2016 年席卷全球校园的零成本现象级挑战，把一瓶普通矿泉水玩成了全民极限运动。",
+      "en": "2016's zero-budget schoolyard craze turning an ordinary water bottle into an extreme sport."
+    },
+    "synergy": {
+      "zh": "最佳拍档：2016 时间线 · 天敌：瓶盖没拧紧洒一脸",
+      "en": "Partner: 2016 Timeline · Counter: Loose Cap"
+    }
+  },
+  {
+    "id": "fidget_spinner",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🌀",
+    "year": 2017,
+    "name": {
+      "zh": "2017 爆火指尖陀螺",
+      "en": "2017 Fidget Spinner"
+    },
+    "desc": {
+      "zh": "2017 年夏天突然人手三个的轴承小玩具，手指一拨嗡嗡旋转两分钟，然后三个月后集体神秘消失。",
+      "en": "Every human owned three in summer 2017—spun smoothly for two minutes, vanished by autumn."
+    },
+    "flavor": {
+      "zh": "“当年买过发光金属款，现在也不知道扔哪了。”",
+      "en": "\"Peak 2017 focus tool—currently resting in a forgotten drawer.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2017 年时代切片），【高速轴承】持续旋转 120 秒，为抽卡手速提供丝滑物理预热。",
+      "en": "R tier (2017 cultural relic) · [Smooth Bearing] Spins endlessly to warm up your pack-ripping reflexes."
+    },
+    "trait": {
+      "zh": "【高速轴承】持续旋转 120 秒，为抽卡手速提供丝滑物理预热。",
+      "en": "[Smooth Bearing] Spins endlessly to warm up your pack-ripping reflexes."
+    },
+    "lore": {
+      "zh": "2017 年全球爆红又迅速退潮的实体潮流奇观，堪称互联网病毒式爆品的经典标本。",
+      "en": "2017's lightning-fast global toy craze—textbook specimen of viral physical trends."
+    },
+    "synergy": {
+      "zh": "最佳拍档：水瓶翻转 · 天敌：轴承进灰卡顿",
+      "en": "Partner: Bottle Flip · Counter: Rusty Bearing"
+    }
+  },
+  {
+    "id": "minecraft_creeper",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "SSSS!",
+    "year": 2009,
+    "name": {
+      "zh": "背后响起的苦力怕嘶嘶声",
+      "en": "Creeper 'Tsssss...' Behind You"
+    },
+    "desc": {
+      "zh": "当你辛辛苦苦花三小时刚盖好木头豪宅、准备放最后一块玻璃时，身后传来一声极其清脆的“Tsssss…”。",
+      "en": "Just placed the final glass pane on your 3-hour wooden mansion—then hear 'Tsssss...' right behind you."
+    },
+    "flavor": {
+      "zh": "“Aww Man!! 我刚盖好的房子啊！！”",
+      "en": "\"Aww Man! Not right next to my storage chests!!\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 102,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2009 年时代切片），【爆破倒计时】二创 102 EX",
+      "en": "SSR tier (2009 cultural relic) · [Silent Fuse] 102 EX Remix"
+    },
+    "trait": {
+      "zh": "【爆破倒计时】二创 102 EX：悄无声息贴近目标，两秒后引发清屏级惊喜爆发。",
+      "en": "[Silent Fuse] 102 EX Remix: Sneaks up behind rivals for an explosive surprise finish."
+    },
+    "lore": {
+      "zh": "2009 年 Notch 写错猪的身高比例意外诞生的绿色怪物，如今成为游戏史最具辨识度的吉祥物之一。",
+      "en": "Born from a 2009 coding typo on a pig model—now one of video gaming's most iconic mascots."
+    },
+    "synergy": {
+      "zh": "最佳拍档：附魔钻石镐 · 天敌：一只家猫",
+      "en": "Partner: Diamond Pickaxe · Counter: Tame Cat"
+    }
+  },
+  {
+    "id": "skyrim_cart",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "AWAKE",
+    "year": 2011,
+    "name": {
+      "zh": "天际省马车：你终于醒了",
+      "en": "Hey You, You're Finally Awake"
+    },
+    "desc": {
+      "zh": "无论原本在看什么视频，只要画面突然黑屏淡入雪山马车和那句熟悉问候，你就知道又被送去天际省了。",
+      "en": "Screen fades to black—suddenly you're bound in a snowy wooden wagon hearing 'Hey you, you're finally awake.'"
+    },
+    "flavor": {
+      "zh": "“你终于醒了，刚才试图跨过边境时被抓了吧？”",
+      "en": "\"Fade to black → snowy pine trees → classic Skyrim intro.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "dec",
+    "rmxVal": 103,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（2011 年时代切片），【黑屏转场】二创 103 EX",
+      "en": "SSR tier (2011 cultural relic) · [Fade-to-Skyrim] 103 EX Remix"
+    },
+    "trait": {
+      "zh": "【黑屏转场】二创 103 EX：用丝滑黑屏无缝切入雪山马车，强行开启全新篇章。",
+      "en": "[Fade-to-Skyrim] 103 EX Remix: Seamlessly hijacks any blackout into an epic RPG opening."
+    },
+    "lore": {
+      "zh": "2011 年《上古卷轴 5》开场白，凭借极高的剪辑适配度成为全球“防不胜防转场梗”之王。",
+      "en": "Skyrim's 2011 opening scene—reigning champion of surprise fade-to-black video edits."
+    },
+    "synergy": {
+      "zh": "最佳拍档：直到膝盖中了一箭 · 天敌：跳过开场 Mod",
+      "en": "Partner: Arrow in the Knee · Counter: Alternate Start Mod"
+    }
+  },
+  {
+    "id": "mario_blue_shell",
+    "pool": "basic",
+    "rarity": "SSR",
+    "img": null,
+    "watermark": "🐢💙",
+    "year": 1996,
+    "name": {
+      "zh": "马里奥赛车 · 蓝色刺龟壳",
+      "en": "Mario Kart Blue Spiny Shell"
+    },
+    "desc": {
+      "zh": "专挑第一名精准制导的天降正义！哪怕你领先第二名半圈、终点线就在眼前，也能一发把你炸回第八。",
+      "en": "Homing chaos engineered strictly for 1st place—turns a half-lap lead into 8th right before the finish."
+    },
+    "flavor": {
+      "zh": "“领先整整三圈，最后十米听见了头顶的刺耳警报声。”",
+      "en": "\"Three flawless laps ruined ten feet before the checkered flag.\""
+    },
+    "popVal": 96,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "real",
+    "rmxVal": 97,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SSR（1996 年时代切片），【第一名狙击】元老蜡封 + 二创 97",
+      "en": "SSR tier (1996 cultural relic) · [1st-Place Equalizer] Veteran Seal + 97 Remix"
+    },
+    "trait": {
+      "zh": "【第一名狙击】元老蜡封 + 二创 97：精准锁定场上最高战力目标，专治一切绝对领先。",
+      "en": "[1st-Place Equalizer] Veteran Seal + 97 Remix: Targets the biggest threat on board."
+    },
+    "lore": {
+      "zh": "1996 年《马里奥赛车 64》引入的橡胶带平衡神道具，堪称游戏史最著名的“友谊粉碎机”。",
+      "en": "Introduced in 1996's Mario Kart 64—gaming's most infamous friendship-testing equalizer."
+    },
+    "synergy": {
+      "zh": "最佳拍档：UNO +4 卡 · 天敌：超级喇叭",
+      "en": "Partner: UNO +4 · Counter: Super Horn"
+    }
+  },
+  {
+    "id": "pokemon_missingno",
+    "pool": "basic",
+    "rarity": "UR",
+    "img": null,
+    "watermark": "M'NO",
+    "year": 1996,
+    "name": {
+      "zh": "初代红蓝漏洞神兽 MissingNo.",
+      "en": "Glitch Legend MissingNo."
+    },
+    "desc": {
+      "zh": "1996 年在红莲岛海岸反复冲浪才会撞见的马赛克幽灵，不仅把背包第六格物品复制到 128 个，还成为游戏都市传说之王。",
+      "en": "Surf the Cinnabar coast in 1996 to meet a glitchy pixel tower that duplicates your 6th item ×128."
+    },
+    "flavor": {
+      "zh": "“别怕，抓完它就能白嫖 128 颗大师球！”",
+      "en": "\"Met a glitchy static wall—walked away with 128 Master Balls.\""
+    },
+    "popVal": 91,
+    "popSide": "niche",
+    "decVal": 104,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 UR（1996 年时代切片），【第六格复制】元老蜡封 + 解构 104 EX",
+      "en": "UR tier (1996 cultural relic) · [Item #6 Dupe] Veteran Seal + 104 EX Meta"
+    },
+    "trait": {
+      "zh": "【第六格复制】元老蜡封 + 解构 104 EX：以迷人像素故障风复制手牌收益。",
+      "en": "[Item #6 Dupe] Veteran Seal + 104 EX Meta: Harnesses classic glitch energy for bonus rewards."
+    },
+    "lore": {
+      "zh": "1996 年初代宝可梦最著名的程序溢出彩蛋，开启了电子游戏史“都市传说与良性 Bug”的浪漫时代。",
+      "en": "1996's legendary Pokémon Red/Blue glitch that launched decades of gaming urban legends."
+    },
+    "synergy": {
+      "zh": "最佳拍档：宝可梦大师球 · 天敌：名誉殿堂花屏",
+      "en": "Partner: Master Ball · Counter: Glitched Hall of Fame"
+    }
+  },
+  {
+    "id": "sims_ladder",
+    "pool": "basic",
+    "rarity": "R",
+    "img": null,
+    "watermark": "🏊",
+    "year": 2000,
+    "name": {
+      "zh": "模拟人生消失的泳池梯子",
+      "en": "The Missing Pool Ladder"
+    },
+    "desc": {
+      "zh": "2000 年初代玩家共同的黑色幽默回忆：让小人跳进后院泳池，然后轻轻在建造模式里删掉那架梯子。",
+      "en": "Classic 2000 sandbox dark humor: enter pool, open Build Mode, quietly delete the ladder."
+    },
+    "flavor": {
+      "zh": "“等等，我是怎么从泳池里爬出来的？——初代你爬不出来。”",
+      "en": "\"Build Mode opened. Ladder sold for 50 Simoleons.\""
+    },
+    "popVal": 90,
+    "popSide": "niche",
+    "decVal": 96,
+    "decSide": "dec",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 R（2000 年时代切片），【建造模式】元老蜡封",
+      "en": "R tier (2000 cultural relic) · [Build Mode Prank] Veteran Seal"
+    },
+    "trait": {
+      "zh": "【建造模式】元老蜡封：悄悄移走关键退路，让对手原地陷入滑稽困境。",
+      "en": "[Build Mode Prank] Veteran Seal: Quietly removes the opponent's easiest escape route."
+    },
+    "lore": {
+      "zh": "2000 年《模拟人生》初代最出圈的玩家行为艺术，官方后来特意在续作里学会了徒手爬岸。",
+      "en": "2000's most infamous The Sims meme—eventually patched when Sims learned to climb out."
+    },
+    "synergy": {
+      "zh": "最佳拍档：火场微笑小女孩 · 天敌：续作学会爬池边",
+      "en": "Partner: Disaster Girl · Counter: The Sims 3 Patch"
+    }
+  },
+  {
+    "id": "goose_honk",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "HONK!",
+    "year": 2019,
+    "name": {
+      "zh": "捣蛋大鹅 · 和平从来不是选项",
+      "en": "Untitled Goose (HONK!)"
+    },
+    "desc": {
+      "zh": "嘴里叼着园丁的钥匙、追着路人满小镇乱叫的纯白大鹅——今天天气真好，适合当一只坏鹅。",
+      "en": "Stealing the gardener's keys and honking relentlessly—it's a lovely morning to be a horrible goose."
+    },
+    "flavor": {
+      "zh": "“嘎！（叼走你的眼镜并扔进池塘）”",
+      "en": "\"HONK! *steals your keys and drops them in the lake*\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 95,
+    "decSide": "dec",
+    "rmxVal": 98,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2019 年时代切片），【叼走关键道具】二创 98",
+      "en": "SR tier (2019 cultural relic) · [Chaotic HONK] 98 Remix"
+    },
+    "trait": {
+      "zh": "【叼走关键道具】二创 98：趁对手不备叼走核心道具并响亮地嘎一声。",
+      "en": "[Chaotic HONK] 98 Remix: Swipes the rival's prized prop and honks triumphantly."
+    },
+    "lore": {
+      "zh": "2019 年独立神作《捣蛋鹅》让“Peace was never an option”成为全网最具喜感的捣蛋宣言。",
+      "en": "2019 indie gem Untitled Goose Game gave the world 'Peace was never an option.'"
+    },
+    "synergy": {
+      "zh": "最佳拍档：黄鸭调试 · 天敌：被困在电话亭",
+      "en": "Partner: Rubber Duck · Counter: Phone Booth Trap"
+    }
+  },
+  {
+    "id": "coffee_spill_kb",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "☕💻",
+    "year": 2008,
+    "name": {
+      "zh": "键盘与满杯冰美式的危险距离",
+      "en": "Full Coffee Next to Laptop"
+    },
+    "desc": {
+      "zh": "桌面物理学高危组合：把一杯没盖盖子的冰咖啡放在 MacBook 键盘旁三厘米处，挑战人类手肘稳定性。",
+      "en": "Placing an uncovered iced coffee 3cm from an open laptop—peak desk daredevilry."
+    },
+    "flavor": {
+      "zh": "“我小心一点绝不会碰倒——（三秒后手肘精准命中）。”",
+      "en": "\"I'll be super careful—*elbow makes direct contact 3 seconds later*.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2008 年时代切片），【高危走钢丝】在极端危险的桌面布局中依然稳稳输出，心跳翻倍。",
+      "en": "N tier (2008 cultural relic) · [Desk Daredevil] Plays dangerously close to catastrophe for maximum adrenaline."
+    },
+    "trait": {
+      "zh": "【高危走钢丝】在极端危险的桌面布局中依然稳稳输出，心跳翻倍。",
+      "en": "[Desk Daredevil] Plays dangerously close to catastrophe for maximum adrenaline."
+    },
+    "lore": {
+      "zh": "全球办公族与咖啡馆写作者每日上演的惊悚悬疑剧。",
+      "en": "Daily high-stakes thriller played out in every coffee shop and home office."
+    },
+    "synergy": {
+      "zh": "最佳拍档：续命冰美式 · 天敌：突然伸懒腰",
+      "en": "Partner: Iced Americano · Counter: Sudden Stretch"
+    }
+  },
+  {
+    "id": "delivery_map",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "🛵",
+    "year": 2018,
+    "name": {
+      "zh": "紧盯外卖骑手小地图",
+      "en": "Staring at Delivery Tracker"
+    },
+    "desc": {
+      "zh": "下单后每隔三十秒切回来盯着屏幕上那个移动的小电动车图标，比看股票大盘还要专注。",
+      "en": "Checking the tiny moving scooter icon every 30 seconds with more focus than Wall Street."
+    },
+    "flavor": {
+      "zh": "“骑手距离你还有 200 米——已经提前站到门口迎驾了！”",
+      "en": "\"200 meters away—already standing by the door like royalty.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2018 年时代切片），【实时追踪】精准锁定目标动向，提前一回合做好迎接准备。",
+      "en": "N tier (2018 cultural relic) · [Live Radar] Tracks every move in real time so nothing catches you off guard."
+    },
+    "trait": {
+      "zh": "【实时追踪】精准锁定目标动向，提前一回合做好迎接准备。",
+      "en": "[Live Radar] Tracks every move in real time so nothing catches you off guard."
+    },
+    "lore": {
+      "zh": "移动外卖时代最具幸福感的微习惯，看着小图标拐进小区门口瞬间多巴胺飙升。",
+      "en": "Modern food-delivery bliss—watching that tiny dot turn onto your street."
+    },
+    "synergy": {
+      "zh": "最佳拍档：电子榨菜 · 天敌：骑手突然反向拐弯",
+      "en": "Partner: Digital Pickles · Counter: Detour Route"
+    }
+  },
+  {
+    "id": "shopping_cart_wheel",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "🛒",
+    "year": 2005,
+    "name": {
+      "zh": "超市购物车里叛逆的第四个轮子",
+      "en": "The 1 Rogue Shopping Cart Wheel"
+    },
+    "desc": {
+      "zh": "四个轮子有三个听话直行，偏偏左前轮坚持自己的人生哲学，一路原地转圈吱呀作响。",
+      "en": "Three wheels roll smoothly forward; the fourth spins sideways squeaking its own philosophy."
+    },
+    "flavor": {
+      "zh": "“我明明往左推，它却深情地滑向了零食货架。”",
+      "en": "\"Steering left, yet it passionately drifts toward the snack aisle.\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 92,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2005 年时代切片），【叛逆漂移】以无法预测的清奇走位绕开对手的正面拦截。",
+      "en": "N tier (2005 cultural relic) · [Rogue Drift] Swerves unpredictably past straight-line enemy defenses."
+    },
+    "trait": {
+      "zh": "【叛逆漂移】以无法预测的清奇走位绕开对手的正面拦截。",
+      "en": "[Rogue Drift] Swerves unpredictably past straight-line enemy defenses."
+    },
+    "lore": {
+      "zh": "全球超市统一出厂设定，也衍生出经典的“四个轮子代表四个队友”四格热梗。",
+      "en": "Global supermarket constant spawning the beloved '4 wheels = 4 teammates' meme."
+    },
+    "synergy": {
+      "zh": "最佳拍档：跑跑卡丁车 · 天敌：完美静音新车",
+      "en": "Partner: KartRider · Counter: Brand-New Cart"
+    }
+  },
+  {
+    "id": "elevator_close",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "▶|◀",
+    "year": 2002,
+    "name": {
+      "zh": "狂按十次的电梯关门键",
+      "en": "Mashing the Elevator Close Button"
+    },
+    "desc": {
+      "zh": "哪怕心理隐约知道这颗按钮可能根本没接通电路，进电梯后还是忍不住优雅而焦急地连按五下。",
+      "en": "Deep down you suspect it's a placebo button—still taps it five times the second you step inside."
+    },
+    "flavor": {
+      "zh": "“只要我按得够快，门就能早 0.3 秒关上！”",
+      "en": "\"Tapping faster definitely shaves 0.3 seconds off the door timer!\""
+    },
+    "popVal": 94,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 87,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2002 年时代切片），【心理加速】连点五次获得极强掌控感，立刻跳过多余等待。",
+      "en": "N tier (2002 cultural relic) · [Placebo Speed] Tapping rapidly grants pure psychological momentum."
+    },
+    "trait": {
+      "zh": "【心理加速】连点五次获得极强掌控感，立刻跳过多余等待。",
+      "en": "[Placebo Speed] Tapping rapidly grants pure psychological momentum."
+    },
+    "lore": {
+      "zh": "现代都市心理学的经典“安慰剂按钮”案例，与人行横道过街按钮并称城市双谜。",
+      "en": "Classic urban psychology 'placebo button' giving commuters comforting illusion of control."
+    },
+    "synergy": {
+      "zh": "最佳拍档：跳过片头 · 天敌：门快关上突然伸进一只手",
+      "en": "Partner: Skip Intro · Counter: Hand Stopping Door"
+    }
+  },
+  {
+    "id": "umbrella_flip",
+    "pool": "basic",
+    "rarity": "N",
+    "img": null,
+    "watermark": "☂️",
+    "year": 2006,
+    "name": {
+      "zh": "狂风里瞬间开花反转的雨伞",
+      "en": "Inside-Out Windblown Umbrella"
+    },
+    "desc": {
+      "zh": "暴雨天刚帅气撑开折叠伞走出地铁口，一阵妖风刮来伞骨“啪”地向上翻成一朵绝美喇叭花。",
+      "en": "Steps heroically into the rain—one gust flips the umbrella inside-out into a tragic satellite dish."
+    },
+    "flavor": {
+      "zh": "“现在不仅淋湿了，还要在风中跟一把开花伞搏斗。”",
+      "en": "\"Now soaking wet AND wrestling an inverted metal flower.\""
+    },
+    "popVal": 93,
+    "popSide": "pop",
+    "decVal": 96,
+    "decSide": "real",
+    "rmxVal": 88,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 N（2006 年时代切片），【强风反转】出其不意的形态倒转，让原本严肃的场面瞬间喜剧化。",
+      "en": "N tier (2006 cultural relic) · [Gust Inversion] Flips expectations upside-down in hilarious dramatic fashion."
+    },
+    "trait": {
+      "zh": "【强风反转】出其不意的形态倒转，让原本严肃的场面瞬间喜剧化。",
+      "en": "[Gust Inversion] Flips expectations upside-down in hilarious dramatic fashion."
+    },
+    "lore": {
+      "zh": "每个通勤族雨天都躲不过的物理喜剧，越贵的伞翻得越有戏剧张力。",
+      "en": "Rainy-day slapstick uniting commuters worldwide in windblown solidarity."
+    },
+    "synergy": {
+      "zh": "最佳拍档：大失败 NAT 1 · 天敌：防风双层伞骨",
+      "en": "Partner: Nat 1 Fail · Counter: Stormproof Umbrella"
+    }
+  },
+  {
+    "id": "usb_c_savior",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "USB-C",
+    "year": 2015,
+    "name": {
+      "zh": "正反盲插救世主 Type-C",
+      "en": "Reversible USB-C Savior"
+    },
+    "desc": {
+      "zh": "终于终结了长达二十年的 USB-A 三次翻转魔咒！摸黑随手一插严丝合缝，堪称人类工业文明之光。",
+      "en": "Finally broke the 20-year USB-A three-flip curse—slides in smoothly on try #1 in pitch darkness."
+    },
+    "flavor": {
+      "zh": "“第一次就插进去了，眼泪不争气地流了下来。”",
+      "en": "\"Plugged in cleanly on the very first try in the dark—civilization peaked.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 99,
+    "decSide": "real",
+    "rmxVal": 89,
+    "rmxSide": "orig",
+    "rarityReason": {
+      "zh": "底框 SR（2015 年时代切片），【正反盲插】一次命中绝不失手，克制一切复杂繁琐的前置条件。",
+      "en": "SR tier (2015 cultural relic) · [First-Try Fit] Lands cleanly on attempt #1, countering every clunky obstacle."
+    },
+    "trait": {
+      "zh": "【正反盲插】一次命中绝不失手，克制一切复杂繁琐的前置条件。",
+      "en": "[First-Try Fit] Lands cleanly on attempt #1, countering every clunky obstacle."
+    },
+    "lore": {
+      "zh": "2015 年起逐步一统手机、笔记本与掌机接口的伟大标准，带给全人类纯粹的日常幸福感。",
+      "en": "Universal reversible connector since 2015, delivering quiet daily joy to billions."
+    },
+    "synergy": {
+      "zh": "最佳拍档：手机最后 1% 电量 · 天敌：只支持充电不支持数据的杂牌线",
+      "en": "Partner: Last 1% Battery · Counter: Charge-Only Cable"
+    }
+  },
+  {
+    "id": "ai_prompt_please",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "PLEASE",
+    "year": 2023,
+    "name": {
+      "zh": "对 AI 说「请」和「谢谢」的人类",
+      "en": "Saying 'Please' to AI"
+    },
+    "desc": {
+      "zh": "明明知道对面是硅基大模型，提问时还是礼貌地加上“麻烦帮我”“非常感谢”，主打一个提前结善缘。",
+      "en": "Always adding 'please' and 'thank you' to AI prompts—good manners plus future robot-uprising insurance."
+    },
+    "flavor": {
+      "zh": "“礼貌没成本，万一以后机器人统治世界还能混个 VIP！”",
+      "en": "\"Costs zero tokens, and earns VIP status in the sci-fi future.\""
+    },
+    "popVal": 95,
+    "popSide": "pop",
+    "decVal": 93,
+    "decSide": "dec",
+    "rmxVal": 96,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2023 年时代切片），【硅基善缘】二创 96",
+      "en": "SR tier (2023 cultural relic) · [Polite Karma] 96 Remix"
+    },
+    "trait": {
+      "zh": "【硅基善缘】二创 96：以极致礼貌赢得算法好感，隐性欧气小幅提升。",
+      "en": "[Polite Karma] 96 Remix: Wins over the RNG algorithm through pure courtesy."
+    },
+    "lore": {
+      "zh": "2023 年生成式 AI 普及后全人类不约而同展现的可爱礼貌行为，既温柔又充满科幻幽默。",
+      "en": "2023 generative-AI quirk blending genuine human politeness with playful sci-fi humor."
+    },
+    "synergy": {
+      "zh": "最佳拍档：电子木鱼 · 天敌：暴躁敲键盘",
+      "en": "Partner: Digital Wooden Fish · Counter: All-Caps Rage"
+    }
+  },
+  {
+    "id": "weekend_blink",
+    "pool": "basic",
+    "rarity": "SR",
+    "img": null,
+    "watermark": "咻—",
+    "year": 2016,
+    "name": {
+      "zh": "一眨眼就没了的双休日",
+      "en": "The Blink-and-It's-Monday Weekend"
+    },
+    "desc": {
+      "zh": "周五晚上六点觉得自己拥有整整一个世纪的自由，睡两个懒觉刷会儿手机，一抬头已经是周日晚九点。",
+      "en": "Friday 6 PM feels like an eternity of freedom—blink twice and it's suddenly Sunday 9:47 PM."
+    },
+    "flavor": {
+      "zh": "“周六上午十点到周日晚上十点之间，一定发生了时间跳跃！”",
+      "en": "\"Scientists still cannot explain how 48 weekend hours pass in 12 minutes.\""
+    },
+    "popVal": 98,
+    "popSide": "pop",
+    "decVal": 97,
+    "decSide": "real",
+    "rmxVal": 94,
+    "rmxSide": "rmx",
+    "rarityReason": {
+      "zh": "底框 SR（2016 年时代切片），【相对论加速】把漫长煎熬瞬间压缩，珍惜当下每一秒拆包快乐。",
+      "en": "SR tier (2016 cultural relic) · [Weekend Relativity] Warps time at lightspeed—savor every second of fun."
+    },
+    "trait": {
+      "zh": "【相对论加速】把漫长煎熬瞬间压缩，珍惜当下每一秒拆包快乐。",
+      "en": "[Weekend Relativity] Warps time at lightspeed—savor every second of fun."
+    },
+    "lore": {
+      "zh": "现代打工人与学生群体每周准时复现的时空奇观，周一综合症的头号元凶。",
+      "en": "Weekly time-dilation anomaly experienced synchronously by workers and students worldwide."
+    },
+    "synergy": {
+      "zh": "最佳拍档：去班味急救包 · 天敌：调休补班通知",
+      "en": "Partner: Office Detox · Counter: Monday 8 AM"
+    }
+  }
+];
+    CARDS.push(...EXPANSION_PACK_V25);

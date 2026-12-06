@@ -1370,6 +1370,82 @@
     .seo-accordion > summary:hover { background: rgba(255,255,255,0.04); color: var(--gold); }
     .seo-accordion[open] > summary { border-bottom: 1px solid var(--line); color: var(--gold); }
     .seo-accordion-body { padding: 18px 18px 8px; }
+
+    /* v2.5 Balatro-Style 3-Card Crisis Hand */
+    .crisis-hand-bar {
+      background: rgba(20,20,28,0.85);
+      border: 1.5px solid rgba(245,197,66,0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .crisis-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .crisis-slot {
+      min-height: 66px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.025);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .crisis-slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: rgba(245,197,66,0.1);
+      color: var(--ink);
+    }
+    .synergy-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .syn-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(244,114,182,0.14);
+      border: 1px solid rgba(244,114,182,0.42);
+      color: #F9A8D4;
+    }
+    .crisis-score-formula {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .formula-readout {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: #E2DFD5;
+    }
+    .formula-readout .chips { color: #60A5FA; font-weight: 800; }
+    .formula-readout .mult { color: #F472B6; font-weight: 800; }
+    .formula-readout .total { color: var(--gold); font-size: 18px; font-weight: 900; }
+    .tower-pick.selected {
+      border-color: var(--gold);
+      background: rgba(245,197,66,0.16);
+      box-shadow: 0 0 16px rgba(245,197,66,0.25);
+    }
   </style>
 </head>
 <body>
@@ -1465,6 +1541,7 @@
         </select>
         </div>
       </div>
+      <div id="dex-pool-bars" style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11px;color:var(--muted);"></div>
       <div class="dex-grid" id="dex-grid"></div>
     </section>
 
@@ -1601,6 +1678,7 @@
         <button class="btn btn-gold" id="btn-inspect-flip" style="padding:8px 14px;font-size:12px;">🔄 翻转卡背</button>
         <button class="btn btn-ghost" id="btn-inspect-fav" style="padding:8px 14px;font-size:12px;">☆ 收藏</button>
         <button class="btn btn-white" id="btn-inspect-poster" style="padding:8px 14px;font-size:12px;">📸 晒卡海报</button>
+        <button class="btn btn-ghost" id="btn-inspect-gift" style="padding:8px 14px;font-size:12px;">✉️ 送卡口令</button>
       </div>
       <button class="btn btn-ghost" id="inspect-close" style="padding:7px 18px;font-size:12px;">关闭检视</button>
     </div>
@@ -1641,8 +1719,8 @@
     const I18N = {
       zh: {
         navPack: "拆包", navDex: "图鉴", navShop: "商店", navRecycle: "回收站", navRedeem: "🎁 兑换码",
-        navDaily: "🎁 签到", navTrophies: "🏆 成就", navTower: "⚔️ 爬塔",
-        towerTitle: "模因爬塔 · 纯单机挑战",
+        navDaily: "🎁 签到", navTrophies: "🏆 成就", navTower: "🃏 救场擂台",
+        towerTitle: "互联网危机救场 · 3卡羁绊构筑",
         towerBest: (n) => `最高第 ${n} 层`,
         towerEmpty: "先去拆开你的第 1 个卡包，拿到卡牌后再来挑战模因高塔！",
         towerAutoBtn: "⚡ 一键派出最强卡出战",
@@ -1682,7 +1760,11 @@
         buyPack: (c) => `兑换 (${c} 碎片)`,
         unlockToast: (n) => `✨ 解锁新功能：${n}`,
         redeemTitle: "输入卡包兑换码",
-        redeemDesc: "输入第 3 包掉落的兑换码（PACK-10-FREE），免费兑换 10 包基础卡包。",
+        redeemDesc: "输入活动兑换码（如 PACK-10-FREE）或好友分享的送卡口令（GIFT-...），零联网直接领取！",
+        giftBtn: "✉️ 送卡口令",
+        giftCopied: (code) => `已复制送卡口令：${code}（发给好友在兑换码框领取）`,
+        giftReceived: (name) => `🎁 收到好友赠送的卡牌：${name}！`,
+        giftUsed: "你已经领过这条送卡口令了",
         redeemBtn: "确认兑换",
         redeemOk: "兑换成功！获得 10 包基础卡包",
         redeemUsed: "该兑换码已使用过",
@@ -1694,11 +1776,12 @@
         noCoins: "碎片不足（继续拆包自动积累碎片）",
         bought: (n) => `已购入 1 包「${n}」`,
         closeInspect: "关闭检视",
-        packNames: { basic: "基础卡包", zh: "华语流行包", en: "欧美文化包" },
+        packNames: { basic: "基础卡包", retro: "怀旧复古包", zh: "华语流行包", en: "欧美文化包" },
         packDescs: {
-          basic: "日常经典物件、核心热梗与系统解锁卡",
-          zh: "熊猫头、猫猫头、奶龙、双飞燕等华语互联网文化",
-          en: "SCP-173、夜之城大卫、野兽先生杂货店等欧美文化"
+          basic: "日常万物、脑洞生活梗、游戏彩蛋与系统解锁卡（目标 120 张）",
+          retro: "📼 50 张满编！小霸王、诺基亚、WinXP、水浒卡等千禧记忆（闪银镀膜概率 UP！）",
+          zh: "熊猫头、华强买瓜、疯狂星期四、葛优躺等华语热梗（54 张）",
+          en: "Rickroll、Pepe、火场狗、SCP-173、UNO 反转等全球神殿梗（57 张）"
         },
         statLabels: { pop: "流行", niche: "硬核", era: "资历", real: "现实", dec: "解构", orig: "原教旨", rmx: "二创" },
         seals: {
@@ -1718,8 +1801,8 @@
       },
       en: {
         navPack: "Packs", navDex: "Dex", navShop: "Shop", navRecycle: "Recycle", navRedeem: "🎁 Redeem",
-        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies", navTower: "⚔️ Tower",
-        towerTitle: "Meme Tower · Offline PvE",
+        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies", navTower: "🃏 Crisis Clash",
+        towerTitle: "Meme Crisis Clash · 3-Card Combo",
         towerBest: (n) => `Best Floor ${n}`,
         towerEmpty: "Tear open your first pack to recruit cards before climbing the Meme Tower!",
         towerAutoBtn: "⚡ Deploy Strongest Card",
@@ -1759,7 +1842,11 @@
         buyPack: (c) => `Get (${c} Shards)`,
         unlockToast: (n) => `✨ Unlocked: ${n}`,
         redeemTitle: "Redeem Pack Code",
-        redeemDesc: "Enter Pack #3 code (PACK-10-FREE) for 10 free Basic Packs.",
+        redeemDesc: "Enter a pack code (e.g. PACK-10-FREE) or a friend's Card Gift Code (GIFT-...)!",
+        giftBtn: "✉️ Gift Code",
+        giftCopied: (code) => `Gift code copied: ${code} (friends paste in Redeem)`,
+        giftReceived: (name) => `🎁 Received gifted card: ${name}!`,
+        giftUsed: "You already claimed this gift code",
         redeemBtn: "Redeem",
         redeemOk: "Redeemed! +10 Basic Packs added",
         redeemUsed: "Already redeemed",
@@ -1771,11 +1858,12 @@
         noCoins: "Not enough shards (open packs to earn shards)",
         bought: (n) => `Added 1× ${n}`,
         closeInspect: "Close",
-        packNames: { basic: "Basic Pack", zh: "Mandarin Pop Pack", en: "Western Culture Pack" },
+        packNames: { basic: "Basic Pack", retro: "Retro Y2K Pack", zh: "Mandarin Pop Pack", en: "Western Culture Pack" },
         packDescs: {
-          basic: "Everyday icons, core memes & feature unlock cards",
-          zh: "Panda emote, Nailong, Thinking Cat & Mandarin memes",
-          en: "SCP-173, David's Sandevistan, MrBeast Store & more"
+          basic: "Everyday relics, internet life, gaming eggs & unlocks (Target 120)",
+          retro: "📼 Full 50-Card Set! Game Boy, Nokia, WinXP, VHS & Y2K icons (Vintage Foil UP!)",
+          zh: "Panda Head, Crazy Thursday, Ge You Slouch & Mandarin classics (54 cards)",
+          en: "Rickroll, Pepe, This Is Fine, SCP-173, UNO Reverse & global lore (57 cards)"
         },
         statLabels: { pop: "POP", niche: "NICHE", era: "ERA", real: "REAL", dec: "META", orig: "PURE", rmx: "REMIX" },
         seals: {
@@ -1861,12 +1949,13 @@
       return null;
     }
 
-    function rollEdition() {
+    function rollEdition(packType = "basic") {
       const r = Math.random() * 100;
+      const foilBonus = packType === "retro" ? 10 : 0;
       if (r < 0.8) return "neg";
       if (r < 2.8) return "poly";
       if (r < 7.8) return "holo";
-      if (r < 19.8) return "foil";
+      if (r < 19.8 + foilBonus) return "foil";
       return "none";
     }
 
@@ -1882,7 +1971,7 @@
       return {
         lang: detectLang(),
         activePackType: "basic",
-        packs: { basic: 3, zh: 0, en: 0 },
+        packs: { basic: 3, retro: 0, zh: 0, en: 0 },
         totalOpened: 0,
         pityCount: 0,
         towerFloor: 1,
@@ -1901,6 +1990,7 @@
         dailyLastDate: "",
         dailyStreak: 0,
         claimedTrophies: {},
+        claimedGifts: {},
         fastReveal: false,
         dexFilter: "all",
         dexSort: "default"
@@ -1912,11 +2002,12 @@
         if (!raw) return initialState();
         const p = JSON.parse(raw);
         return Object.assign(initialState(), p, {
-          packs: Object.assign({ basic: 3, zh: 0, en: 0 }, p.packs || {}),
+          packs: Object.assign({ basic: 3, retro: 0, zh: 0, en: 0 }, p.packs || {}),
           unlocks: Object.assign({ redeem: false, dex: false, shop: false, recycle: false, multi: false }, p.unlocks || {}),
           favorites: p.favorites || {},
           serials: p.serials || {},
-          claimedTrophies: p.claimedTrophies || {}
+          claimedTrophies: p.claimedTrophies || {},
+          claimedGifts: p.claimedGifts || {}
         });
       } catch (e) { return initialState(); }
     }
@@ -2242,6 +2333,7 @@
     function paintPackFaces(packType) {
       const themes = {
         basic: { bg1: "#F4F2EC", bg2: "#D8D3C7", ink: "#141417", vol: "VOL.01 · BASIC", title: "MEME", sub: "3 SEALED CARDS" },
+        retro: { bg1: "#E5E7EB", bg2: "#A8A29E", ink: "#292524", vol: "VOL.04 · RETRO Y2K", title: "怀旧复古", sub: "50-CARD ARCHIVE · FOIL+" },
         zh:    { bg1: "#FEF3C7", bg2: "#E6C174", ink: "#451A03", vol: "VOL.02 · MANDARIN", title: "华语模因", sub: "3 SEALED CARDS" },
         en:    { bg1: "#DBEAFE", bg2: "#93C5FD", ink: "#1E3A8A", vol: "VOL.03 · WESTERN", title: "WESTERN", sub: "3 SEALED CARDS" }
       };
@@ -2436,8 +2528,10 @@
       }
 
       let pool = CARDS;
-      if (packType === "zh") pool = CARDS.filter(c => c.pool === "zh" || c.pool === "basic");
-      if (packType === "en") pool = CARDS.filter(c => c.pool === "en" || c.pool === "basic");
+      if (packType === "retro") pool = CARDS.filter(c => c.pool === "retro");
+      if (packType === "zh") pool = CARDS.filter(c => c.pool === "zh");
+      if (packType === "en") pool = CARDS.filter(c => c.pool === "en");
+      if (packType === "basic") pool = CARDS.filter(c => c.pool === "basic" || c.pool === "retro");
       let cands = pool.filter(c => c.rarity === rar);
       if (!cands.length && forceHigh) cands = CARDS.filter(c => ["SSR","UR","LR"].includes(c.rarity));
       if (!cands.length) cands = pool;
@@ -2450,8 +2544,8 @@
       const alreadyHigh = ["SSR","UR","LR"].includes(c1.rarity);
       const c2 = rollCardFromPool(packType, hitPity && !alreadyHigh);
       const items = [
-        { card: c1, edition: rollEdition() },
-        { card: c2, edition: rollEdition() }
+        { card: c1, edition: rollEdition(packType) },
+        { card: c2, edition: rollEdition(packType) }
       ];
       let unlockKey = null;
       if (simulatedOpenedNum === 3 && !state.unlocks.redeem) { items.push({ card: UTILITY_CARDS.redeem_code, edition: "none" }); unlockKey = "redeem"; }
@@ -2460,7 +2554,7 @@
       else if (simulatedOpenedNum === 7 && !state.unlocks.recycle) { items.push({ card: UTILITY_CARDS.unlock_recycle, edition: "none" }); unlockKey = "recycle"; }
       else if (simulatedOpenedNum === 9 && !state.unlocks.multi) { items.push({ card: UTILITY_CARDS.unlock_multi, edition: "none" }); unlockKey = "multi"; }
       else if (simulatedOpenedNum > 3 && Math.random() < 0.22) { items.push({ card: UTILITY_CARDS.luck_magnet, edition: "none" }); unlockKey = "magnet"; }
-      else { items.push({ card: rollCardFromPool(packType), edition: rollEdition() }); }
+      else { items.push({ card: rollCardFromPool(packType), edition: rollEdition(packType) }); }
 
       let best = "N";
       items.forEach(it => { if ((RARITY_RANK[it.card.rarity] || 1) > (RARITY_RANK[best] || 1)) best = it.card.rarity; });
@@ -2863,6 +2957,11 @@
         favBtn.classList.add("hidden");
       }
       document.getElementById("btn-inspect-poster").textContent = t.sharePoster;
+      const giftBtn = document.getElementById("btn-inspect-gift");
+      if (giftBtn) {
+        giftBtn.textContent = t.giftBtn;
+        giftBtn.classList.toggle("hidden", !inspectedCard || !!inspectedCard.isUtility);
+      }
     }
 
     function toggleInspectFlip() {
@@ -3077,6 +3176,14 @@
       const t = I18N[state.lang];
       const allOwned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
       document.getElementById("dex-stats").textContent = `${allOwned.length} / ${CARDS.length}`;
+      const pBars = document.getElementById("dex-pool-bars");
+      if (pBars) {
+        pBars.innerHTML = ["basic", "retro", "zh", "en"].map(pk => {
+          const totalP = CARDS.filter(c => c.pool === pk).length;
+          const ownP = CARDS.filter(c => c.pool === pk && (state.owned[c.id] || 0) > 0).length;
+          return `<span class="badge">${t.packNames[pk]} ${ownP}/${totalP}</span>`;
+        }).join("");
+      }
 
       const filters = [
         ["all", t.filterAll], ["fav", t.filterFav],
@@ -3139,6 +3246,7 @@
       document.getElementById("shop-coin").textContent = t.coins(state.shards);
       const catalog = [
         { type: "basic", cost: 30, rec: null },
+        { type: "retro", cost: 35, rec: null },
         { type: "zh", cost: 40, rec: "zh" },
         { type: "en", cost: 40, rec: "en" }
       ];
@@ -3200,76 +3308,160 @@
       }
     }
 
-    const TOWER_BOSSES = [
-      { zh: "群聊冷场王", en: "Dead Group Chat", dim: "pop", dimZh: "流行/硬核", dimEn: "POP/NICHE" },
-      { zh: "营销号标题党", en: "Clickbait Bot", dim: "dec", dimZh: "写实/解构", dimEn: "REAL/META" },
-      { zh: "版权搬运怪", en: "Reposter Goblin", dim: "rmx", dimZh: "原教旨/二创", dimEn: "PURE/REMIX" },
-      { zh: "电子榨菜精", en: "Doomscroll Leviathan", dim: "era", dimZh: "年代资历", dimEn: "ERA VETERAN" },
-      { zh: "全网算法审核官 (BOSS)", en: "Algorithm Overlord (BOSS)", dim: "total", dimZh: "综合总战力", dimEn: "TOTAL POWER" }
+    const CRISIS_SCENARIOS = [
+      { zh: "周一早 8:59 发现 PPT 没保存，老板正朝你工位走来", en: "Monday 8:59 AM: PPT unsaved and your boss is walking over", dim: "dec", dimZh: "写实/解构", dimEn: "REAL/META" },
+      { zh: "家族群过年饭桌上，亲戚围着追问年薪、对象和买房", en: "Holiday dinner: relatives grilling you on salary & marriage", dim: "pop", dimZh: "流行/硬核", dimEn: "POP/NICHE" },
+      { zh: "和暗恋对象聊天冷场足足十分钟，必须靠梗图瞬间救场", en: "Crush's chat has been dead silent for 10 min—save the vibe!", dim: "rmx", dimZh: "二创/原教旨", dimEn: "REMIX/PURE" },
+      { zh: "宿舍半夜断网停电，手机只剩 1% 电量，如何体面熬到天亮", en: "Dorm blackout at 2 AM with 1% phone battery—survive till dawn", dim: "era", dimZh: "年代资历", dimEn: "ERA VETERAN" },
+      { zh: "【BOSS 危机】全网服务器凌晨三点崩了，百万网友涌进评论区", en: "[BOSS CRISIS] Production crashed at 3 AM—millions flooding comments", dim: "total", dimZh: "综合救场力", dimEn: "ALL-AROUND" },
+      { zh: "甲方发来《最终版_绝不改了_v12》要求十分钟内出三套新方案", en: "Client sends 'Final_v12' demanding 3 new drafts in 10 minutes", dim: "dec", dimZh: "写实/解构", dimEn: "REAL/META" },
+      { zh: "游戏排位晋级赛最后一把，队友选出 0-10 快乐风男并亮起狗牌", en: "Promo match: teammate locks 0/10 Yasuo and flashes Mastery 7", dim: "rmx", dimZh: "二创/原教旨", dimEn: "REMIX/PURE" },
+      { zh: "早八点名你在宿舍刚睁眼，如何三分钟内完成时空穿越", en: "Woke up at 7:57 AM for an 8:00 roll call—bend spacetime now", dim: "pop", dimZh: "流行/硬核", dimEn: "POP/NICHE" }
     ];
 
     const ED_MULT = { none: 1.0, foil: 1.08, holo: 1.15, poly: 1.25, neg: 1.35 };
+    let selectedHandIds = [];
     let lastTowerLog = "";
+    let lastShareReport = "";
 
-    function calcTowerCardPower(card, dim) {
-      const ed = state.bestEditions[card.id] || "none";
-      const sealBonus = getPrimarySeal(card) ? 18 : 0;
-      let base = 0;
-      if (dim === "pop") base = card.popVal;
-      else if (dim === "dec") base = card.decVal;
-      else if (dim === "rmx") base = card.rmxVal;
-      else if (dim === "era") base = card.year <= 2000 ? 112 : Math.max(55, 2028 - card.year + 62);
-      else base = Math.round(cardTotalScore(card) * 0.38);
-      const exBonus = (dim !== "total" && dim !== "era" && base >= 100) ? 25 : 0;
-      return Math.round((base + exBonus + sealBonus) * (ED_MULT[ed] || 1));
+    function calcSingleCardChips(card, dim) {
+      if (dim === "pop") return card.popVal;
+      if (dim === "dec") return card.decVal;
+      if (dim === "rmx") return card.rmxVal;
+      if (dim === "era") return card.year <= 2000 ? 112 : Math.max(58, 2028 - card.year + 60);
+      return Math.round(cardTotalScore(card) * 0.34);
+    }
+
+    function evaluateCrisisHand(cardsList, dim) {
+      const zh = state.lang === "zh";
+      let chips = 0;
+      let mult = 1.0;
+      const tags = [];
+
+      cardsList.forEach(c => {
+        chips += calcSingleCardChips(c, dim);
+        const ed = state.bestEditions[c.id] || "none";
+        if (ed !== "none") mult *= ED_MULT[ed];
+      });
+
+      const n = cardsList.length;
+      if (n > 0) {
+        const exHits = cardsList.filter(c => c.popVal >= 100 || c.decVal >= 100 || c.rmxVal >= 100).length;
+        if (exHits >= 1) {
+          const m = exHits >= 2 ? 1.55 : 1.3;
+          mult *= m;
+          tags.push(zh ? `🌈 EX 破格核爆 ×${m}` : `🌈 EX Break ×${m}`);
+        }
+        const sealHits = cardsList.filter(c => !!getPrimarySeal(c)).length;
+        if (sealHits >= 2) {
+          chips += 35; mult *= 1.25;
+          tags.push(zh ? `🔴 蜡封共振 +35 & ×1.25` : `🔴 Seal Resonance +35 & ×1.25`);
+        }
+        const coatHits = cardsList.filter(c => (state.bestEditions[c.id] || "none") !== "none").length;
+        if (coatHits >= 2) {
+          mult *= 1.25;
+          tags.push(zh ? `✨ 镀膜盛宴 ×1.25` : `✨ Foil Feast ×1.25`);
+        }
+        if (n === 3) {
+          if (cardsList.every(c => c.year <= 2005)) {
+            mult *= 1.6;
+            tags.push(zh ? `🕰️ 千禧活化石 ×1.6` : `🕰️ Y2K Relics ×1.6`);
+          }
+          if (new Set(cardsList.map(c => c.pool)).size === 1) {
+            mult *= 1.4;
+            tags.push(zh ? `🔥 同源文化共振 ×1.4` : `🔥 Same-Pack Combo ×1.4`);
+          }
+          if (new Set(cardsList.map(c => c.rarity)).size === 3) {
+            mult *= 1.25;
+            tags.push(zh ? `🎭 阶梯稀有度 ×1.25` : `🎭 Rarity Ladder ×1.25`);
+          }
+        }
+      }
+
+      const finalScore = Math.round(chips * mult);
+      return { chips, mult: Number(mult.toFixed(2)), finalScore, tags };
     }
 
     function getTowerFloorSpec(floor) {
-      const b = TOWER_BOSSES[(floor - 1) % TOWER_BOSSES.length];
+      const b = CRISIS_SCENARIOS[(floor - 1) % CRISIS_SCENARIOS.length];
       const tier = Math.floor((floor - 1) / 5);
-      const baseReq = b.dim === "total" ? 132 : 98;
-      const req = Math.round(baseReq + (floor - 1) * 7 + tier * 6);
+      const req = Math.round(255 + (floor - 1) * 32 + tier * 24);
       return { boss: b, req };
     }
 
-    function battleTowerWithCard(card) {
-      const t = I18N[state.lang];
+    function pickBestSmartHand(owned, dim) {
+      const sorted = owned.slice().sort((a, b) => calcSingleCardChips(b, dim) - calcSingleCardChips(a, dim));
+      const pool = sorted.slice(0, Math.min(12, sorted.length));
+      if (pool.length <= 3) return pool.map(c => c.id);
+      let bestIds = pool.slice(0, 3).map(c => c.id);
+      let bestScore = -1;
+      for (let i = 0; i < pool.length; i++) {
+        for (let j = i + 1; j < pool.length; j++) {
+          for (let k = j + 1; k < pool.length; k++) {
+            const ev = evaluateCrisisHand([pool[i], pool[j], pool[k]], dim);
+            if (ev.finalScore > bestScore) {
+              bestScore = ev.finalScore;
+              bestIds = [pool[i].id, pool[j].id, pool[k].id];
+            }
+          }
+        }
+      }
+      return bestIds;
+    }
+
+    function playCrisisHand() {
+      const owned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
+      const hand = selectedHandIds.map(id => owned.find(c => c.id === id)).filter(Boolean);
+      if (!hand.length) {
+        showToast(state.lang === "zh" ? "请先从下方选择 1–3 张卡牌组合成手牌！" : "Pick 1–3 cards below first!");
+        return;
+      }
       const floor = state.towerFloor || 1;
       const spec = getTowerFloorSpec(floor);
-      const pwr = calcTowerCardPower(card, spec.boss.dim);
-      const win = pwr >= spec.req;
-      trackEvent("tower_battle", { floor, win, card: card.id, pwr, req: spec.req });
+      const ev = evaluateCrisisHand(hand, spec.boss.dim);
+      const win = ev.finalScore >= spec.req;
+      const names = hand.map(c => `【${c.name[state.lang]}】`).join(" + ");
+      const synStr = ev.tags.length ? ev.tags.join(" · ") : (state.lang === "zh" ? "基础直出" : "Pure Stats");
+
+      trackEvent("tower_battle", { floor, win, score: ev.finalScore, req: spec.req, handSize: hand.length, synergies: ev.tags.length });
 
       if (win) {
         state.towerFloor = floor + 1;
         state.towerBest = Math.max(state.towerBest || 1, state.towerFloor);
-        state.shards += 25;
-        let rewParts = [state.lang === "zh" ? "25 碎片" : "25 Shards"];
+        state.shards += 30;
+        let rewParts = [state.lang === "zh" ? "30 碎片" : "30 Shards"];
         if (floor % 5 === 0) {
-          const langPack = state.lang === "zh" ? "zh" : "en";
-          state.packs[langPack] = (state.packs[langPack] || 0) + 1;
-          rewParts.push(state.lang === "zh" ? "文化主题包 ×1" : "1× Cultural Pack");
+          state.packs.retro = (state.packs.retro || 0) + 1;
+          rewParts.push(state.lang === "zh" ? "怀旧复古包 ×1" : "1× Retro Pack");
         } else if (floor % 3 === 0) {
           state.packs.basic += 1;
           rewParts.push(state.lang === "zh" ? "基础卡包 ×1" : "1× Basic Pack");
         }
         saveState();
         playCardFlip(floor % 5 === 0 ? "UR" : "SSR");
-        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.36, "#FACC15", 44, true);
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.36, "#FACC15", 50, true);
         const rewStr = rewParts.join(" + ");
-        lastTowerLog = `✅ ${card.name[state.lang]} (${pwr}) 击败「${spec.boss[state.lang]}」(${spec.req})！获得 ${rewStr}`;
-        showToast(t.towerWin(floor, rewStr));
+        lastShareReport = state.lang === "zh"
+          ? `【MEMEGACHA 第${floor}关救场成功】面对「${spec.boss.zh}」，我甩出 ${names}，触发「${synStr}」，以 ${ev.chips} × ${ev.mult} = ${ev.finalScore} 分完美破局！`
+          : `[MEMEGACHA Floor ${floor} Cleared] Against "${spec.boss.en}", I played ${names} (${synStr}) for ${ev.chips} × ${ev.mult} = ${ev.finalScore} pts!`;
+        lastTowerLog = `✅ ${lastShareReport}（奖励：${rewStr}）`;
+        showToast(I18N[state.lang].towerWin(floor, rewStr));
+        selectedHandIds = [];
         syncUI();
       } else {
         haptic([18, 25, 18]);
-        lastTowerLog = `❌ ${card.name[state.lang]} (${pwr}) 未能突破「${spec.boss[state.lang]}」(${spec.req})。试试克制该维度的 EX 破格或镀膜卡！`;
-        showToast(t.towerLose(pwr, spec.req));
+        lastShareReport = "";
+        lastTowerLog = state.lang === "zh"
+          ? `❌ 面对「${spec.boss.zh}」，你打出的 ${names} 仅获 ${ev.chips} × ${ev.mult} = ${ev.finalScore} 分（需 ${spec.req} 分）。试试凑齐「同源文化 / 千禧活化石 / 双蜡封」乘区羁绊！`
+          : `❌ ${names} scored ${ev.chips} × ${ev.mult} = ${ev.finalScore} (needed ${spec.req}). Try stacking Same-Pack, Y2K Relics, or Seal Resonance multipliers!`;
+        showToast(I18N[state.lang].towerLose(ev.finalScore, spec.req));
       }
       renderTower();
     }
 
     function renderTower() {
       const t = I18N[state.lang];
+      const zh = state.lang === "zh";
       const floor = state.towerFloor || 1;
       document.getElementById("tower-title").textContent = t.towerTitle;
       document.getElementById("tower-best-badge").textContent = t.towerBest(state.towerBest || 1);
@@ -3282,55 +3474,107 @@
       }
 
       const spec = getTowerFloorSpec(floor);
-      const ranked = owned.map(c => ({ card: c, pwr: calcTowerCardPower(c, spec.boss.dim) }))
-        .sort((a, b) => b.pwr - a.pwr);
-      const dimLabel = state.lang === "zh" ? spec.boss.dimZh : spec.boss.dimEn;
+      selectedHandIds = selectedHandIds.filter(id => owned.some(c => c.id === id));
+      const handCards = selectedHandIds.map(id => owned.find(c => c.id === id)).filter(Boolean);
+      const ev = evaluateCrisisHand(handCards, spec.boss.dim);
+      const dimLabel = zh ? spec.boss.dimZh : spec.boss.dimEn;
+
+      const ranked = owned.map(c => ({ card: c, chips: calcSingleCardChips(c, spec.boss.dim) }))
+        .sort((a, b) => b.chips - a.chips);
+
+      const slotsHTML = [0, 1, 2].map(i => {
+        const c = handCards[i];
+        if (!c) return `<div class="crisis-slot">${zh ? `卡槽 ${i + 1}（点击下方选牌）` : `Slot ${i + 1} (Tap card)`}</div>`;
+        return `<div class="crisis-slot filled" data-rm-slot="${c.id}">
+          <strong style="color:var(--gold);">${c.rarity} · ${c.name[state.lang]}</strong>
+          <span style="font-size:10.5px;color:var(--muted);margin-top:2px;">+${calcSingleCardChips(c, spec.boss.dim)} ${zh ? "筹码 · 点击撤下" : "Chips · Tap remove"}</span>
+        </div>`;
+      }).join("");
 
       stage.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="tower-boss-card">
             <div class="tower-boss-meta">
-              <span class="tower-floor-pill">FLOOR ${floor} · ${dimLabel}</span>
+              <span class="tower-floor-pill">CRISIS FLOOR ${floor} · ${dimLabel}</span>
               <div class="tower-boss-name">${spec.boss[state.lang]}</div>
-              <div class="tower-req">${state.lang === "zh" ? "每层胜出 +25 碎片 · 每 3 层送基础包 · 每 5 层送文化包" : "+25 Shards/floor · +1 Basic Pack every 3F · +1 Cultural Pack every 5F"}</div>
+              <div class="tower-req">${zh ? "选 3 张卡凑小丑牌乘区羁绊救场！每关 +30 碎片 · 每 3 关送基础包 · 每 5 关送怀旧复古包" : "Pick 3 cards for Balatro-style combo multipliers! +30 Shards/floor · +1 Basic/3F · +1 Retro/5F"}</div>
             </div>
             <div class="tower-power-box">
-              <div class="tower-power-lbl">TARGET PWR</div>
+              <div class="tower-power-lbl">TARGET SCORE</div>
               <div class="tower-power-val">${spec.req}</div>
             </div>
           </div>
-          ${lastTowerLog ? `<div class="tower-log">${lastTowerLog}</div>` : ""}
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <span style="font-size:12px;color:var(--muted);">${t.towerPickHint}</span>
-            <button class="btn btn-gold" id="btn-tower-auto" style="padding:8px 16px;font-size:12.5px;">${t.towerAutoBtn} (${ranked[0].pwr})</button>
+
+          <div class="crisis-hand-bar">
+            <div class="crisis-slots">${slotsHTML}</div>
+            <div class="synergy-row">
+              ${ev.tags.length ? ev.tags.map(tg => `<span class="syn-pill">${tg}</span>`).join("") : `<span style="font-size:11.5px;color:var(--muted);">${zh ? "💡 羁绊提示：同包 3 张 ×1.4 · 2005年前 3 张 ×1.6 · 双蜡封 +35&×1.25 · EX 核爆 ×1.3~1.55" : "💡 Combos: Same-Pack ×1.4 · Y2K ×1.6 · 2 Seals +35&×1.25 · EX Break ×1.3~1.55"}</span>`}
+            </div>
+            <div class="crisis-score-formula">
+              <div class="formula-readout">
+                <span class="chips">${ev.chips}</span> × <span class="mult">${ev.mult}</span> = <span class="total" style="color:${ev.finalScore >= spec.req ? "#4ADE80" : "var(--gold)"}">${ev.finalScore}</span>
+              </div>
+              <div class="btn-row" style="gap:8px;">
+                <button class="btn btn-ghost" id="btn-smart-hand" style="padding:7px 13px;font-size:12px;">⚡ ${zh ? "智能配羁绊" : "Smart Combo"}</button>
+                <button class="btn btn-gold" id="btn-play-hand" style="padding:8px 18px;font-size:12.5px;">🃏 ${zh ? "打出这手牌！" : "Play Hand!"}</button>
+              </div>
+            </div>
           </div>
+
+          ${lastTowerLog ? `<div class="tower-log" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span>${lastTowerLog}</span>
+            ${lastShareReport ? `<button class="btn btn-ghost" id="btn-copy-report" style="padding:5px 11px;font-size:11px;">📋 ${zh ? "复制战报" : "Copy Report"}</button>` : ""}
+          </div>` : ""}
+
           <div class="tower-roster">
             ${ranked.map(r => {
+              const isSel = selectedHandIds.includes(r.card.id);
               const ed = state.bestEditions[r.card.id] || "none";
               const edTag = ed !== "none" ? ` · ${ed.toUpperCase()}` : "";
-              const canWin = r.pwr >= spec.req;
-              return `<div class="tower-pick" data-tcid="${r.card.id}">
+              const seal = getPrimarySeal(r.card) ? " · 🔴" : "";
+              return `<div class="tower-pick ${isSel ? "selected" : ""}" data-tcid="${r.card.id}">
                 <div class="tower-pick-top">
                   <span>${r.card.rarity} ${r.card.name[state.lang]}</span>
-                  <span class="tower-pick-pwr" style="color:${canWin ? "#4ADE80" : "#F5C542"}">${r.pwr}</span>
+                  <span class="tower-pick-pwr">+${r.chips}</span>
                 </div>
-                <div class="tower-pick-sub">${dimLabel}${edTag} · ${canWin ? (state.lang === "zh" ? "可稳赢" : "WIN") : (state.lang === "zh" ? "战力不足" : "LOW")}</div>
+                <div class="tower-pick-sub">${r.card.year} · ${t.packNames[r.card.pool] || r.card.pool}${edTag}${seal}</div>
               </div>`;
             }).join("")}
           </div>
         </div>
       `;
 
-      document.getElementById("btn-tower-auto").addEventListener("click", () => battleTowerWithCard(ranked[0].card));
+      document.getElementById("btn-smart-hand").addEventListener("click", () => {
+        selectedHandIds = pickBestSmartHand(owned, spec.boss.dim);
+        renderTower();
+      });
+      document.getElementById("btn-play-hand").addEventListener("click", playCrisisHand);
+      const copyBtn = document.getElementById("btn-copy-report");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastShareReport).catch(() => {});
+          showToast(zh ? "已复制救场战报，快去群里晒一下！" : "Battle report copied!");
+        });
+      }
+      stage.querySelectorAll("[data-rm-slot]").forEach(el => {
+        el.addEventListener("click", () => {
+          const rid = el.getAttribute("data-rm-slot");
+          selectedHandIds = selectedHandIds.filter(x => x !== rid);
+          renderTower();
+        });
+      });
       stage.querySelectorAll("[data-tcid]").forEach(el => {
         el.addEventListener("click", () => {
-          const c = CARDS.find(x => x.id === el.getAttribute("data-tcid"));
-          if (c) battleTowerWithCard(c);
+          const cid = el.getAttribute("data-tcid");
+          if (selectedHandIds.includes(cid)) selectedHandIds = selectedHandIds.filter(x => x !== cid);
+          else if (selectedHandIds.length < 3) selectedHandIds.push(cid);
+          else { selectedHandIds.shift(); selectedHandIds.push(cid); }
+          renderTower();
         });
       });
     }
 
-    function switchView(v) {
+        function switchView(v) {
       if (currentView !== v) trackEvent("view_switch", { to: v });
       currentView = v;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3380,10 +3624,11 @@
       document.getElementById("nav-dex").classList.toggle("hidden", !state.unlocks.dex);
       document.getElementById("nav-shop").classList.toggle("hidden", !state.unlocks.shop);
       document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
-      document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem || state.redeemed);
+      document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem);
+      document.getElementById("nav-redeem").classList.toggle("tab-alert", state.unlocks.redeem && !state.redeemed);
 
       if ((state.packs[state.activePackType] || 0) <= 0) {
-        const alt = ["basic","zh","en"].find(k => (state.packs[k] || 0) > 0);
+        const alt = ["basic","retro","zh","en"].find(k => (state.packs[k] || 0) > 0);
         if (alt) { state.activePackType = alt; refreshPackTex(); }
       }
 
@@ -3409,7 +3654,7 @@
       document.getElementById("btn-multi-open").classList.toggle("hidden", !(state.unlocks.multi && cnt >= 5));
       document.getElementById("btn-go-recycle").classList.toggle("hidden", !(state.unlocks.recycle && cnt === 0 && state.emptyPacks >= 10));
 
-      const ownedTypes = ["basic","zh","en"].filter(k => (state.packs[k] || 0) > 0);
+      const ownedTypes = ["basic","retro","zh","en"].filter(k => (state.packs[k] || 0) > 0);
       const sw = document.getElementById("pack-switcher");
       if (ownedTypes.length > 1) {
         sw.classList.remove("hidden");
@@ -3450,7 +3695,7 @@
       state.soundOn = !state.soundOn; saveState(); syncUI();
     });
     const openRedeem = () => {
-      document.getElementById("redeem-input").value = "PACK-10-FREE";
+      document.getElementById("redeem-input").value = state.redeemed ? "" : "PACK-10-FREE";
       document.getElementById("redeem-modal").classList.add("open");
     };
     document.getElementById("nav-redeem").addEventListener("click", openRedeem);
@@ -3459,15 +3704,34 @@
     document.getElementById("btn-redeem-submit").addEventListener("click", () => {
       const t = I18N[state.lang];
       const code = document.getElementById("redeem-input").value.trim().toUpperCase();
-      if (state.redeemed) { showToast(t.redeemUsed); return; }
       if (code === "PACK-10-FREE") {
+        if (state.redeemed) { showToast(t.redeemUsed); return; }
         state.redeemed = true; state.packs.basic += 10; saveState();
         document.getElementById("redeem-modal").classList.remove("open");
         document.getElementById("pack-reveal").classList.add("hidden");
         document.getElementById("pack-idle").classList.remove("hidden");
         trackEvent("redeem_code_success", { code });
         syncUI(); showToast(t.redeemOk);
-      } else showToast(t.redeemBad);
+        return;
+      }
+      const gift = parseGiftCode(code);
+      if (gift) {
+        if (state.claimedGifts[gift.key]) { showToast(t.giftUsed); return; }
+        state.claimedGifts[gift.key] = true;
+        state.owned[gift.card.id] = (state.owned[gift.card.id] || 0) + 1;
+        if (!state.serials[gift.card.id]) state.serials[gift.card.id] = state.nextSerial++;
+        const prevEd = state.bestEditions[gift.card.id] || "none";
+        if (ED_RANK[gift.edition] > ED_RANK[prevEd]) state.bestEditions[gift.card.id] = gift.edition;
+        saveState(); syncUI();
+        document.getElementById("redeem-modal").classList.remove("open");
+        playCardFlip(gift.card.rarity);
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.4, "#FACC15", 42, true);
+        trackEvent("gift_code_redeem", { card: gift.card.id, edition: gift.edition });
+        showToast(t.giftReceived(gift.card.name[state.lang]));
+        openInspect(gift.card, gift.edition);
+        return;
+      }
+      showToast(t.redeemBad);
     });
     document.getElementById("inspect-close").addEventListener("click", () => document.getElementById("inspect-modal").classList.remove("open"));
     document.getElementById("inspect-modal").addEventListener("click", (e) => { if (e.target.id === "inspect-modal") e.target.classList.remove("open"); });
@@ -3499,6 +3763,32 @@
       saveState(); updateInspectButtons();
       if (currentView === "dex") renderDex();
     });
+    function generateGiftCode(card, edition) {
+      const edCode = { none: "0", foil: "1", holo: "2", poly: "3", neg: "4" }[edition || "none"] || "0";
+      const salt = Math.random().toString(36).slice(2, 5).toUpperCase();
+      return `GIFT-${card.id.toUpperCase()}-${edCode}-${salt}`;
+    }
+
+    function parseGiftCode(raw) {
+      const m = raw.trim().toUpperCase().match(/^GIFT-([A-Z0-9_]+)-([0-4])-([A-Z0-9]{3})$/);
+      if (!m) return null;
+      const cid = m[1].toLowerCase();
+      const card = CARDS.find(c => c.id === cid);
+      if (!card) return null;
+      const edMap = ["none", "foil", "holo", "poly", "neg"];
+      return { card, edition: edMap[Number(m[2])] || "none", key: raw.trim().toUpperCase() };
+    }
+
+    document.getElementById("btn-inspect-gift").addEventListener("click", () => {
+      if (!inspectedCard || inspectedCard.isUtility) return;
+      const code = generateGiftCode(inspectedCard, inspectedEdition);
+      trackEvent("gift_code_create", { card: inspectedCard.id, edition: inspectedEdition });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(I18N[state.lang].giftCopied(code));
+    });
+
     document.getElementById("btn-inspect-poster").addEventListener("click", exportSharePoster);
 
     document.getElementById("nav-daily").addEventListener("click", () => {

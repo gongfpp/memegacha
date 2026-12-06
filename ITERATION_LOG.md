@@ -45,3 +45,26 @@
 - **Clean Stage + SEO Preservation**:
   - Collapsed below-the-fold `.seo-guide` into a native HTML `<details class="seo-accordion">` drawer (closed by default for a clean game viewport while remaining 100% indexable by Google & AI crawlers).
 - **Roadmap**: Next iterations target 300+ total cards in +50-card curated batches via `cards_data.js`.
+
+## v2.4 — 2026-12-07 00:06 (160-Card Milestone & Offline Card Gifting)
+- **Card Pool Expansion (100 → 160 Cards, 100% unique IDs)**:
+  - Current pool distribution: `basic: 49`, `zh: 54`, `en: 57`.
+  - User-defined target structure: **基础包 120 / 中文包 50 / 欧美包 50 / 怀旧包 50** + new themed packs with pack-exclusive mechanics.
+- **Zero-Backend Social Virality — Offline Card Gifting (`GIFT-...`)**:
+  - Added `✉️ 送卡口令 / Gift Code` in Card Inspect modal + upgraded Redeem modal to claim both `PACK-10-FREE` and friend gift codes with burst effects & PVUV telemetry.
+- **Dex Pool Progress Strip**:
+  - Added per-pack completion badges inside Meme Dex.
+- **Player-First Next Step (v2.5)**:
+  - Rework boring stat-comparison Tower into a fun **Balatro-style 3-Card Meme Combo & Situational Clash** + split out dedicated **怀旧包 (Retro Pack, 50 cards)** with its own 3D foil skin.
+
+## v2.5 — 2026-12-07 00:22 (Balatro 3-Card Crisis Clash + 50-Card Retro Pack + 220 Total Cards)
+- **Gameplay Overhaul — 「🃏 救场擂台 · 3卡羁绊构筑 (Meme Crisis Clash)」**:
+  - Replaced dull 1-click stat comparison Tower with an interactive Balatro-style 3-card hand builder facing 8 rotating comedic real-life/internet crisis scenarios (e.g., *Monday 8:59 AM unsaved PPT*, *Holiday dinner salary grilling*, *3 AM server crash*).
+  - Implemented live multiplicative `Chips × Mult` combo engine: `Y2K Relics (×1.6)`, `Same-Pack Combo (×1.4)`, `EX Break (×1.3–1.55)`, `Seal Resonance (+35 & ×1.25)`, `Foil Feast (×1.25)`, `Rarity Ladder (×1.25)`, plus smart combo helper, custom 3-card comedic battle reports, and one-click report copy for social sharing.
+- **Dedicated 「📼 怀旧复古包 (Retro Pack — 50/50 Full Set!)」**:
+  - Migrated 39 Y2K/retro relics to `pool: "retro"` and added 11 iconic nostalgia cards (小浣熊水浒卡, 四驱车, 文曲星, 大白兔奶糖, 健力宝, 跑跑卡丁车, 屠龙宝刀, 仙剑十里坡剑神, 红警天启坦克, 9999合1, 铁皮青蛙) — hitting **50/50** target!
+  - Added bespoke CRT silver-amber 3D WebGL foil skin, Shop listing (`35 碎片`), and pack-exclusive **+10% Vintage Foil coating boost**.
+- **Basic Pack Expansion (+49 Cards → 59/120)**:
+  - Total curated bilingual card pool reached **220 unique cards** (`retro: 50/50`, `zh: 54/50`, `en: 57/50`, `basic: 59/120`; `32 N / 66 R / 74 SR / 29 SSR / 16 UR / 3 LR`), verified via `node --check`.
+- **Next Iteration Plan (v2.6)**:
+  - Fill the remaining **61 Basic Pack cards** to hit `120/120` (**281 total full-set milestone**) + launch **🔥 3-for-1 Duplicate Card Alchemy Furnace** (fuse 3 duplicate cards to upgrade rarity or reroll Foil/Holo/Polychrome/Negative coatings).

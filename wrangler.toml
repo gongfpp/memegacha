@@ -1,0 +1,11 @@
+name = "meme1b"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# Cloudflare D1 Database Binding
+# After running `npx wrangler d1 create meme1b-db`, paste the returned database_id below
+# and run `npx wrangler d1 execute meme1b-db --remote --file=./schema.sql`.
+[[d1_databases]]
+binding = "DB"
+database_name = "meme1b-db"
+database_id = "d1752028-8f95-454b-9416-922fd19d97ee"

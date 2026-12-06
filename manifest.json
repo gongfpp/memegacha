@@ -1,0 +1,9 @@
+{
+  "name": "MEMEGACHA — 3D Meme Card Pack Opener",
+  "short_name": "MEMEGACHA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D10",
+  "theme_color": "#0D0D10",
+  "description": "Free 3D WebGL booster pack opener collecting iconic internet memes and nostalgic objects."
+}

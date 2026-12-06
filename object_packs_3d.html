@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OBJECT PACKS · 3D Foil Pack</title>
+  <style>
+    :root {
+      --bg: #F5F3EC;
+      --bg-dot: #E3DFD3;
+      --surface: #FFFFFF;
+      --surface-soft: #EDE9DF;
+      --ink: #171614;
+      --muted: #706C63;
+      --line: #DFDAD0;
+      --gold: #B87B14;
+      --violet: #6D28D9;
+      --blue: #2563EB;
+      --rose: #E11D48;
+      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 24px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 0 3px rgba(23,22,20,0.08);
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pill-btn { cursor: pointer; }
+    .pill-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .pill-btn.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .pill-alert {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: #FFF1F2;
+      animation: softPulse 2s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,72,0.22); }
+      50% { box-shadow: 0 0 0 5px rgba(225,29,72,0); }
+    }
+
+    .desk {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 6px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pack-zone {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .count-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 3px 11px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(23,22,20,0.04);
+    }
+
+    .gl-stage {
+      width: 100%;
+      max-width: 520px;
+      height: 410px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    #pack-gl {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #pack-gl:active { cursor: grabbing; }
+
+    .desk-shadow {
+      position: absolute;
+      bottom: 24px;
+      width: 180px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(23,22,20,0.22) 0%, rgba(23,22,20,0.06) 55%, transparent 78%);
+      filter: blur(4px);
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .tear-guide {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(23,22,20,0.78);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .tear-guide.hidden-guide { opacity: 0; }
+    .tear-arrow {
+      display: inline-block;
+      animation: nudgeRight 1.4s ease-in-out infinite;
+    }
+    @keyframes nudgeRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .zip-track {
+      width: 268px;
+      max-width: 84%;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid var(--ink);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(23,22,20,0.08);
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .zip-progress {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(23,22,20,0.08), rgba(23,22,20,0.22));
+      pointer-events: none;
+    }
+    .zip-knob {
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: grab;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    }
+    .zip-knob:active { cursor: grabbing; }
+    .zip-text {
+      width: 100%;
+      text-align: center;
+      padding-left: 26px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .hint-line {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-dark { background: var(--ink); color: #FFF; }
+    .btn-dark:hover { transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(23,22,20,0.18); }
+    .btn-light { background: var(--surface); color: var(--ink); }
+    .btn-light:hover { background: var(--surface-soft); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .reveal-zone {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding-top: 8px;
+    }
+    .reveal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .card-scene {
+      perspective: 1100px;
+      width: 232px;
+      flex-shrink: 0;
+    }
+    .card-scene.large { width: 276px; }
+
+    .obj-card {
+      width: 100%;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid #DBD6CA;
+      padding: 12px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(23,22,20,0.08), 0 1px 2px rgba(23,22,20,0.06);
+      --mx: 50%;
+      --my: 50%;
+      --ang: 125deg;
+      --holo: 0;
+    }
+    .obj-card:hover {
+      box-shadow: 0 22px 42px rgba(23,22,20,0.16);
+      --holo: 1;
+    }
+    .obj-card.rarity-R { border-color: #93C5FD; }
+    .obj-card.rarity-SR {
+      border-color: #C4B5FD;
+      background: linear-gradient(165deg, #FFFFFF 0%, #F6F2FF 100%);
+    }
+    .obj-card.rarity-SSR {
+      border-color: #EAB308;
+      background: linear-gradient(160deg, #FFFDF5 0%, #FEF3C7 100%);
+    }
+    .obj-card.rarity-UR {
+      border-color: var(--ink);
+      background: linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 45%, #EFF6FF 100%);
+      box-shadow: 0 0 0 1.5px rgba(236,72,153,0.45) inset, 0 14px 32px rgba(23,22,20,0.13);
+    }
+    .obj-card.type-utility {
+      border-color: #171614;
+      background: linear-gradient(155deg, #1E1D1A 0%, #2B2822 100%);
+      color: #F5F3EC;
+    }
+    .obj-card.type-utility .card-sub { color: #B4AFA2; }
+
+    .card-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 15px;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .obj-card.rarity-SR .card-sheen {
+      opacity: calc(0.14 + var(--holo) * 0.3);
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(139,92,246,0.38), transparent 60%);
+    }
+    .obj-card.rarity-SSR .card-sheen {
+      opacity: calc(0.22 + var(--holo) * 0.44);
+      background: linear-gradient(var(--ang), transparent 22%, rgba(250,204,21,0.52) 48%, rgba(255,255,255,0.82) 52%, transparent 74%);
+      mix-blend-mode: overlay;
+    }
+    .obj-card.rarity-UR .card-sheen {
+      opacity: calc(0.3 + var(--holo) * 0.52);
+      background:
+        linear-gradient(var(--ang), rgba(244,114,182,0.42) 10%, rgba(250,204,21,0.38) 32%, rgba(45,212,191,0.42) 54%, rgba(96,165,250,0.46) 76%, rgba(168,85,247,0.4) 92%),
+        radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.78), transparent 54%);
+      mix-blend-mode: color-dodge;
+    }
+    .obj-card.type-utility .card-sheen {
+      opacity: calc(0.16 + var(--holo) * 0.35);
+      background: linear-gradient(var(--ang), transparent 25%, rgba(250,204,21,0.35) 50%, transparent 75%);
+      mix-blend-mode: screen;
+    }
+
+    @keyframes cardEmerge {
+      0% { opacity: 0; transform: translateY(34px) scale(0.86) rotateX(18deg); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.01) rotateX(0deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+    }
+    .card-emerge { animation: cardEmerge 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .r-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      letter-spacing: 0.05em;
+    }
+    .r-badge.N { color: var(--muted); }
+    .r-badge.R { color: var(--blue); }
+    .r-badge.SR { color: var(--violet); }
+    .r-badge.SSR { color: var(--gold); }
+    .r-badge.UR { color: var(--rose); }
+    .r-badge.ITEM { color: #FACC15; border-color: #FACC15; }
+
+    .art-well {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #ECE8DF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .obj-card.type-utility .art-well {
+      background: radial-gradient(circle at 50% 38%, #343028 0%, #151412 100%);
+    }
+    .art-well svg {
+      width: 78%;
+      height: 78%;
+      filter: drop-shadow(0 9px 14px rgba(23,22,20,0.18));
+    }
+    .new-dot {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: var(--rose);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .axes-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(23,22,20,0.08);
+    }
+    .axis-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 32px;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+    }
+    .axis-end { color: var(--muted); white-space: nowrap; }
+    .axis-end.right { text-align: right; }
+    .axis-track {
+      height: 4px;
+      background: #E4DFD4;
+      border-radius: 999px;
+      position: relative;
+    }
+    .axis-mid {
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      bottom: -2px;
+      width: 1px;
+      background: #C4BEB0;
+    }
+    .axis-dot {
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 1.5px solid #FFF;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    }
+
+    .utility-desc {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #DCD7CB;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .code-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #FACC15;
+      color: #171614;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .panel-view {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title { font-family: var(--font-serif); font-size: 23px; font-weight: 700; }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+      gap: 16px;
+      justify-items: center;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+      gap: 14px;
+    }
+    .clean-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(23,22,20,0.04);
+    }
+    .rec-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--rose);
+      background: #FFF1F2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23,22,20,0.46);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 28px 64px rgba(23,22,20,0.24);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .inspect-grid {
+      display: grid;
+      grid-template-columns: 276px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .inspect-grid { grid-template-columns: 1fr; justify-items: center; }
+      .gl-stage { height: 350px; }
+    }
+    .text-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .text-input:focus { border-color: var(--ink); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink);
+      color: #FFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span>OBJECT PACKS</span>
+    </div>
+    <div class="nav-pills" id="top-actions">
+      <button class="pill pill-btn active" data-view="pack" id="nav-pack">拆包</button>
+      <button class="pill pill-btn hidden" data-view="dex" id="nav-dex">图鉴</button>
+      <button class="pill pill-btn hidden" data-view="shop" id="nav-shop">商店</button>
+      <button class="pill pill-btn hidden" data-view="recycle" id="nav-recycle">回收站</button>
+      <button class="pill pill-btn pill-alert hidden" id="nav-redeem">🎁 兑换码</button>
+      <button class="pill pill-btn" id="btn-lang">中文 / EN</button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section id="view-pack" class="pack-zone">
+      <div class="btn-row hidden" id="pack-switcher"></div>
+
+      <div id="pack-idle" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
+        <div class="status-strip">
+          <span id="pack-name-label">基础卡包</span>
+          <span class="count-tag" id="pack-count-badge">剩余 3 包</span>
+          <span class="count-tag hidden" id="luck-badge" style="color:var(--rose);border-color:#FDA4AF;">🧲 幸运磁铁生效</span>
+        </div>
+
+        <div class="gl-stage" id="gl-stage">
+          <div class="desk-shadow" id="desk-shadow"></div>
+          <div class="tear-guide" id="tear-guide">
+            <span id="tear-guide-text">沿顶部封口向右划开</span>
+            <span class="tear-arrow">→</span>
+          </div>
+          <canvas id="pack-gl"></canvas>
+        </div>
+
+        <div class="zip-track" id="zip-track">
+          <div class="zip-progress" id="zip-progress"></div>
+          <div class="zip-knob" id="zip-knob">❯</div>
+          <div class="zip-text" id="zip-text">向右滑动拉链撕开卡包</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-light hidden" id="btn-multi-open">⚡ 一键连拆 ×5</button>
+          <button class="btn btn-dark hidden" id="btn-go-recycle">♻️ 去回收空包</button>
+        </div>
+
+        <p class="hint-line" id="pack-hint">拖动铝箔袋身可 3D 旋转 · 沿顶部封口或拉链向右撕开</p>
+      </div>
+
+      <div id="pack-reveal" class="reveal-zone hidden">
+        <div class="reveal-grid" id="reveal-grid"></div>
+        <div class="btn-row">
+          <button class="btn btn-dark" id="btn-continue">继续拆包</button>
+          <button class="btn btn-light hidden" id="btn-quick-redeem">🎁 填入兑换码领 10 包</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dex" class="panel-view hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="dex-title">物件图鉴</h2>
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);" id="dex-stats">0 / 0</span>
+      </div>
+      <div class="grid-cards" id="dex-grid"></div>
+    </section>
+
+    <section id="view-shop" class="panel-view hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="shop-title">卡包商店</h2>
+        <span class="pill" id="shop-coin">0 碎片</span>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <section id="view-recycle" class="panel-view hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="recycle-title">空包回收站</h2>
+        <span class="pill" id="recycle-ratio">10 空包 → 1 基础包</span>
+      </div>
+      <div class="clean-box" id="recycle-box"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="inspect-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="inspect-close">✕</button>
+      <div class="inspect-grid">
+        <div class="card-scene large" id="inspect-card-slot"></div>
+        <div id="inspect-info-slot" style="display:flex;flex-direction:column;gap:14px;width:100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="redeem-modal">
+    <div class="modal-card" style="max-width:400px;">
+      <button class="modal-close" id="redeem-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:8px;" id="redeem-modal-title">输入卡包兑换码</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;" id="redeem-modal-desc">输入第 3 包掉落的兑换码（PACK-10-FREE），免费领取 10 包基础卡包。</p>
+      <input class="text-input" id="redeem-input" placeholder="PACK-10-FREE" />
+      <div class="btn-row" style="margin-top:14px;justify-content:flex-end;">
+        <button class="btn btn-dark" id="btn-redeem-submit">确认兑换</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const I18N = {
+      zh: {
+        navPack: "拆包", navDex: "图鉴", navShop: "商店", navRecycle: "回收站", navRedeem: "🎁 兑换码",
+        packsLeft: (n) => `剩余 ${n} 包`,
+        noPacks: "当前卡包已拆完",
+        tearGuide: "沿顶部封口向右划开",
+        zipText: "向右滑动拉链撕开卡包",
+        packHint: "拖动铝箔袋身可 3D 旋转 · 沿顶部封口或拉链向右撕开",
+        continueBtn: "继续拆包",
+        multiOpen: "⚡ 一键连拆 ×5",
+        goRecycle: "♻️ 去回收空包",
+        quickRedeem: "🎁 填入兑换码领 10 包",
+        dexTitle: "物件图鉴",
+        shopTitle: "卡包商店",
+        recycleTitle: "空包回收站",
+        recycleRatio: "10 空包 → 1 基础包",
+        coins: (n) => `${n} 碎片`,
+        recommended: "按语言推荐",
+        buyPack: (c) => `兑换 (${c} 碎片)`,
+        axes: [["大众", "小众"], ["防御", "攻击"], ["早期", "2026.12"], ["现实", "虚拟"]],
+        axisFull: [
+          "受众光谱（大众 ↔ 小众）",
+          "功能倾向（防御 ↔ 攻击）",
+          "年代归一化（最早 ↔ 2026年12月）",
+          "存在形态（现实 ↔ 虚拟）"
+        ],
+        unlockBanner: (name) => `✨ 新功能解锁：${name}`,
+        redeemTitle: "输入卡包兑换码",
+        redeemDesc: "输入第 3 包掉落的兑换码（PACK-10-FREE），免费兑换 10 包基础卡包。",
+        redeemBtn: "确认兑换",
+        redeemOk: "兑换成功！获得 10 包基础卡包",
+        redeemUsed: "该兑换码已使用过",
+        redeemBad: "兑换码无效，请检查卡面代码",
+        recycleDesc: (e, c) => `当前已积攒 <strong>${e}</strong> 个拆过的空铝箔包。按 <strong>10:1</strong> 比例可立即回收合成 <strong>${c}</strong> 个全新基础包。`,
+        recycleBtn: (n) => `回收 ${n * 10} 空包 → 换取 ${n} 基础包`,
+        recycleNone: "拆满 10 个空包即可回收换 1 个新包",
+        recycleDone: (n) => `回收成功！获得 ${n} 个基础卡包`,
+        noCoins: "碎片不足（继续拆包可自动获得碎片）",
+        bought: (name) => `已购入 1 包「${name}」`,
+        packNames: { basic: "基础卡包", zh: "华语模因包", en: "欧美文化包" },
+        packDescs: {
+          basic: "日常物件、经典热梗与系统解锁道具卡",
+          zh: "张学友熊猫头、奶龙草帽、广西摩托、老八汉堡等华语文化",
+          en: "SCP-173、夜之城大卫、野兽先生杂货店、xQc 筹码、霍金轮椅"
+        }
+      },
+      en: {
+        navPack: "Packs", navDex: "Dex", navShop: "Shop", navRecycle: "Recycle", navRedeem: "🎁 Redeem",
+        packsLeft: (n) => `${n} Left`,
+        noPacks: "No packs left",
+        tearGuide: "Swipe right across top seal",
+        zipText: "Slide zipper right to tear open",
+        packHint: "Drag foil pouch to spin in 3D · Swipe top seal or pull zipper right",
+        continueBtn: "Next Pack",
+        multiOpen: "⚡ Rip ×5 Packs",
+        goRecycle: "♻️ Recycle Empty Packs",
+        quickRedeem: "🎁 Redeem 10 Free Packs",
+        dexTitle: "Object Dex",
+        shopTitle: "Pack Shop",
+        recycleTitle: "Empty Pack Recycler",
+        recycleRatio: "10 Empty → 1 Basic Pack",
+        coins: (n) => `${n} Shards`,
+        recommended: "Recommended",
+        buyPack: (c) => `Get (${c} Shards)`,
+        axes: [["Mass", "Niche"], ["Def", "Atk"], ["Early", "2026.12"], ["Real", "Virtual"]],
+        axisFull: [
+          "Audience (Mainstream ↔ Niche)",
+          "Stance (Defense ↔ Offense)",
+          "Era Normalized (Earliest ↔ Dec 2026)",
+          "Form (Physical ↔ Virtual)"
+        ],
+        unlockBanner: (name) => `✨ Unlocked: ${name}`,
+        redeemTitle: "Redeem Pack Code",
+        redeemDesc: "Enter the code dropped from Pack #3 (PACK-10-FREE) for 10 free Basic Packs.",
+        redeemBtn: "Redeem",
+        redeemOk: "Redeemed! +10 Basic Packs added",
+        redeemUsed: "This code has already been redeemed",
+        redeemBad: "Invalid code. Check the card from Pack #3.",
+        recycleDesc: (e, c) => `You have <strong>${e}</strong> opened empty foil packs. At <strong>10:1</strong>, you can recycle them into <strong>${c}</strong> fresh Basic Pack(s).`,
+        recycleBtn: (n) => `Recycle ${n * 10} Empty → +${n} Basic Pack`,
+        recycleNone: "Open 10 packs to recycle into 1 new Basic Pack",
+        recycleDone: (n) => `Recycled into +${n} Basic Pack!`,
+        noCoins: "Not enough shards (opening packs grants shards)",
+        bought: (name) => `Added 1× ${name}`,
+        packNames: { basic: "Basic Pack", zh: "Mandarin Meme Pack", en: "Western Culture Pack" },
+        packDescs: {
+          basic: "Everyday objects, core memes & feature unlock cards",
+          zh: "Panda emote, Nailong hat, Guangxi scooter & Mandarin memes",
+          en: "SCP-173, David's Sandevistan, MrBeast store, xQc chips & more"
+        }
+      }
+    };
+
+    const ART = {
+      mouse: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient></defs><path d="M60 12 C60 4 74 4 82 10" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/><rect x="38" y="14" width="44" height="64" rx="22" fill="url(#m1)" stroke="#1E293B" stroke-width="2"/><line x1="60" y1="14" x2="60" y2="42" stroke="#64748B" stroke-width="1.5"/><path d="M38 42 Q60 46 82 42" fill="none" stroke="#64748B" stroke-width="1.5"/><rect x="57" y="22" width="6" height="12" rx="3" fill="#DC2626"/><circle cx="60" cy="60" r="6" fill="none" stroke="#94A3B8" stroke-width="1.5"/></svg>`,
+      panda: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><circle cx="34" cy="24" r="10" fill="#171614"/><circle cx="86" cy="24" r="10" fill="#171614"/><ellipse cx="60" cy="48" rx="32" ry="29" fill="#FFFFFF" stroke="#171614" stroke-width="2.5"/><path d="M44 38 Q50 34 55 38" fill="none" stroke="#171614" stroke-width="2.5" stroke-linecap="round"/><path d="M65 38 Q70 34 76 38" fill="none" stroke="#171614" stroke-width="2.5" stroke-linecap="round"/><circle cx="49" cy="43" r="2.6" fill="#171614"/><circle cx="71" cy="43" r="2.6" fill="#171614"/><path d="M47 56 Q60 66 73 56" fill="none" stroke="#171614" stroke-width="2.5" stroke-linecap="round"/><path d="M54 50 L60 53 L66 50" fill="none" stroke="#78716C" stroke-width="1.5"/></svg>`,
+      catthink: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="c1" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient></defs><path d="M34 32 L30 14 L48 24 Z" fill="#F59E0B" stroke="#171614" stroke-width="2"/><path d="M86 32 L90 14 L72 24 Z" fill="#F59E0B" stroke="#171614" stroke-width="2"/><circle cx="60" cy="48" r="28" fill="url(#c1)" stroke="#171614" stroke-width="2"/><circle cx="49" cy="43" r="3" fill="#171614"/><circle cx="71" cy="41" r="3.5" fill="#171614"/><path d="M44 35 Q49 32 54 35" fill="none" stroke="#171614" stroke-width="2"/><path d="M65 32 Q71 29 77 33" fill="none" stroke="#171614" stroke-width="2"/><path d="M54 55 Q60 52 66 56" fill="none" stroke="#171614" stroke-width="2" stroke-linecap="round"/><ellipse cx="48" cy="68" rx="9" ry="6" fill="#FDE047" stroke="#171614" stroke-width="2"/></svg>`,
+      saitama: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#991B1B"/></linearGradient></defs><circle cx="60" cy="45" r="34" fill="#FEF2F2"/><path d="M36 46 C36 28 48 22 64 22 C78 22 86 30 86 44 C86 58 76 66 64 66 L46 66 C39 66 36 56 36 46 Z" fill="url(#g1)" stroke="#171614" stroke-width="2.2"/><path d="M52 24 L52 44 M64 23 L64 44 M75 26 L75 44" stroke="#7F1D1D" stroke-width="2"/><rect x="40" y="64" width="32" height="14" rx="4" fill="#B91C1C" stroke="#171614" stroke-width="2"/><path d="M22 24 L30 30 M96 20 L88 28 M98 54 L89 50" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      david: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22D3EE"/><stop offset="50%" stop-color="#A3E635"/><stop offset="100%" stop-color="#FACC15"/></linearGradient></defs><rect x="28" y="10" width="64" height="70" rx="12" fill="#0F172A"/><rect x="52" y="16" width="16" height="58" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/><rect x="55" y="20" width="10" height="8" rx="2" fill="url(#d1)"/><rect x="55" y="32" width="10" height="8" rx="2" fill="url(#d1)"/><rect x="55" y="44" width="10" height="8" rx="2" fill="url(#d1)"/><rect x="55" y="56" width="10" height="8" rx="2" fill="url(#d1)"/><path d="M36 28 L52 28 M68 28 L84 28 M36 52 L52 52 M68 52 L84 52" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/></svg>`,
+      scp173: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E7E5E4"/><stop offset="100%" stop-color="#A8A29E"/></linearGradient></defs><ellipse cx="60" cy="28" rx="16" ry="18" fill="url(#s1)" stroke="#171614" stroke-width="2"/><path d="M47 45 L73 45 L69 78 L51 78 Z" fill="url(#s1)" stroke="#171614" stroke-width="2"/><circle cx="54" cy="24" r="3" fill="#171614"/><circle cx="66" cy="24" r="3" fill="#171614"/><path d="M51 33 Q60 39 69 33" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="28" r="2.2" fill="#16A34A"/><rect x="34" y="49" width="13" height="6" rx="3" fill="#A8A29E" stroke="#171614" stroke-width="1.8"/><rect x="73" y="49" width="13" height="6" rx="3" fill="#A8A29E" stroke="#171614" stroke-width="1.8"/></svg>`,
+      scooter: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><circle cx="34" cy="66" r="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/><circle cx="86" cy="66" r="12" fill="#1E293B" stroke="#E879F9" stroke-width="2.5"/><path d="M34 66 L48 44 L76 44 L86 66" fill="none" stroke="#6D28D9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 44 L78 24 L88 22" fill="none" stroke="#171614" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="30" r="5" fill="#22D3EE"/><path d="M42 44 L62 44" stroke="#171614" stroke-width="5" stroke-linecap="round"/></svg>`,
+      burger: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs><path d="M26 42 C26 20 94 20 94 42 Z" fill="url(#b1)" stroke="#171614" stroke-width="2"/><path d="M24 46 Q34 40 44 46 T64 46 T84 46 T96 46" fill="none" stroke="#22C55E" stroke-width="5" stroke-linecap="round"/><rect x="26" y="49" width="68" height="10" rx="4" fill="#78350F" stroke="#171614" stroke-width="1.8"/><polygon points="34,49 86,49 78,56 46,56" fill="#FACC15"/><rect x="28" y="61" width="64" height="12" rx="6" fill="#D97706" stroke="#171614" stroke-width="2"/></svg>`,
+      strawhat: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="58" rx="44" ry="14" fill="#FACC15" stroke="#171614" stroke-width="2"/><path d="M36 54 C36 24 84 24 84 54 Z" fill="#FDE047" stroke="#171614" stroke-width="2"/><path d="M36 49 Q60 56 84 49" fill="none" stroke="#DC2626" stroke-width="6"/></svg>`,
+      beaststore: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="28" width="72" height="48" rx="6" fill="#EFF6FF" stroke="#171614" stroke-width="2"/><rect x="20" y="20" width="80" height="14" rx="4" fill="#2563EB" stroke="#171614" stroke-width="2"/><text x="60" y="30" text-anchor="middle" fill="#FACC15" font-family="monospace" font-size="10" font-weight="800">$1 STORE</text><rect x="34" y="44" width="22" height="20" rx="3" fill="#BAE6FD" stroke="#171614" stroke-width="1.5"/><rect x="64" y="44" width="20" height="32" rx="3" fill="#EF4444" stroke="#171614" stroke-width="1.5"/></svg>`,
+      xqcchips: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><ellipse cx="48" cy="64" rx="20" ry="8" fill="#6D28D9" stroke="#171614" stroke-width="2"/><ellipse cx="48" cy="56" rx="20" ry="8" fill="#8B5CF6" stroke="#171614" stroke-width="2"/><ellipse cx="48" cy="48" rx="20" ry="8" fill="#A78BFA" stroke="#171614" stroke-width="2"/><ellipse cx="74" cy="62" rx="20" ry="8" fill="#1D4ED8" stroke="#171614" stroke-width="2"/><ellipse cx="74" cy="54" rx="20" ry="8" fill="#3B82F6" stroke="#171614" stroke-width="2"/><ellipse cx="74" cy="46" rx="20" ry="8" fill="#60A5FA" stroke="#171614" stroke-width="2"/><ellipse cx="74" cy="38" rx="20" ry="8" fill="#93C5FD" stroke="#171614" stroke-width="2"/></svg>`,
+      wheelchair: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="10" width="84" height="70" rx="10" fill="#0F172A"/><circle cx="82" cy="24" r="9" fill="#6366F1" opacity="0.65"/><circle cx="82" cy="24" r="3" fill="#FDE047"/><path d="M44 24 L44 52 L72 52 L76 66" fill="none" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="58" r="14" fill="none" stroke="#38BDF8" stroke-width="3.5"/><circle cx="76" cy="66" r="5" fill="#94A3B8"/></svg>`,
+      nokia: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="41" y="10" width="38" height="70" rx="12" fill="#334155" stroke="#171614" stroke-width="2"/><rect x="48" y="20" width="24" height="18" rx="3" fill="#86EFAC" stroke="#171614" stroke-width="1.5"/><rect x="52" y="45" width="16" height="5" rx="2" fill="#93C5FD"/><circle cx="51" cy="57" r="2.2" fill="#E2E8F0"/><circle cx="60" cy="57" r="2.2" fill="#E2E8F0"/><circle cx="69" cy="57" r="2.2" fill="#E2E8F0"/><circle cx="51" cy="65" r="2.2" fill="#E2E8F0"/><circle cx="60" cy="65" r="2.2" fill="#E2E8F0"/><circle cx="69" cy="65" r="2.2" fill="#E2E8F0"/></svg>`,
+      mug: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><path d="M80 34 C94 34 94 58 80 58" fill="none" stroke="#171614" stroke-width="4"/><rect x="34" y="24" width="46" height="50" rx="8" fill="#FFFFFF" stroke="#171614" stroke-width="2"/><ellipse cx="57" cy="24" rx="23" ry="6" fill="#EFECE4" stroke="#171614" stroke-width="2"/></svg>`,
+      capsule2026: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="t26" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient></defs><rect x="26" y="26" width="68" height="38" rx="19" fill="url(#t26)" stroke="#171614" stroke-width="2"/><line x1="60" y1="26" x2="60" y2="64" stroke="#171614" stroke-width="2"/><text x="60" y="49" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#171614">2026.12</text></svg>`,
+      u_code: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="20" width="84" height="50" rx="8" fill="#FACC15" stroke="#FFF" stroke-width="2"/><text x="60" y="49" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#171614">×10 FREE</text></svg>`,
+      u_shop: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><path d="M28 36 L92 36 L86 72 L34 72 Z" fill="#F5F3EC" stroke="#FACC15" stroke-width="2.5"/><path d="M24 36 L34 20 L86 20 L96 36 Z" fill="#FACC15"/></svg>`,
+      u_recycle: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="45" r="24" fill="none" stroke="#4ADE80" stroke-width="4" stroke-dasharray="28 10"/><text x="60" y="50" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#4ADE80">10:1</text></svg>`,
+      u_dex: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="16" width="60" height="58" rx="6" fill="#F5F3EC" stroke="#93C5FD" stroke-width="2.5"/><line x1="44" y1="16" x2="44" y2="74" stroke="#171614" stroke-width="2"/><line x1="54" y1="34" x2="78" y2="34" stroke="#171614" stroke-width="2.5"/><line x1="54" y1="46" x2="74" y2="46" stroke="#94A3B8" stroke-width="2"/></svg>`,
+      u_multi: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect x="26" y="24" width="38" height="48" rx="6" fill="#334155" stroke="#F8FAFC" stroke-width="2"/><rect x="42" y="18" width="38" height="48" rx="6" fill="#475569" stroke="#F8FAFC" stroke-width="2"/><rect x="58" y="12" width="38" height="48" rx="6" fill="#FACC15" stroke="#171614" stroke-width="2"/><text x="77" y="40" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#171614">×5</text></svg>`,
+      u_magnet: `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><path d="M36 24 L36 50 C36 66 84 66 84 50 L84 24" fill="none" stroke="#F43F5E" stroke-width="11"/><rect x="30.5" y="18" width="11" height="10" fill="#E2E8F0"/><rect x="78.5" y="18" width="11" height="10" fill="#E2E8F0"/></svg>`
+    };
+
+    const MAX_ERA_YEAR = 2026.95;
+
+    const OBJECT_CARDS = [
+      { id: "obj_mouse", pool: "basic", rarity: "N", art: "mouse", year: 1998.5,
+        name: { zh: "双飞燕经典鼠标", en: "A4Tech Classic Mouse" },
+        sub: { zh: "网吧与机房的永恒守门员", en: "Indestructible Cybercafe Staple" },
+        desc: { zh: "极其大众、纯现实实体、偏防御实用向的千禧年硬件代表，微动按十年都不坏。", en: "Ultra-mainstream, physical, rock-solid utility mouse that refuses to break." },
+        audience: 12, stance: 14, form: 6 },
+      { id: "obj_mug", pool: "basic", rarity: "N", art: "mug", year: 1990.0,
+        name: { zh: "纯白陶瓷马克杯", en: "Plain Ceramic Mug" },
+        sub: { zh: "不含任何热梗的普通物件", en: "Pure Non-Meme Everyday Object" },
+        desc: { zh: "放在书桌角落的普通白杯子，没有网络加成，纯粹承担喝水与压纸任务。", en: "An ordinary desk mug with zero meme energy—strictly physical and defensive." },
+        audience: 8, stance: 18, form: 4 },
+      { id: "obj_panda", pool: "zh", rarity: "R", art: "panda", year: 2015.4,
+        name: { zh: "张学友熊猫头表情包", en: "Panda-Head Reaction Emote" },
+        sub: { zh: "华语斗图界基石", en: "Cornerstone of Chat Battles" },
+        desc: { zh: "几乎全员认识的超大众纯虚拟表情包，聊天斗图必备武器。", en: "Hyper-mainstream purely virtual reaction meme known across every group chat." },
+        audience: 6, stance: 68, form: 96 },
+      { id: "obj_catthink", pool: "basic", rarity: "R", art: "catthink", year: 2021.3,
+        name: { zh: "猫猫头思考表情", en: "Thinking Cat Emote" },
+        sub: { zh: "阴阳怪气与认真思索两用", en: "Universal Digital Side-Eye" },
+        desc: { zh: "高度虚拟化的高频数字表情，看似平和实则自带一丝审视攻击性。", en: "Purely virtual emoji icon deployed whenever something looks mildly suspicious." },
+        audience: 18, stance: 46, form: 97 },
+      { id: "obj_strawhat", pool: "zh", rarity: "R", art: "strawhat", year: 2024.5,
+        name: { zh: "奶龙的草帽", en: "Nailong's Straw Hat" },
+        sub: { zh: "国民级洗脑热梗道具", en: "Viral Yellow Mascot Hat" },
+        desc: { zh: "破圈极广的新近热门模因道具，介于实体周边与虚拟动画形象之间。", en: "A recent ultra-viral mascot prop sitting between animation and physical merch." },
+        audience: 14, stance: 38, form: 72 },
+      { id: "obj_nokia", pool: "basic", rarity: "SR", art: "nokia", year: 2000.8,
+        name: { zh: "诺基亚 3310", en: "Nokia 3310" },
+        sub: { zh: "物理防御天花板", en: "Peak Physical Defense" },
+        desc: { zh: "横跨现实与互联网传说的硬核实体机，防御属性直接拉到最左。", en: "Legendary physical phone whose structural defense outlives the floor beneath it." },
+        audience: 22, stance: 8, form: 12 },
+      { id: "obj_scooter", pool: "zh", rarity: "SR", art: "scooter", year: 2017.6,
+        name: { zh: "广西小伙的摩托", en: "Guangxi Neon Scooter" },
+        sub: { zh: "街头霓虹声浪传说", en: "Midnight Neon Exhaust" },
+        desc: { zh: "现实存在的改装踏板，却在短视频时代被赋予了极强的亚文化符号意义。", en: "A very real modded scooter elevated into legendary street folklore." },
+        audience: 42, stance: 72, form: 18 },
+      { id: "obj_burger", pool: "zh", rarity: "SSR", art: "burger", year: 2019.8,
+        name: { zh: "老八秘制小汉堡", en: "Lao Ba's Secret Burger" },
+        sub: { zh: "精神攻击拉满的传说料理", en: "Maximum Psychic Offense" },
+        desc: { zh: "现实食材拼出的互联网精神核弹，攻击力几乎顶格。", en: "A real-world culinary combination with devastating psychic attack power." },
+        audience: 34, stance: 92, form: 24 },
+      { id: "obj_saitama", pool: "basic", rarity: "SSR", art: "saitama", year: 2012.6,
+        name: { zh: "一拳超人琦玉红手套", en: "Saitama's Red Glove" },
+        sub: { zh: "普通一拳 · 攻击端顶点", en: "One Punch · Pure Offense" },
+        desc: { zh: "二次元虚拟世界的绝对攻击象征，坐标轴几乎紧贴最右端攻击极值。", en: "The pinnacle of fictional offensive power—pinned to the far right of Offense." },
+        audience: 26, stance: 98, form: 92 },
+      { id: "obj_beast", pool: "en", rarity: "R", art: "beaststore", year: 2022.4,
+        name: { zh: "野兽先生的 $1 杂货店", en: "MrBeast's $1 Store" },
+        sub: { zh: "全球破圈挑战名场面", en: "Global YouTube Challenge Prop" },
+        desc: { zh: "现实搭建、全球热播的流量巨兽道具，大众度极高。", en: "A real-world pop-up store turned into one of YouTube's most mainstream icons." },
+        audience: 15, stance: 44, form: 26 },
+      { id: "obj_david", pool: "en", rarity: "SSR", art: "david", year: 2022.9,
+        name: { zh: "夜之城大卫的斯安威斯坦", en: "David's Sandevistan" },
+        sub: { zh: "赛博朋克圈层意难平", en: "Night City Cyberware Relic" },
+        desc: { zh: "偏圈层小众、高度攻击性与纯虚拟赛博设定的标志性义体。", en: "Niche cyberpunk lore piece with extreme offensive speed and pure virtual origin." },
+        audience: 76, stance: 88, form: 95 },
+      { id: "obj_scp173", pool: "en", rarity: "UR", art: "scp173", year: 2007.5,
+        name: { zh: "SCP-173 混凝土雕塑", en: "SCP-173 The Sculpture" },
+        sub: { zh: "不要眨眼 · 基金会原点", en: "Don't Blink · Foundation Origin" },
+        desc: { zh: "典型的圈层硬核小众设定，高致命攻击力，发源于 2007 年匿名版协作虚构档案。", en: "Quintessential niche collaborative-fiction artifact—deadly offense, born in 2007." },
+        audience: 84, stance: 91, form: 90 },
+      { id: "obj_xqc", pool: "en", rarity: "UR", art: "xqcchips", year: 2023.2,
+        name: { zh: "xQc 的高额筹码", en: "xQc's High-Roller Chips" },
+        sub: { zh: "Twitch 深水圈层圣遗物", en: "Deep Twitch Stream Relic" },
+        desc: { zh: "极具圈层门槛的欧美直播梗道具，高风险高攻击性，圈外人极难一眼认出。", en: "Deep-cut Twitch lore item with volatile all-in energy and high niche rarity." },
+        audience: 88, stance: 78, form: 58 },
+      { id: "obj_hawking", pool: "en", rarity: "UR", art: "wheelchair", year: 1988.3,
+        name: { zh: "霍金的星际轮椅", en: "Hawking's Cosmic Chair" },
+        sub: { zh: "时间简史 · 跨次元梗物", en: "A Brief History · Sci-Fi Relic" },
+        desc: { zh: "兼具历史厚度与互联网脑洞二创的稀缺收藏卡，偏防御与稳态演化。", en: "Combines 1988 scientific legacy with surreal internet lore." },
+        audience: 66, stance: 24, form: 44 },
+      { id: "obj_2026", pool: "basic", rarity: "SR", art: "capsule2026", year: 2026.95,
+        name: { zh: "2026年12月时间胶囊", en: "Dec 2026 Time Capsule" },
+        sub: { zh: "年代轴最右端基准物", en: "Rightmost Era Anchor" },
+        desc: { zh: "封装于 2026 年 12 月此刻的纪念物件，在年代坐标轴上精准锚定最右端 100%。", en: "Sealed in December 2026—defining the exact rightmost anchor of the Era axis." },
+        audience: 50, stance: 30, form: 32 }
+    ];
+
+    const MIN_ERA_YEAR = Math.min(...OBJECT_CARDS.map(c => c.year));
+    function getNormalizedEra(year) {
+      const span = MAX_ERA_YEAR - MIN_ERA_YEAR;
+      return span <= 0 ? 100 : Math.max(0, Math.min(100, Math.round(((year - MIN_ERA_YEAR) / span) * 100)));
+    }
+    function formatYear(y) {
+      const yr = Math.floor(y);
+      const mo = Math.min(12, Math.max(1, Math.round((y - yr) * 12) + 1));
+      return `${yr}.${String(mo).padStart(2, "0")}`;
+    }
+
+    const UTILITY_CARDS = {
+      redeem_code: {
+        id: "u_redeem", isUtility: true, art: "u_code",
+        name: { zh: "隐藏兑换码卡", en: "Secret Redeem Code" },
+        sub: { zh: "免费兑换 10 包基础卡包", en: "Redeem for 10 Free Basic Packs" },
+        desc: { zh: "随第 3 包掉落的神秘票据。前往顶部「兑换码」输入下方代码，立即领取 10 包基础卡包！", en: "Dropped from Pack #3. Enter the code below in Redeem to claim 10 free Basic Packs!" },
+        code: "PACK-10-FREE"
+      },
+      unlock_dex: {
+        id: "u_dex", isUtility: true, art: "u_dex",
+        name: { zh: "图鉴手册", en: "Object Dex Unlock" },
+        sub: { zh: "永久解锁「图鉴」功能", en: "Permanently Unlocks Object Dex" },
+        desc: { zh: "已解锁图鉴！随时查看已收集物件的完整四维坐标轴与年代归一化位置。", en: "Unlocks the Object Dex to inspect every collected item and its 4 normalized axes." }
+      },
+      unlock_shop: {
+        id: "u_shop", isUtility: true, art: "u_shop",
+        name: { zh: "商店通行证", en: "Shop Access Pass" },
+        sub: { zh: "永久解锁「商店」功能", en: "Permanently Unlocks Pack Shop" },
+        desc: { zh: "已解锁商店！可用拆包积累的碎片兑换不同文化主题卡包（按你的语言智能推荐）。", en: "Unlocks the Pack Shop to exchange shards for language-recommended cultural packs." }
+      },
+      unlock_recycle: {
+        id: "u_recycle", isUtility: true, art: "u_recycle",
+        name: { zh: "废包回收站", en: "Empty Pack Recycler" },
+        sub: { zh: "永久解锁 10:1 空包回收", en: "Unlocks 10:1 Pack Recycling" },
+        desc: { zh: "已解锁回收站！每拆 10 个空铝箔包，按 10:1 比例免费合成 1 个全新基础卡包。", en: "Unlocks the Recycler: turn every 10 opened empty foil packs into 1 fresh Basic Pack." }
+      },
+      unlock_multi: {
+        id: "u_multi", isUtility: true, art: "u_multi",
+        name: { zh: "连拆加速器", en: "Multi-Rip Clip" },
+        sub: { zh: "永久解锁「一键连拆 ×5」", en: "Unlocks ×5 Quick Rip" },
+        desc: { zh: "已解锁快捷连拆！持有 ≥5 包时可一键连续拆包。", en: "Unlocks ×5 batch opening whenever you hold 5 or more packs." }
+      },
+      luck_magnet: {
+        id: "u_magnet", isUtility: true, art: "u_magnet",
+        name: { zh: "幸运磁铁", en: "Luck Magnet" },
+        sub: { zh: "消耗道具 · 下包高稀有度翻倍", en: "Consumable · 2× Rare Odds Next Pack" },
+        desc: { zh: "自动吸附高稀有度物件：下一包 SSR / UR 掉落概率翻倍。", en: "Boosts SSR & UR drop odds on your very next pack." }
+      }
+    };
+
+    const SAVE_KEY = "object_packs_webgl_v2";
+    function detectLang() {
+      try { return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"; }
+      catch (e) { return "zh"; }
+    }
+    function createInitialState() {
+      return {
+        lang: detectLang(),
+        activePackType: "basic",
+        packs: { basic: 3, zh: 0, en: 0 },
+        totalOpened: 0,
+        emptyPacks: 0,
+        shards: 0,
+        luckNext: false,
+        redeemed: false,
+        unlocks: { redeem: false, dex: false, shop: false, recycle: false, multi: false },
+        owned: {}
+      };
+    }
+    function loadState() {
+      try {
+        const s = localStorage.getItem(SAVE_KEY);
+        if (!s) return createInitialState();
+        const p = JSON.parse(s);
+        return Object.assign(createInitialState(), p, {
+          packs: Object.assign({ basic: 3, zh: 0, en: 0 }, p.packs || {}),
+          unlocks: Object.assign({ redeem: false, dex: false, shop: false, recycle: false, multi: false }, p.unlocks || {})
+        });
+      } catch (e) { return createInitialState(); }
+    }
+    function saveState() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentView = "pack";
+
+    const PACK_VS = `
+      attribute vec3 aP;
+      uniform mat3 uM;
+      uniform float uTear;
+      uniform float uPass;
+      uniform float uFly;
+      uniform float uAspect;
+      uniform float uKappa;
+      uniform float uScale;
+      varying vec2 vUV;
+      varying float vSide;
+      varying float vTheta;
+
+      const float HH = 1.44;
+      const float V0 = 0.125;
+
+      float pillow(vec2 uv) {
+        float x = abs(uv.x * 2.0 - 1.0);
+        float fu = pow(max(1.0 - x * x * x, 0.0), 0.72);
+        float gv = smoothstep(0.085, 0.22, uv.y) * smoothstep(0.915, 0.78, uv.y);
+        return 0.18 * fu * gv + 0.005;
+      }
+
+      void main() {
+        vec2 uv = aP.xy;
+        vec3 p = vec3(uv.x * 2.0 - 1.0, (1.0 - 2.0 * uv.y) * HH, aP.z * pillow(uv));
+        float th = 0.0;
+        if (uPass > 0.5) {
+          float px = uTear * 2.0 - 1.0;
+          float yl = (1.0 - 2.0 * V0) * HH;
+          float d = max(0.0, px - p.x);
+          float k = max(uKappa, 0.001);
+          float h = p.y - yl;
+          th = k * d;
+          if (d > 0.0) {
+            p.xy = vec2(px, yl) + vec2(-sin(th) / k, (1.0 - cos(th)) / k) + h * vec2(sin(th), cos(th));
+            p.z += d * 0.28;
+          }
+          p.xy += uFly * vec2(1.45, 2.35);
+          p.z += uFly * 0.95;
+        }
+        vTheta = th;
+        vUV = uv;
+        vSide = aP.z;
+        vec3 q = uM * (p * uScale);
+        float w = 8.8 - q.z;
+        gl_Position = vec4(q.x * 4.25 / uAspect, q.y * 4.25, -q.z * 0.25, w);
+      }
+    `;
+
+    const PACK_FS = `
+      precision highp float;
+      uniform sampler2D uTexFront;
+      uniform sampler2D uTexBack;
+      uniform mat3 uM;
+      uniform float uTear;
+      uniform float uPass;
+      uniform float uTime;
+      uniform float uAlpha;
+      uniform float uGlow;
+      uniform vec3 uAccent;
+      varying vec2 vUV;
+      varying float vSide;
+      varying float vTheta;
+
+      const float HH = 1.44;
+      const float V0 = 0.125;
+
+      float tri(float x) {
+        return abs(fract(x) - 0.5) * 2.0;
+      }
+
+      float pillow(vec2 uv) {
+        float x = abs(uv.x * 2.0 - 1.0);
+        float fu = pow(max(1.0 - x * x * x, 0.0), 0.72);
+        float gv = smoothstep(0.085, 0.22, uv.y) * smoothstep(0.915, 0.78, uv.y);
+        return 0.18 * fu * gv + 0.005;
+      }
+
+      float heightField(vec2 uv, float side) {
+        float h = pillow(uv);
+        float seal = 1.0 - smoothstep(0.082, 0.094, uv.y) * smoothstep(0.918, 0.906, uv.y);
+        h += seal * 0.0065 * sin(uv.x * 265.0);
+        float dSeam = min(abs(uv.y - 0.092), abs(uv.y - 0.908));
+        h += (1.0 - seal) * 0.0028 * sin(uv.x * 54.0 + sin(uv.y * 8.5) * 1.6) * exp(-dSeam * 10.5);
+        h += 0.0038 * sin(uv.x * 6.8 + uv.y * 5.2 + sin(uv.y * 10.5) * 1.8);
+        if (side > 0.0) {
+          vec2 c = (vec2(uv.x * 2.0 - 1.0, (1.0 - 2.0 * uv.y) * HH) - vec2(0.0, 0.14)) / 0.44;
+          float r = length(c);
+          float ring = exp(-pow((r - 0.92) * 12.0, 2.0)) * 0.018;
+          float dome = smoothstep(0.95, 0.15, r) * 0.022;
+          h += ring + dome;
+        }
+        return h;
+      }
+
+      void main() {
+        vec2 uv = vUV;
+        float zz = 0.0115 * tri(uv.x * 28.0);
+        if (uv.y < zz || uv.y > 1.0 - zz) discard;
+
+        float jag = V0 + 0.0085 * (tri(uv.x * 23.7) - 0.5) + 0.005 * (tri(uv.x * 61.3 + 0.3) - 0.5);
+        bool isStrip = uv.y < jag;
+
+        if (uPass < 0.5) {
+          if (isStrip && uv.x < uTear) discard;
+        } else {
+          if (!isStrip || uv.x > uTear + 0.002) discard;
+        }
+
+        float e = 0.0022;
+        float hc = heightField(uv, vSide);
+        float hx = heightField(uv + vec2(e, 0.0), vSide) - hc;
+        float hy = heightField(uv + vec2(0.0, e), vSide) - hc;
+        vec3 nLocal = normalize(vec3(-hx / (e * 2.0), hy / (e * 2.0 * HH), vSide));
+
+        if (uPass > 0.5 && vTheta > 0.001) {
+          float c = cos(vTheta), s = sin(vTheta);
+          nLocal.xy = vec2(c * nLocal.x + s * nLocal.y, -s * nLocal.x + c * nLocal.y);
+        }
+
+        vec3 N = normalize(uM * nLocal);
+        vec3 V = vec3(0.0, 0.0, 1.0);
+        if (dot(N, V) < 0.0) N = -N;
+
+        vec2 sampleUV = vSide > 0.0 ? uv : vec2(1.0 - uv.x, uv.y);
+        vec3 albedo = (vSide > 0.0 ? texture2D(uTexFront, sampleUV) : texture2D(uTexBack, sampleUV)).rgb;
+
+        vec3 L1 = normalize(vec3(0.45, 0.65, 0.85));
+        vec3 L2 = normalize(vec3(-0.7, -0.25, 0.65));
+        vec3 H1 = normalize(L1 + V);
+        vec3 H2 = normalize(L2 + V);
+
+        float diff1 = max(dot(N, L1), 0.0);
+        float diff2 = max(dot(N, L2), 0.0);
+        float spec1 = pow(max(dot(N, H1), 0.0), 36.0);
+        float spec2 = pow(max(dot(N, H2), 0.0), 18.0);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+
+        float sweep = 0.5 + 0.5 * sin(uv.x * 6.0 + uv.y * 4.0 + N.x * 4.2 + uTime * 0.9);
+        vec3 irid = mix(vec3(0.95, 0.96, 1.0), uAccent, 0.35) * (0.14 * sweep + 0.24 * fresnel);
+
+        float sealMask = 1.0 - smoothstep(0.082, 0.098, uv.y) * smoothstep(0.918, 0.902, uv.y);
+        vec3 col = albedo * (0.48 + 0.58 * diff1 + 0.22 * diff2);
+        col += vec3(1.0, 0.99, 0.96) * (spec1 * (0.55 + 0.45 * sealMask) + spec2 * 0.22);
+        col += irid;
+
+        float ripEdge = smoothstep(0.0065, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.006);
+        col = mix(col, vec3(0.98, 0.98, 1.0), ripEdge * 0.88);
+        col += uAccent * uGlow * 0.48;
+
+        gl_FragColor = vec4(col * uAlpha, uAlpha);
+      }
+    `;
+
+    const glPack = {
+      ok: false, gl: null, prog: null, loc: {}, count: 0,
+      rotX: 0.07, rotY: -0.22, targetX: 0.07, targetY: -0.22,
+      tear: 0, fly: 0, alpha: 1, glow: 0, scale: 1,
+      opening: false, texFront: null, texBack: null,
+      accent: [0.85, 0.88, 0.96]
+    };
+
+    function paintPackFaces(packType) {
+      const themes = {
+        basic: {
+          bg1: "#ECEAE4", bg2: "#CFCBC0", ink: "#171614", accent: [0.82, 0.86, 0.95],
+          vol: "VOL. 01 · BASIC", title: "OBJECT PACKS", sub: "3 OBJECTS / FOIL SEALED",
+          tag: "STANDARD EDITION"
+        },
+        zh: {
+          bg1: "#FAF0D7", bg2: "#DEC082", ink: "#4A2C0A", accent: [1.0, 0.84, 0.45],
+          vol: "VOL. 02 · MANDARIN", title: "MEME ARCHIVE", sub: "3 OBJECTS / ZH CURATED",
+          tag: "MANDARIN EDITION"
+        },
+        en: {
+          bg1: "#E4EEFA", bg2: "#A5C4EB", ink: "#122952", accent: [0.55, 0.82, 1.0],
+          vol: "VOL. 03 · WESTERN", title: "LORE ARCHIVE", sub: "3 OBJECTS / EN CURATED",
+          tag: "WESTERN EDITION"
+        }
+      };
+      const cfg = themes[packType] || themes.basic;
+      glPack.accent = cfg.accent;
+
+      const cf = document.createElement("canvas");
+      cf.width = 768; cf.height = 1080;
+      const ctx = cf.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 768, 1080);
+      grad.addColorStop(0, cfg.bg1);
+      grad.addColorStop(0.52, "#FAF9F5");
+      grad.addColorStop(1, cfg.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 768, 1080);
+
+      ctx.strokeStyle = "rgba(23,22,20,0.055)";
+      ctx.lineWidth = 1.5;
+      for (let x = 48; x < 768; x += 48) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 960); ctx.stroke(); }
+      for (let y = 144; y < 960; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(768, y); ctx.stroke(); }
+
+      ctx.fillStyle = "rgba(23,22,20,0.09)";
+      ctx.fillRect(0, 0, 768, 118);
+      ctx.fillRect(0, 976, 768, 104);
+
+      ctx.setLineDash([14, 10]);
+      ctx.strokeStyle = cfg.ink;
+      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(28, 134); ctx.lineTo(740, 134); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = cfg.ink;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 174, 672, 764);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(58, 184, 652, 744);
+
+      ctx.fillStyle = cfg.ink;
+      ctx.font = "700 22px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(cfg.vol, 384, 238);
+
+      const cx = 384, cy = 486, r = 152;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = cfg.ink; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(cx, cy, r - 18, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(23,22,20,0.28)"; ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 98, cy); ctx.lineTo(cx + 98, cy);
+      ctx.moveTo(cx, cy - 98); ctx.lineTo(cx, cy + 98);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = cfg.ink; ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 68);
+      ctx.lineTo(cx + 76, cy);
+      ctx.lineTo(cx, cy + 52);
+      ctx.lineTo(cx - 48, cy);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(23,22,20,0.12)";
+      ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = cfg.ink; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(cx + 42, cy - 34, 11, 0, Math.PI * 2);
+      ctx.fillStyle = cfg.ink; ctx.fill();
+
+      ctx.fillStyle = cfg.ink;
+      ctx.font = "700 62px Georgia, serif";
+      ctx.fillText(cfg.title, 384, 756);
+
+      ctx.font = "600 21px monospace";
+      ctx.fillStyle = "rgba(23,22,20,0.62)";
+      ctx.fillText(cfg.sub, 384, 804);
+
+      ctx.fillStyle = cfg.ink;
+      ctx.fillRect(244, 844, 280, 44);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 18px monospace";
+      ctx.fillText(cfg.tag, 384, 872);
+
+      const cb = document.createElement("canvas");
+      cb.width = 768; cb.height = 1080;
+      const bx = cb.getContext("2d");
+      bx.fillStyle = grad;
+      bx.fillRect(0, 0, 768, 1080);
+      bx.fillStyle = "rgba(23,22,20,0.09)";
+      bx.fillRect(0, 0, 768, 118);
+      bx.fillRect(0, 976, 768, 104);
+      bx.fillStyle = "rgba(23,22,20,0.08)";
+      bx.fillRect(364, 118, 40, 858);
+
+      bx.strokeStyle = cfg.ink;
+      bx.lineWidth = 3;
+      bx.strokeRect(56, 180, 656, 748);
+
+      bx.fillStyle = cfg.ink;
+      bx.textAlign = "left";
+      bx.font = "700 28px Georgia, serif";
+      bx.fillText("OBJECT PACKS · SPEC", 96, 250);
+
+      bx.font = "600 20px monospace";
+      bx.fillStyle = "rgba(23,22,20,0.72)";
+      [
+        "CONTENTS ...... 3 SEALED CARDS",
+        "AXES .......... 4 NORMALIZED",
+        "ERA ANCHOR .... DEC 2026",
+        "RECYCLE ....... 10 EMPTY = 1 PACK",
+        "FOIL GRADE .... BRUSHED METALLIC"
+      ].forEach((ln, i) => bx.fillText(ln, 96, 330 + i * 52));
+
+      bx.fillStyle = cfg.ink;
+      let barX = 96;
+      [4,2,6,3,2,8,3,4,2,5,7,2,3,6,2,4,8,2,3,5,4,2,6,3,2,5,4,3,7,2,4,6].forEach((w, idx) => {
+        if (idx % 2 === 0) bx.fillRect(barX, 720, w * 4.2, 110);
+        barX += w * 4.2 + 4;
+      });
+      bx.font = "600 18px monospace";
+      bx.fillText("2026-12-01  ·  000100B-OBJ", 96, 864);
+
+      return [cf, cb];
+    }
+
+    function uploadTexture(gl, unit, canvas, existing) {
+      const tex = existing || gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+      return tex;
+    }
+
+    function refreshPackTextures() {
+      if (!glPack.ok) return;
+      const [cf, cb] = paintPackFaces(state.activePackType);
+      glPack.texFront = uploadTexture(glPack.gl, 0, cf, glPack.texFront);
+      glPack.texBack = uploadTexture(glPack.gl, 1, cb, glPack.texBack);
+    }
+
+    function rotMatrix3(rx, ry) {
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      return new Float32Array([
+        cy, sx * sy, -cx * sy,
+        0,  cx,      sx,
+        sy, -sx * cy, cx * cy
+      ]);
+    }
+
+    function initWebGLPack() {
+      const canvas = document.getElementById("pack-gl");
+      const stage = document.getElementById("gl-stage");
+      const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+      if (!gl) return;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+        return sh;
+      };
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, PACK_VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, PACK_FS));
+      gl.bindAttribLocation(prog, 0, "aP");
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+
+      const NU = 48, NV = 68;
+      const verts = [];
+      const indices = [];
+      for (let sideIdx = 0; sideIdx < 2; sideIdx++) {
+        const side = sideIdx === 0 ? 1.0 : -1.0;
+        const base = sideIdx * (NU + 1) * (NV + 1);
+        for (let j = 0; j <= NV; j++) {
+          for (let i = 0; i <= NU; i++) {
+            verts.push(i / NU, j / NV, side);
+          }
+        }
+        for (let j = 0; j < NV; j++) {
+          for (let i = 0; i < NU; i++) {
+            const a = base + j * (NU + 1) + i;
+            const b = a + 1;
+            const c = a + (NU + 1);
+            const d = c + 1;
+            if (side > 0) indices.push(a, c, b, b, c, d);
+            else indices.push(a, b, c, b, d, c);
+          }
+        }
+      }
+
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+      const ibo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+      const uNames = ["uM", "uTear", "uPass", "uFly", "uAspect", "uKappa", "uScale", "uTexFront", "uTexBack", "uTime", "uAlpha", "uGlow", "uAccent"];
+      const loc = {};
+      uNames.forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+      gl.uniform1i(loc.uTexFront, 0);
+      gl.uniform1i(loc.uTexBack, 1);
+
+      Object.assign(glPack, { ok: true, gl, prog, loc, count: indices.length });
+      refreshPackTextures();
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(100, stage.clientWidth);
+        const h = Math.max(100, stage.clientHeight);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      let mode = null, sx = 0, sy = 0, lastStep = 0;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (glPack.opening) return;
+        const rect = canvas.getBoundingClientRect();
+        const relY = (e.clientY - rect.top) / rect.height;
+        sx = e.clientX; sy = e.clientY;
+        if (relY < 0.34 && (state.packs[state.activePackType] || 0) > 0) {
+          mode = "tear";
+          lastStep = 0;
+          glPack.targetX = 0.04;
+          glPack.targetY = -0.06;
+          document.getElementById("tear-guide").classList.add("hidden-guide");
+        } else {
+          mode = "spin";
+        }
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!mode || glPack.opening) return;
+        if (mode === "spin") {
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          sx = e.clientX; sy = e.clientY;
+          glPack.targetY += dx * 0.011;
+          glPack.targetX = Math.max(-0.55, Math.min(0.55, glPack.targetX + dy * 0.009));
+        } else if (mode === "tear") {
+          const rect = canvas.getBoundingClientRect();
+          const leftEdge = rect.left + rect.width * 0.28;
+          const span = rect.width * 0.44;
+          const pct = Math.max(0, Math.min(1, (e.clientX - leftEdge) / span));
+          setTearAmount(pct);
+          const step = Math.floor(pct * 12);
+          if (step > lastStep) { lastStep = step; playZipTick(pct); }
+          if (pct >= 0.86) {
+            mode = null;
+            completeTearSequence(1);
+          }
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (mode === "tear" && glPack.tear < 0.86 && !glPack.opening) {
+          setTearAmount(0);
+          document.getElementById("tear-guide").classList.remove("hidden-guide");
+        }
+        mode = null;
+      });
+
+      function renderLoop(ms) {
+        requestAnimationFrame(renderLoop);
+        const t = ms * 0.001;
+        if (!mode && !glPack.opening && glPack.tear < 0.02) {
+          glPack.targetY += Math.sin(t * 0.9) * 0.0014;
+        }
+        glPack.rotX += (glPack.targetX - glPack.rotX) * 0.11;
+        glPack.rotY += (glPack.targetY - glPack.rotY) * 0.11;
+
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        const aspect = canvas.width / Math.max(1, canvas.height);
+        const mat = rotMatrix3(glPack.rotX + Math.sin(t * 1.4) * 0.025, glPack.rotY);
+
+        gl.uniformMatrix3fv(loc.uM, false, mat);
+        gl.uniform1f(loc.uAspect, aspect);
+        gl.uniform1f(loc.uTime, t);
+        gl.uniform1f(loc.uTear, glPack.tear);
+        gl.uniform1f(loc.uFly, glPack.fly);
+        gl.uniform1f(loc.uKappa, 1.35);
+        gl.uniform1f(loc.uScale, glPack.scale);
+        gl.uniform1f(loc.uAlpha, glPack.alpha);
+        gl.uniform1f(loc.uGlow, glPack.glow);
+        gl.uniform3fv(loc.uAccent, glPack.accent);
+
+        gl.uniform1f(loc.uPass, 0.0);
+        gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0);
+
+        if (glPack.tear > 0.005) {
+          gl.uniform1f(loc.uPass, 1.0);
+          gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    const zipTrack = document.getElementById("zip-track");
+    const zipKnob = document.getElementById("zip-knob");
+    const zipProgress = document.getElementById("zip-progress");
+    let zipDrag = false, zipStep = 0;
+
+    function setTearAmount(pct) {
+      const c = Math.max(0, Math.min(1, pct));
+      glPack.tear = c;
+      const maxX = Math.max(10, zipTrack.clientWidth - 38);
+      zipKnob.style.left = `${3 + c * maxX}px`;
+      zipProgress.style.width = `${c * 100}%`;
+    }
+
+    function onZipMove(clientX) {
+      const rect = zipTrack.getBoundingClientRect();
+      const maxX = Math.max(10, rect.width - 38);
+      const pct = (clientX - rect.left - 19) / maxX;
+      setTearAmount(pct);
+      const step = Math.floor(glPack.tear * 12);
+      if (step > zipStep) { zipStep = step; playZipTick(glPack.tear); }
+      if (glPack.tear >= 0.88) {
+        zipDrag = false;
+        completeTearSequence(1);
+      }
+    }
+
+    zipTrack.addEventListener("pointerdown", (e) => {
+      if (glPack.opening || (state.packs[state.activePackType] || 0) <= 0) return;
+      zipDrag = true;
+      zipStep = 0;
+      glPack.targetX = 0.04;
+      glPack.targetY = -0.06;
+      document.getElementById("tear-guide").classList.add("hidden-guide");
+      onZipMove(e.clientX);
+    });
+    window.addEventListener("pointermove", (e) => { if (zipDrag) onZipMove(e.clientX); });
+    window.addEventListener("pointerup", () => {
+      if (!zipDrag) return;
+      zipDrag = false;
+      if (glPack.tear < 0.88 && !glPack.opening) {
+        setTearAmount(0);
+        document.getElementById("tear-guide").classList.remove("hidden-guide");
+      }
+    });
+
+    function completeTearSequence(count) {
+      const avail = state.packs[state.activePackType] || 0;
+      const toOpen = Math.min(count, avail);
+      if (toOpen <= 0 || glPack.opening) return;
+
+      glPack.opening = true;
+      glPack.tear = 1.0;
+      playTearComplete();
+
+      const start = performance.now();
+      const shadow = document.getElementById("desk-shadow");
+
+      function stepAnim(now) {
+        const p = Math.min(1, (now - start) / 420);
+        const ease = 1 - Math.pow(1 - p, 3);
+        glPack.fly = ease * 1.1;
+        glPack.glow = Math.sin(p * Math.PI);
+        glPack.scale = 1.0 + Math.sin(p * Math.PI) * 0.06;
+        glPack.alpha = p < 0.55 ? 1 : Math.max(0, 1 - (p - 0.55) / 0.45);
+        shadow.style.opacity = String(glPack.alpha);
+
+        if (p < 1) {
+          requestAnimationFrame(stepAnim);
+        } else {
+          let allDrawn = [];
+          for (let i = 0; i < toOpen; i++) {
+            allDrawn = allDrawn.concat(openSinglePackLogic(state.activePackType));
+          }
+          saveState();
+          document.getElementById("pack-idle").classList.add("hidden");
+          document.getElementById("pack-reveal").classList.remove("hidden");
+          renderReveal(allDrawn);
+
+          glPack.opening = false;
+          glPack.fly = 0;
+          glPack.glow = 0;
+          glPack.scale = 1;
+          glPack.alpha = 1;
+          shadow.style.opacity = "1";
+          setTearAmount(0);
+          document.getElementById("tear-guide").classList.remove("hidden-guide");
+          syncUI();
+        }
+      }
+      requestAnimationFrame(stepAnim);
+    }
+
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playZipTick(progress) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 540 + progress * 920;
+      gain.gain.setValueAtTime(0.03, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.03);
+    }
+    function playTearComplete() {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const dur = 0.25;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.085));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const flt = ctx.createBiquadFilter();
+      flt.type = "bandpass"; flt.frequency.value = 2100;
+      const g = ctx.createGain(); g.gain.value = 0.18;
+      src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+      src.start();
+    }
+
+    function rollObjectCard(packType) {
+      const boost = state.luckNext ? 2 : 1;
+      const r = Math.random() * 100;
+      let rarity = "N";
+      if (r < 4 * boost) rarity = "UR";
+      else if (r < 14 * boost) rarity = "SSR";
+      else if (r < 32) rarity = "SR";
+      else if (r < 64) rarity = "R";
+      else rarity = "N";
+
+      let pool = OBJECT_CARDS;
+      if (packType === "zh") pool = OBJECT_CARDS.filter(c => c.pool === "zh" || c.pool === "basic");
+      if (packType === "en") pool = OBJECT_CARDS.filter(c => c.pool === "en" || c.pool === "basic");
+      let cands = pool.filter(c => c.rarity === rarity);
+      if (!cands.length) cands = pool;
+      return cands[Math.floor(Math.random() * cands.length)];
+    }
+
+    function openSinglePackLogic(packType) {
+      const drawn = [];
+      state.packs[packType] -= 1;
+      state.totalOpened += 1;
+      state.emptyPacks += 1;
+      state.shards += 15;
+
+      for (let i = 0; i < 2; i++) {
+        const card = rollObjectCard(packType);
+        const isNew = !state.owned[card.id];
+        state.owned[card.id] = (state.owned[card.id] || 0) + 1;
+        drawn.push({ card, isNew });
+      }
+      state.luckNext = false;
+
+      const n = state.totalOpened;
+      if (n === 3 && !state.unlocks.redeem) {
+        state.unlocks.redeem = true;
+        drawn.push({ card: UTILITY_CARDS.redeem_code, isNew: true });
+      } else if (n === 4 && !state.unlocks.dex) {
+        state.unlocks.dex = true;
+        drawn.push({ card: UTILITY_CARDS.unlock_dex, isNew: true });
+        showToast(I18N[state.lang].unlockBanner(I18N[state.lang].navDex));
+      } else if (n === 5 && !state.unlocks.shop) {
+        state.unlocks.shop = true;
+        drawn.push({ card: UTILITY_CARDS.unlock_shop, isNew: true });
+        showToast(I18N[state.lang].unlockBanner(I18N[state.lang].navShop));
+      } else if (n === 7 && !state.unlocks.recycle) {
+        state.unlocks.recycle = true;
+        drawn.push({ card: UTILITY_CARDS.unlock_recycle, isNew: true });
+        showToast(I18N[state.lang].unlockBanner(I18N[state.lang].navRecycle));
+      } else if (n === 9 && !state.unlocks.multi) {
+        state.unlocks.multi = true;
+        drawn.push({ card: UTILITY_CARDS.unlock_multi, isNew: true });
+        showToast(I18N[state.lang].unlockBanner(I18N[state.lang].multiOpen));
+      } else if (n > 3 && Math.random() < 0.22) {
+        state.luckNext = true;
+        drawn.push({ card: UTILITY_CARDS.luck_magnet, isNew: true });
+      } else {
+        const third = rollObjectCard(packType);
+        const isNew = !state.owned[third.id];
+        state.owned[third.id] = (state.owned[third.id] || 0) + 1;
+        drawn.push({ card: third, isNew });
+      }
+      return drawn;
+    }
+
+    function buildAxisHTML(l, r, pct) {
+      return `
+        <div class="axis-row">
+          <span class="axis-end">${l}</span>
+          <div class="axis-track"><div class="axis-mid"></div><div class="axis-dot" style="left:${pct}%"></div></div>
+          <span class="axis-end right">${r}</span>
+        </div>
+      `;
+    }
+
+    function buildCardHTML(card, opts = {}) {
+      const t = I18N[state.lang];
+      const delay = opts.delay ? `style="animation-delay:${opts.delay}ms"` : "";
+      const anim = opts.animate ? "card-emerge" : "";
+
+      if (card.isUtility) {
+        return `
+          <div class="card-scene ${opts.large ? "large" : ""} ${anim}" ${delay}>
+            <div class="obj-card type-utility" data-utility-id="${card.id}">
+              <div class="card-sheen"></div>
+              <div class="card-head"><span class="r-badge ITEM">UTILITY</span><span>SYSTEM</span></div>
+              <div class="art-well">${ART[card.art]}</div>
+              <div class="card-title">${card.name[state.lang]}</div>
+              <div class="card-sub">${card.sub[state.lang]}</div>
+              <div class="utility-desc">
+                ${card.desc[state.lang]}
+                ${card.code ? `<div><span class="code-pill">${card.code}</span></div>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const eraPct = getNormalizedEra(card.year);
+      return `
+        <div class="card-scene ${opts.large ? "large" : ""} ${anim}" ${delay}>
+          <div class="obj-card rarity-${card.rarity}" data-card-id="${card.id}">
+            <div class="card-sheen"></div>
+            <div class="card-head">
+              <span class="r-badge ${card.rarity}">${card.rarity}</span>
+              <span style="color:var(--muted);">${formatYear(card.year)}</span>
+            </div>
+            <div class="art-well">
+              ${opts.isNew ? `<span class="new-dot">NEW</span>` : ""}
+              ${ART[card.art]}
+            </div>
+            <div class="card-title">${card.name[state.lang]}</div>
+            <div class="card-sub">${card.sub[state.lang]}</div>
+            <div class="axes-box">
+              ${buildAxisHTML(t.axes[0][0], t.axes[0][1], card.audience)}
+              ${buildAxisHTML(t.axes[1][0], t.axes[1][1], card.stance)}
+              ${buildAxisHTML(t.axes[2][0], t.axes[2][1], eraPct)}
+              ${buildAxisHTML(t.axes[3][0], t.axes[3][1], card.form)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCardInteractions(root) {
+      root.querySelectorAll(".obj-card").forEach(el => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          el.style.transform = `rotateX(${(0.5 - py) * 18}deg) rotateY(${(px - 0.5) * 18}deg) scale(1.025)`;
+          el.style.setProperty("--mx", `${Math.round(px * 100)}%`);
+          el.style.setProperty("--my", `${Math.round(py * 100)}%`);
+          el.style.setProperty("--ang", `${Math.round(Math.atan2(py - 0.5, px - 0.5) * 180 / Math.PI + 180)}deg`);
+        });
+        el.addEventListener("pointerleave", () => {
+          el.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+        });
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-card-id");
+          if (id) openInspectModal(id);
+        });
+      });
+    }
+
+    function renderReveal(items) {
+      const grid = document.getElementById("reveal-grid");
+      grid.innerHTML = items.map((it, i) => buildCardHTML(it.card, { isNew: it.isNew, animate: true, delay: i * 90 })).join("");
+      bindCardInteractions(grid);
+      const hasRedeem = items.some(it => it.card.id === "u_redeem") && !state.redeemed;
+      document.getElementById("btn-quick-redeem").classList.toggle("hidden", !hasRedeem);
+    }
+
+    function openInspectModal(cardId) {
+      const card = OBJECT_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+      const t = I18N[state.lang];
+      const eraPct = getNormalizedEra(card.year);
+
+      const cardSlot = document.getElementById("inspect-card-slot");
+      cardSlot.innerHTML = buildCardHTML(card, { large: true });
+      bindCardInteractions(cardSlot);
+
+      const rows = [
+        [t.axisFull[0], t.axes[0][0], t.axes[0][1], card.audience, `${card.audience}%`],
+        [t.axisFull[1], t.axes[1][0], t.axes[1][1], card.stance, `${card.stance}%`],
+        [t.axisFull[2], formatYear(MIN_ERA_YEAR), "2026.12", eraPct, formatYear(card.year)],
+        [t.axisFull[3], t.axes[3][0], t.axes[3][1], card.form, `${card.form}%`]
+      ];
+
+      document.getElementById("inspect-info-slot").innerHTML = `
+        <div>
+          <span class="r-badge ${card.rarity}" style="font-family:var(--font-mono);font-size:11px;">${card.rarity}</span>
+          <h2 style="font-family:var(--font-serif);font-size:24px;margin-top:8px;">${card.name[state.lang]}</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:4px;">${card.desc[state.lang]}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;background:var(--bg);padding:14px;border-radius:12px;">
+          ${rows.map(([title, l, r, pct, val]) => `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:5px;">
+                <span>${title}</span>
+                <span style="font-family:var(--font-mono);color:var(--muted);">${val}</span>
+              </div>
+              ${buildAxisHTML(l, r, pct)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("inspect-modal").classList.add("open");
+    }
+
+    function renderDex() {
+      const ownedList = OBJECT_CARDS.filter(c => (state.owned[c.id] || 0) > 0);
+      document.getElementById("dex-stats").textContent = `${ownedList.length} / ${OBJECT_CARDS.length}`;
+      const grid = document.getElementById("dex-grid");
+      grid.innerHTML = ownedList.map(c => buildCardHTML(c)).join("");
+      bindCardInteractions(grid);
+    }
+
+    function renderShop() {
+      const t = I18N[state.lang];
+      document.getElementById("shop-coin").textContent = t.coins(state.shards);
+      const catalog = [
+        { type: "basic", cost: 30, rec: null },
+        { type: "zh", cost: 40, rec: "zh" },
+        { type: "en", cost: 40, rec: "en" }
+      ];
+      catalog.sort((a, b) => (b.rec === state.lang ? 1 : 0) - (a.rec === state.lang ? 1 : 0));
+
+      const grid = document.getElementById("shop-grid");
+      grid.innerHTML = catalog.map(item => `
+        <div class="clean-box">
+          ${item.rec === state.lang ? `<span class="rec-tag">★ ${t.recommended}</span>` : ""}
+          <div>
+            <h3 style="font-family:var(--font-serif);font-size:17px;margin-bottom:6px;">${t.packNames[item.type]}</h3>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">${t.packDescs[item.type]}</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">${t.packsLeft(state.packs[item.type] || 0)}</span>
+            <button class="btn btn-dark shop-buy-btn" data-ptype="${item.type}" data-cost="${item.cost}" style="padding:7px 14px;font-size:12px;">
+              ${t.buyPack(item.cost)}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".shop-buy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ptype = btn.getAttribute("data-ptype");
+          const cost = Number(btn.getAttribute("data-cost"));
+          if (state.shards < cost) { showToast(t.noCoins); return; }
+          state.shards -= cost;
+          state.packs[ptype] = (state.packs[ptype] || 0) + 1;
+          state.activePackType = ptype;
+          saveState();
+          refreshPackTextures();
+          renderShop();
+          syncUI();
+          showToast(t.bought(t.packNames[ptype]));
+        });
+      });
+    }
+
+    function renderRecycle() {
+      const t = I18N[state.lang];
+      const canMake = Math.floor(state.emptyPacks / 10);
+      document.getElementById("recycle-box").innerHTML = `
+        <p style="font-size:14px;line-height:1.65;">${t.recycleDesc(state.emptyPacks, canMake)}</p>
+        <div style="height:8px;background:var(--surface-soft);border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:${Math.min(100, (state.emptyPacks % 10) * 10)}%;background:var(--ink);transition:width 0.3s ease;"></div>
+        </div>
+        <div>
+          <button class="btn btn-dark" id="btn-do-recycle" ${canMake <= 0 ? "disabled" : ""}>
+            ${canMake > 0 ? t.recycleBtn(canMake) : t.recycleNone}
+          </button>
+        </div>
+      `;
+      const btn = document.getElementById("btn-do-recycle");
+      if (btn && canMake > 0) {
+        btn.addEventListener("click", () => {
+          state.emptyPacks -= canMake * 10;
+          state.packs.basic += canMake;
+          state.activePackType = "basic";
+          saveState();
+          refreshPackTextures();
+          renderRecycle();
+          syncUI();
+          showToast(t.recycleDone(canMake));
+        });
+      }
+    }
+
+    function switchView(view) {
+      currentView = view;
+      ["pack", "dex", "shop", "recycle"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+      });
+      document.querySelectorAll("#top-actions [data-view]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-view") === view);
+      });
+      if (view === "dex") renderDex();
+      if (view === "shop") renderShop();
+      if (view === "recycle") renderRecycle();
+    }
+
+    function syncUI() {
+      const t = I18N[state.lang];
+      document.getElementById("nav-pack").textContent = t.navPack;
+      document.getElementById("nav-dex").textContent = t.navDex;
+      document.getElementById("nav-shop").textContent = t.navShop;
+      document.getElementById("nav-recycle").textContent = t.navRecycle;
+      document.getElementById("nav-redeem").textContent = t.navRedeem;
+
+      document.getElementById("nav-dex").classList.toggle("hidden", !state.unlocks.dex);
+      document.getElementById("nav-shop").classList.toggle("hidden", !state.unlocks.shop);
+      document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
+      document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem || state.redeemed);
+
+      if ((state.packs[state.activePackType] || 0) <= 0) {
+        const alt = ["basic", "zh", "en"].find(k => (state.packs[k] || 0) > 0);
+        if (alt) { state.activePackType = alt; refreshPackTextures(); }
+      }
+
+      const count = state.packs[state.activePackType] || 0;
+      document.getElementById("pack-name-label").textContent = t.packNames[state.activePackType];
+      document.getElementById("pack-count-badge").textContent = count > 0 ? t.packsLeft(count) : t.noPacks;
+      document.getElementById("luck-badge").classList.toggle("hidden", !state.luckNext);
+      document.getElementById("tear-guide-text").textContent = t.tearGuide;
+      document.getElementById("tear-guide").classList.toggle("hidden", count <= 0);
+      document.getElementById("zip-text").textContent = count > 0 ? t.zipText : t.noPacks;
+      document.getElementById("zip-track").style.opacity = count > 0 ? "1" : "0.45";
+      document.getElementById("pack-hint").textContent = t.packHint;
+      document.getElementById("btn-continue").textContent = t.continueBtn;
+      document.getElementById("btn-multi-open").textContent = t.multiOpen;
+      document.getElementById("btn-go-recycle").textContent = t.goRecycle;
+      document.getElementById("btn-quick-redeem").textContent = t.quickRedeem;
+
+      document.getElementById("btn-multi-open").classList.toggle("hidden", !(state.unlocks.multi && count >= 5));
+      document.getElementById("btn-go-recycle").classList.toggle("hidden", !(state.unlocks.recycle && count === 0 && state.emptyPacks >= 10));
+
+      const ownedTypes = ["basic", "zh", "en"].filter(k => (state.packs[k] || 0) > 0);
+      const sw = document.getElementById("pack-switcher");
+      if (ownedTypes.length > 1) {
+        sw.classList.remove("hidden");
+        sw.innerHTML = ownedTypes.map(k => `
+          <button class="pill pill-btn ${k === state.activePackType ? "active" : ""}" data-sw="${k}">
+            ${t.packNames[k]} (${state.packs[k]})
+          </button>
+        `).join("");
+        sw.querySelectorAll("[data-sw]").forEach(b => {
+          b.addEventListener("click", () => {
+            state.activePackType = b.getAttribute("data-sw");
+            refreshPackTextures();
+            syncUI();
+          });
+        });
+      } else {
+        sw.classList.add("hidden");
+      }
+
+      document.getElementById("dex-title").textContent = t.dexTitle;
+      document.getElementById("shop-title").textContent = t.shopTitle;
+      document.getElementById("recycle-title").textContent = t.recycleTitle;
+      document.getElementById("recycle-ratio").textContent = t.recycleRatio;
+      document.getElementById("redeem-modal-title").textContent = t.redeemTitle;
+      document.getElementById("redeem-modal-desc").textContent = t.redeemDesc;
+      document.getElementById("btn-redeem-submit").textContent = t.redeemBtn;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    document.querySelectorAll("#top-actions [data-view]").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+    });
+    document.getElementById("btn-continue").addEventListener("click", () => {
+      document.getElementById("pack-reveal").classList.add("hidden");
+      document.getElementById("pack-idle").classList.remove("hidden");
+      syncUI();
+    });
+    document.getElementById("btn-multi-open").addEventListener("click", () => completeTearSequence(5));
+    document.getElementById("btn-go-recycle").addEventListener("click", () => switchView("recycle"));
+    document.getElementById("nav-redeem").addEventListener("click", () => {
+      document.getElementById("redeem-input").value = "PACK-10-FREE";
+      document.getElementById("redeem-modal").classList.add("open");
+    });
+    document.getElementById("btn-quick-redeem").addEventListener("click", () => {
+      document.getElementById("redeem-input").value = "PACK-10-FREE";
+      document.getElementById("redeem-modal").classList.add("open");
+    });
+    document.getElementById("btn-redeem-submit").addEventListener("click", () => {
+      const t = I18N[state.lang];
+      const code = document.getElementById("redeem-input").value.trim().toUpperCase();
+      if (state.redeemed) { showToast(t.redeemUsed); return; }
+      if (code === "PACK-10-FREE") {
+        state.redeemed = true;
+        state.packs.basic += 10;
+        saveState();
+        document.getElementById("redeem-modal").classList.remove("open");
+        document.getElementById("pack-reveal").classList.add("hidden");
+        document.getElementById("pack-idle").classList.remove("hidden");
+        syncUI();
+        showToast(t.redeemOk);
+      } else {
+        showToast(t.redeemBad);
+      }
+    });
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      saveState();
+      syncUI();
+      if (currentView === "dex") renderDex();
+      if (currentView === "shop") renderShop();
+      if (currentView === "recycle") renderRecycle();
+    });
+    document.getElementById("inspect-close").addEventListener("click", () => document.getElementById("inspect-modal").classList.remove("open"));
+    document.getElementById("inspect-modal").addEventListener("click", (e) => { if (e.target.id === "inspect-modal") e.target.classList.remove("open"); });
+    document.getElementById("redeem-close").addEventListener("click", () => document.getElementById("redeem-modal").classList.remove("open"));
+    document.getElementById("redeem-modal").addEventListener("click", (e) => { if (e.target.id === "redeem-modal") e.target.classList.remove("open"); });
+
+    syncUI();
+    initWebGLPack();
+  </script>
+</body>
+</html>

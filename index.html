@@ -1,0 +1,3278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MEMEGACHA — Free 3D Meme &amp; Object Card Pack Opener</title>
+  <meta name="description" content="Tear open realistic 3D WebGL metallic foil booster packs to collect iconic internet memes and nostalgic everyday objects. Free browser gacha game with EX stat breaks, 3D wax seals, and holographic editions—no sign-in required." />
+  <meta name="keywords" content="meme card pack opener, 3D booster pack simulator, free online gacha game, meme trading cards, webgl card opener" />
+  <meta name="theme-color" content="#0D0D10" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MEMEGACHA — Free 3D Meme &amp; Object Card Pack Opener" />
+  <meta property="og:description" content="Spin and zip-tear realistic 3D WebGL foil packs to collect iconic internet memes, wax seals, and EX-tier relics right in your browser." />
+  <meta property="og:image" content="/assets/panda.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MEMEGACHA — 3D Meme Card Pack Opener" />
+  <meta name="twitter:description" content="Free browser 3D foil booster pack simulator for internet memes and nostalgic objects." />
+  <meta name="twitter:image" content="/assets/panda.webp" />
+  <!-- PVUV.ai Analytics -->
+  <script defer src="https://www.pvuv.ai/f.js" data-site="S6N79AdU" data-api="https://in.pvuv.ai" data-spa="true"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "MEMEGACHA",
+        "description": "Free browser-based 3D WebGL foil booster pack opener featuring iconic internet memes and nostalgic everyday hardware with progressive unlocks, wax seals, and EX stat breaks.",
+        "genre": ["Card Game", "Casual", "Simulation"],
+        "playMode": "SinglePlayer",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MEMEGACHA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MEMEGACHA is a free online 3D trading card pack simulator where you zip-tear procedural WebGL metallic foil packs to collect internet memes and nostalgic everyday objects, with no account or download required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do rarity tiers, EX stat breaks, and wax seals work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cards come in six metallic tiers (N, R, SR, SSR, UR, LR) plus random physical coatings (Foil, Holo, Polychrome, Negative). Standard cultural stats cap at 100, while category-defining legends break into the glowing EX tier (101–120) and earn embossed 3D Wax Seals for 90+ standout dimensions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unlock the Pack Shop and 10:1 Empty Pack Recycler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start by tearing open your 3 free Basic Packs. Pack #3 drops a secret redeem code (PACK-10-FREE) for 10 more Basic Packs, which progressively drop system utility cards that permanently unlock the Meme Dex, Pack Shop, 10:1 Empty Pack Recycler, and x5 Multi-Rip."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0D0D10;
+      --surface: #18181F;
+      --surface-2: #23232D;
+      --ink: #F5F3EC;
+      --muted: #9A968C;
+      --line: rgba(255,255,255,0.11);
+      --gold: #F5C542;
+      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 16%, #1D1E28 0%, #0C0C0F 78%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Screen Shake on High-Rarity Burst */
+    body.shake {
+      animation: screenShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0,0,0); }
+      20% { transform: translate3d(-4px, 3px, 0); }
+      40% { transform: translate3d(4px, -3px, 0); }
+      60% { transform: translate3d(-3px, -2px, 0); }
+      80% { transform: translate3d(2px, 2px, 0); }
+    }
+
+    /* Fullscreen Particle & Shockwave Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Flash Overlay on Hearthstone Pack Burst */
+    .burst-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 44;
+      opacity: 0;
+      transition: opacity 0.35s ease-out;
+    }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 20;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand .accent { color: var(--gold); }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .tab-btn.active {
+      color: var(--gold);
+      border-color: rgba(245,197,66,0.45);
+      background: rgba(245,197,66,0.1);
+    }
+    .tab-alert {
+      color: #FB7185;
+      border-color: rgba(251,113,133,0.45);
+      background: rgba(251,113,133,0.1);
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,113,133,0.32); }
+      50% { box-shadow: 0 0 0 6px rgba(251,113,133,0); }
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .pack-zone {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .pack-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .gl-stage {
+      width: 100%;
+      max-width: 460px;
+      height: 380px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    #pack-gl {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      position: relative;
+      z-index: 2;
+    }
+    #pack-gl:active { cursor: grabbing; }
+
+    .rarity-aura {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -20%) scale(0.7);
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(46px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 1;
+    }
+
+    .zip-track {
+      width: 280px;
+      max-width: 88%;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .zip-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(245,197,66,0.18), rgba(245,197,66,0.52));
+      pointer-events: none;
+    }
+    .zip-knob {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #141417;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: grab;
+      z-index: 3;
+      box-shadow: 0 2px 12px rgba(245,197,66,0.45);
+    }
+    .zip-text {
+      width: 100%;
+      text-align: center;
+      padding-left: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .hint-text { font-size: 11.5px; color: var(--muted); text-align: center; }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-white { background: #FFFFFF; color: #141417; border-color: #FFF; }
+    .btn-white:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255,255,255,0.16); }
+    .btn-gold { background: linear-gradient(135deg, #FDE047, #F59E0B); color: #141417; border-color: #FDE047; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: var(--ink); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ============================================================
+       HEARTHSTONE-STYLE BURST & FAN-OUT REVEAL BOARD
+       ============================================================ */
+    .hs-board {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .hs-status {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+    .hs-spread {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 22px 20px;
+      padding: 10px 4px 16px;
+      min-height: 410px;
+    }
+
+    /* 3D Flip Card Container */
+    .flip-scene {
+      perspective: 1200px;
+      width: 266px;
+      height: 392px;
+      position: relative;
+      z-index: 2;
+      animation: dealFlyIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+    }
+    .flip-scene:hover { z-index: 25; }
+
+    @keyframes dealFlyIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--from-x, 0px), var(--from-y, 90px), -140px) scale(0.32) rotate(var(--from-r, -16deg));
+      }
+      72% {
+        opacity: 1;
+        transform: translate3d(0, -8px, 0) scale(1.03) rotate(var(--fan-r, 0deg));
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(var(--fan-r, 0deg));
+      }
+    }
+
+    .flip-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.175, 0.885, 0.32, 1.18);
+      cursor: pointer;
+    }
+    .flip-scene.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Hearthstone Unflipped Hover Anticipation Glow */
+    .flip-scene:not(.flipped):hover .card-back {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 28px var(--glow-rgba), 0 0 60px var(--glow-rgba), 0 22px 44px rgba(0,0,0,0.65);
+      border-color: var(--glow-solid);
+    }
+    .flip-scene:not(.flipped):hover .back-emblem {
+      box-shadow: 0 0 26px var(--glow-rgba), inset 0 0 18px var(--glow-rgba);
+      border-color: var(--glow-solid);
+      color: var(--glow-solid);
+    }
+
+    /* Flipped Hover Magnification (Desktop) */
+    @media (hover: hover) {
+      .flip-scene.flipped:hover {
+        transform: scale(1.13) translateY(-8px) !important;
+      }
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+    }
+
+    /* Ornate Dark Card Back */
+    .card-back {
+      background: radial-gradient(circle at 50% 42%, #242636 0%, #11121A 100%);
+      border: 2.5px solid rgba(245,197,66,0.42);
+      box-shadow: 0 18px 38px rgba(0,0,0,0.58);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+    .card-back::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(245,197,66,0.22);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .card-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 8px, transparent 8px 16px);
+      pointer-events: none;
+    }
+    .back-emblem {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(245,197,66,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(0,0,0,0.35);
+      transition: all 0.25s ease;
+      z-index: 2;
+    }
+    .back-tap-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.48);
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    /* Card Front (Rotated 180deg in 3D space) */
+    .card-front {
+      transform: rotateY(180deg);
+    }
+
+    /* ============================================================
+       WIKIGACHA METALLIC CARD + BALATRO WAX SEAL & EDITIONS
+       ============================================================ */
+    .wg-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      padding: 7px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      user-select: none;
+      --mx: 50%;
+      --my: 50%;
+      --ang: 128deg;
+      --holo: 0;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.58);
+    }
+    .wg-card:hover { --holo: 1; }
+
+    /* Metallic Rarity Outer Borders */
+    .wg-card.r-N    { background: linear-gradient(145deg, #9CA3AF 0%, #4B5563 50%, #6B7280 100%); }
+    .wg-card.r-R    { background: linear-gradient(145deg, #4ADE80 0%, #16A34A 48%, #22C55E 100%); box-shadow: 0 16px 38px rgba(34,197,94,0.24); }
+    .wg-card.r-SR   { background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #38BDF8 100%); box-shadow: 0 18px 40px rgba(59,130,246,0.3); }
+    .wg-card.r-SSR  { background: linear-gradient(145deg, #E879F9 0%, #7C3AED 50%, #C084FC 100%); box-shadow: 0 20px 46px rgba(139,92,246,0.38); }
+    .wg-card.r-UR   { background: linear-gradient(145deg, #FEF08A 0%, #CA8A04 45%, #FDE047 75%, #A16207 100%); box-shadow: 0 22px 50px rgba(234,179,8,0.42); }
+    .wg-card.r-LR   { background: linear-gradient(135deg, #FDE047 0%, #EC4899 35%, #8B5CF6 68%, #38BDF8 100%); box-shadow: 0 24px 56px rgba(168,85,247,0.5); }
+    .wg-card.r-ITEM { background: linear-gradient(145deg, #FDE047 0%, #F59E0B 50%, #FEF08A 100%); box-shadow: 0 20px 46px rgba(245,158,11,0.35); }
+
+    /* Balatro Editions (Random Physical Coatings) */
+    .wg-card.ed-foil .wg-ed-layer {
+      opacity: calc(0.24 + var(--holo) * 0.34);
+      background: repeating-linear-gradient(125deg, rgba(255,255,255,0.28) 0 2px, transparent 2px 7px),
+                  radial-gradient(circle at var(--mx) var(--my), rgba(226,232,240,0.8), transparent 58%);
+      mix-blend-mode: screen;
+    }
+    .wg-card.ed-holo .wg-ed-layer {
+      opacity: calc(0.28 + var(--holo) * 0.42);
+      background: linear-gradient(var(--ang), rgba(56,189,248,0.45) 15%, rgba(168,85,247,0.45) 48%, rgba(244,114,182,0.45) 82%);
+      mix-blend-mode: color-dodge;
+    }
+    .wg-card.ed-poly .wg-ed-layer {
+      opacity: calc(0.35 + var(--holo) * 0.48);
+      background: linear-gradient(var(--ang), #ff0080 0%, #ffea00 24%, #00f5d4 48%, #3b82f6 74%, #a855f7 100%);
+      mix-blend-mode: color-dodge;
+    }
+    .wg-card.ed-neg .wg-inner {
+      filter: invert(0.92) hue-rotate(180deg);
+    }
+
+    .wg-ed-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .ed-chip {
+      position: absolute;
+      top: 40px;
+      left: 12px;
+      z-index: 12;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15,15,20,0.84);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #FDE047;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    /* Balatro-style 3D Wax Seal (Single-Dimension 90+ Mastery Stamp!) */
+    .wax-seal {
+      position: absolute;
+      top: 38px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1;
+      color: #FFF;
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,0.55),
+        inset 0 -3px 5px rgba(0,0,0,0.45),
+        0 4px 10px rgba(0,0,0,0.55);
+      border: 2px dashed rgba(255,255,255,0.48);
+      transform: rotate(10deg);
+      cursor: help;
+    }
+    .wax-seal.seal-pop   { background: radial-gradient(circle at 32% 30%, #FB7185, #BE123C); }
+    .wax-seal.seal-niche { background: radial-gradient(circle at 32% 30%, #C084FC, #6B21A8); }
+    .wax-seal.seal-era   { background: radial-gradient(circle at 32% 30%, #FDE047, #B45309); color: #1C1917; }
+    .wax-seal.seal-dec   { background: radial-gradient(circle at 32% 30%, #60A5FA, #1D4ED8); }
+    .wax-seal.seal-rmx   { background: conic-gradient(from 45deg, #F43F5E, #FACC15, #2DD4BF, #6366F1, #F43F5E); text-shadow: 0 1px 3px rgba(0,0,0,0.85); }
+
+    .wg-star {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      font-size: 19px;
+      line-height: 1;
+      z-index: 15;
+      color: #FEF08A;
+      text-shadow: 0 0 8px rgba(250,204,21,0.85), 0 1px 2px #000;
+      pointer-events: none;
+    }
+
+    .wg-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #1E2128 0%, #13151B 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .wg-head {
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.13), rgba(255,255,255,0.03));
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .wg-card.r-R .wg-head    { background: linear-gradient(90deg, rgba(34,197,94,0.36), rgba(22,163,74,0.1)); }
+    .wg-card.r-SR .wg-head   { background: linear-gradient(90deg, rgba(59,130,246,0.4), rgba(37,99,235,0.1)); }
+    .wg-card.r-SSR .wg-head  { background: linear-gradient(90deg, rgba(168,85,247,0.44), rgba(124,58,237,0.1)); }
+    .wg-card.r-UR .wg-head   { background: linear-gradient(90deg, rgba(234,179,8,0.42), rgba(161,98,7,0.1)); }
+    .wg-card.r-LR .wg-head   { background: linear-gradient(90deg, rgba(236,72,153,0.46), rgba(139,92,246,0.22)); }
+
+    .wg-rar {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 12.5px;
+      color: #FEF08A;
+      flex-shrink: 0;
+    }
+    .wg-card.r-N .wg-rar   { color: #D1D5DB; }
+    .wg-card.r-R .wg-rar   { color: #BBF7D0; }
+    .wg-card.r-SR .wg-rar  { color: #BFDBFE; }
+    .wg-card.r-SSR .wg-rar { color: #F5D0FE; }
+
+    .wg-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .wg-new {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: #E11D48;
+      color: #FFF;
+    }
+
+    .wg-media {
+      width: 100%;
+      height: 150px;
+      background: #0F1117;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wg-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wg-media img.contain-fit { object-fit: contain; background: #F5F4EE; padding: 6px; }
+    .wg-wm { font-family: var(--font-serif); font-size: 64px; font-weight: 800; color: rgba(255,255,255,0.06); }
+    .wg-wm-t { position: absolute; font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--gold); text-align: center; padding: 0 10px; }
+
+    .wg-body {
+      flex: 1;
+      padding: 8px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .wg-desc {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      line-height: 1.44;
+      color: #E2DFD5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .wg-flavor {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 10.5px;
+      line-height: 1.36;
+      color: #C4B5FD;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tiered Glowing Stat Numbers (0-69 Cool, 70-89 Blue, 90-99 Gold, 100+ EX Prism!) */
+    .wg-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.42);
+      padding: 7px 4px 8px;
+      text-align: center;
+    }
+    .wg-stat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .wg-stat-cell:last-child { border-right: none; }
+    .wg-stat-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #9CA3AF;
+    }
+    .wg-stat-val {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-top: 2px;
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+    }
+    .val-t1 { color: #CBD5E1; }
+    .val-t2 { color: #93C5FD; text-shadow: 0 0 10px rgba(96,165,250,0.45); }
+    .val-t3 {
+      background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(250,204,21,0.55));
+    }
+    .val-ex {
+      background: linear-gradient(90deg, #F472B6, #FDE047, #34D399, #60A5FA, #F472B6);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: exShimmer 2.6s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(244,114,182,0.7));
+    }
+    @keyframes exShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+    .ex-sup {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      font-weight: 900;
+      background: #F43F5E;
+      color: #FFF;
+      -webkit-text-fill-color: #FFF;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+      margin-left: 1px;
+      margin-top: -2px;
+    }
+
+    .wg-code-bar {
+      padding: 9px;
+      text-align: center;
+      background: rgba(250,204,21,0.14);
+      border-top: 1px solid rgba(250,204,21,0.35);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FDE047;
+      letter-spacing: 0.08em;
+    }
+
+    /* Sub-Views */
+    .panel { width: 100%; display: flex; flex-direction: column; gap: 18px; }
+    .panel-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .panel-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      gap: 18px;
+      justify-items: center;
+    }
+    .dex-slot { width: 236px; height: 348px; }
+    .dex-slot .wg-media { height: 128px; }
+    .dex-slot .wg-flavor { display: none; }
+    .dex-slot .wg-stat-val { font-size: 15px; }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 14px; }
+    .dark-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; position: relative;
+    }
+    .rec-pill {
+      position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      color: #FDE047; background: rgba(250,204,21,0.14); border: 1px solid rgba(250,204,21,0.35);
+      padding: 2px 8px; border-radius: 999px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
+      max-width: 420px; width: 100%; padding: 22px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+    }
+    .text-input {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      background: #101015; color: #FFF; font-family: var(--font-mono); font-size: 14px; text-transform: uppercase; outline: none;
+    }
+    .text-input:focus { border-color: var(--gold); }
+
+    /* Inspect Modal for Mobile & Detail Breakdown */
+    .inspect-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 340px; width: 100%;
+    }
+    .inspect-card-box { width: 296px; height: 432px; }
+    .inspect-meta {
+      width: 100%; background: rgba(24,24,31,0.94); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 12px; line-height: 1.55; color: var(--muted);
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(12px);
+      background: #FFFFFF; color: #141417; padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    /* Mobile-First Polish */
+    @media (max-width: 640px) {
+      .topbar { padding: 12px 14px 8px; }
+      .brand { font-size: 17px; }
+      .tab-btn { padding: 5px 9px; font-size: 12px; }
+      .gl-stage { height: 330px; }
+      .hs-spread { gap: 14px 12px; min-height: 320px; }
+      .flip-scene { width: 164px; height: 244px; }
+      .card-back .back-emblem { width: 58px; height: 58px; font-size: 26px; }
+      .wg-head { padding: 5px 7px; }
+      .wg-rar { font-size: 10.5px; }
+      .wg-title { font-size: 11px; }
+      .wg-media { height: 92px; }
+      .wg-body { padding: 5px 7px 4px; }
+      .wg-desc { font-size: 9.5px; -webkit-line-clamp: 2; }
+      .wg-flavor { display: none; }
+      .wg-stats { padding: 5px 2px; }
+      .wg-stat-lbl { font-size: 7.5px; }
+      .wg-stat-val { font-size: 13px; }
+      .wax-seal { width: 28px; height: 28px; font-size: 9px; top: 30px; right: 7px; }
+      .ed-chip { top: 30px; left: 7px; font-size: 7.5px; }
+    }
+    /* Below-the-fold SEO / AIO / AdSense Guide & Footer */
+    .seo-guide {
+      width: 100%;
+      max-width: 920px;
+      margin: 48px auto 0;
+      padding: 40px 20px 52px;
+      border-top: 1px solid var(--line);
+      color: #CFCBC0;
+      line-height: 1.72;
+    }
+    .seo-guide h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .seo-guide h2 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--gold);
+      margin: 26px 0 10px;
+    }
+    .seo-guide p { font-size: 14px; margin-bottom: 12px; color: #C6C2B6; }
+    .seo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .seo-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .seo-card strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 4px; }
+    .seo-card span { font-size: 12.5px; color: var(--muted); }
+    .seo-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+      background: rgba(255,255,255,0.025);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .seo-table th, .seo-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .seo-table th { color: var(--gold); font-family: var(--font-mono); font-size: 12px; }
+    .global-counter-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245,197,66,0.08);
+      border: 1px solid rgba(245,197,66,0.28);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .site-footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .site-footer a { color: var(--muted); text-decoration: none; }
+    .site-footer a:hover { color: var(--ink); }
+
+    /* v2.0 Archival Inspect 3D Flip Back */
+    .inspect-scene {
+      perspective: 1400px;
+      width: 296px;
+      height: 432px;
+      cursor: pointer;
+    }
+    .inspect-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    }
+    .inspect-scene.show-back .inspect-flipper {
+      transform: rotateY(180deg);
+    }
+    .inspect-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+    }
+    .inspect-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #1A1C26 0%, #0E0F15 100%);
+      border: 2px solid rgba(245,197,66,0.52);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.68), inset 0 0 24px rgba(245,197,66,0.08);
+      padding: 16px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      overflow-y: auto;
+    }
+    .back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(245,197,66,0.24);
+      padding-bottom: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .back-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .back-block {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .back-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .back-txt {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: #E2DFD5;
+    }
+    .back-trait {
+      border-color: rgba(245,197,66,0.34);
+      background: rgba(245,197,66,0.07);
+    }
+    .back-foot {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      padding-top: 7px;
+      line-height: 1.45;
+    }
+
+    /* Dex Controls & Favorite Mark */
+    .dex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dex-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { color: var(--ink); background: rgba(255,255,255,0.1); }
+    .filter-pill.active {
+      color: #141417;
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .dex-sort {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    .dex-slot { position: relative; }
+    .dex-fav-mark {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 16;
+      font-size: 15px;
+      color: #FACC15;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+      pointer-events: none;
+    }
+
+    /* Daily Gifts & Trophies Modals */
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .daily-day {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .daily-day strong { font-family: var(--font-mono); color: var(--gold); font-size: 11px; }
+    .daily-day.claimed { opacity: 0.45; border-color: rgba(74,222,128,0.35); }
+    .daily-day.today {
+      border-color: var(--gold);
+      background: rgba(245,197,66,0.12);
+      box-shadow: 0 0 14px rgba(245,197,66,0.22);
+    }
+    .trophy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding-right: 2px;
+    }
+    .trophy-item {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .trophy-item.ready {
+      border-color: rgba(245,197,66,0.55);
+      background: rgba(245,197,66,0.08);
+    }
+    .trophy-item.done { opacity: 0.55; }
+    .trophy-info { display: flex; flex-direction: column; gap: 3px; }
+    .trophy-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .trophy-desc { font-size: 11px; color: var(--muted); }
+    .fast-on {
+      color: var(--gold) !important;
+      border-color: rgba(245,197,66,0.55) !important;
+      background: rgba(245,197,66,0.14) !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas"></canvas>
+  <div class="burst-flash" id="burst-flash"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>MEME<span class="accent">GACHA</span></span>
+    </div>
+    <nav class="nav-tabs" id="top-nav">
+      <button class="tab-btn active" data-view="pack" id="nav-pack">拆包</button>
+      <button class="tab-btn hidden" data-view="dex" id="nav-dex">图鉴</button>
+      <button class="tab-btn hidden" data-view="shop" id="nav-shop">商店</button>
+      <button class="tab-btn hidden" data-view="recycle" id="nav-recycle">回收站</button>
+      <button class="tab-btn" id="nav-daily">🎁 签到</button>
+      <button class="tab-btn" id="nav-trophies">🏆 成就</button>
+      <button class="tab-btn tab-alert hidden" id="nav-redeem">🎁 兑换码</button>
+      <button class="tab-btn" id="btn-sound" title="Sound">🔊</button>
+      <button class="tab-btn" id="btn-lang">中文 / EN</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <!-- PACK VIEW -->
+    <section id="view-pack" class="pack-zone">
+      <div class="btn-row hidden" id="pack-switcher"></div>
+
+      <div id="pack-idle" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;">
+        <div class="pack-meta">
+          <span id="pack-name-label">基础卡包</span>
+          <span class="badge" id="pack-count-badge">剩余 3 包</span>
+          <span class="badge hidden" id="luck-badge" style="color:#FDE047;border-color:rgba(253,224,71,0.4);">🧲 幸运磁铁生效</span>
+        </div>
+
+        <div class="gl-stage" id="gl-stage">
+          <div class="rarity-aura" id="rarity-aura"></div>
+          <canvas id="pack-gl"></canvas>
+        </div>
+
+        <div class="zip-track" id="zip-track">
+          <div class="zip-fill" id="zip-fill"></div>
+          <div class="zip-knob" id="zip-knob">❯</div>
+          <div class="zip-text" id="zip-text">向右划开拉链（裂口透光预警）</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost hidden" id="btn-multi-open">⚡ 一键连拆 ×5</button>
+          <button class="btn btn-ghost" id="btn-fast-toggle">⚡ 跳过翻牌: 关</button>
+          <button class="btn btn-white hidden" id="btn-go-recycle">♻️ 去回收空包</button>
+        </div>
+
+        <p class="hint-text" id="pack-hint">拖动铝箔袋身可 3D 旋转 · 沿顶部封口或拉链向右划开</p>
+      </div>
+
+      <!-- HEARTHSTONE-STYLE SPREAD & FLIP BOARD -->
+      <div id="pack-reveal" class="hs-board hidden">
+        <div class="hs-status" id="hs-status">悬停卡背可预判稀有度光芒 · 点击逐张翻开</div>
+        <div class="hs-spread" id="hs-spread"></div>
+        <div class="btn-row">
+          <button class="btn btn-gold" id="btn-flip-all">✦ 一键全部翻开</button>
+          <button class="btn btn-white hidden" id="btn-back-packs">继续拆包</button>
+          <button class="btn btn-ghost hidden" id="btn-quick-redeem">🎁 兑换 10 包</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEX VIEW -->
+    <section id="view-dex" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="dex-title">模因图鉴</h2>
+        <span class="badge" id="dex-stats">0 / 0</span>
+      </div>
+      <div class="dex-controls">
+        <div class="dex-filters" id="dex-filters"></div>
+        <select class="dex-sort" id="dex-sort">
+          <option value="default">默认排序</option>
+          <option value="score">总分从高到低</option>
+          <option value="year">年份从早到晚</option>
+        </select>
+      </div>
+      <div class="dex-grid" id="dex-grid"></div>
+    </section>
+
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="shop-title">卡包商店</h2>
+        <span class="badge" id="shop-coin">0 碎片</span>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- RECYCLE VIEW -->
+    <section id="view-recycle" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="recycle-title">空包回收站</h2>
+        <span class="badge" id="recycle-ratio">10 空包 → 1 基础包</span>
+      </div>
+      <div class="dark-box" id="recycle-box"></div>
+    </section>
+  </main>
+
+  <!-- BELOW-THE-FOLD SEO / AIO / ADSENSE CONTENT & TRUST FOOTER (BILINGUAL) -->
+  <section class="seo-guide" aria-label="Game Guide and FAQ">
+    <div class="global-counter-bar" id="global-counter-bar"><span id="global-counter-lbl">🌍 Community Packs Opened:</span> <span id="global-packs-num">—</span></div>
+
+    <div id="guide-en">
+      <h1>MEMEGACHA: Free 3D Meme &amp; Nostalgic Object Card Pack Opener</h1>
+      <p>Rip open tactile 3D metallic foil booster packs directly in your browser. Every pack is rendered in real time with custom WebGL1 heightfield shaders—complete with serrated foil seams, heat-seal crimps, zipper light-leaks that hint at your highest pull, and 3D card-flip ceremonies with synthesized Web Audio and mobile haptics.</p>
+
+      <h2>Four Cultural Dimensions</h2>
+      <div class="seo-grid">
+        <div class="seo-card"><strong>Popular vs. Niche</strong><span>Measures mainstream recognition against deep subculture lore thresholds.</span></div>
+        <div class="seo-card"><strong>Era (Origin Year)</strong><span>Anchors each meme or hardware classic to the year it entered internet history.</span></div>
+        <div class="seo-card"><strong>Realism vs. Deconstruction</strong><span>Contrasts rock-solid everyday utility with ironic internet deconstruction.</span></div>
+        <div class="seo-card"><strong>Pure vs. Remixability</strong><span>Tracks whether an icon stays fixed or fuels infinite community remixes.</span></div>
+      </div>
+
+      <h2>Rarity Drop Rates, EX Stat Breaks &amp; Wax Seals</h2>
+      <table class="seo-table">
+        <thead><tr><th>Rarity</th><th>Base Odds</th><th>Frame Material</th><th>Special Mechanics</th></tr></thead>
+        <tbody>
+          <tr><td>N / R</td><td>30% / 30%</td><td>Brushed Silver / Emerald Foil</td><td>Can still break 100+ EX in a standout dimension</td></tr>
+          <tr><td>SR / SSR</td><td>18% / 11%</td><td>Cobalt Metallic / Violet Shimmer</td><td>Triggers burst shockwaves and multi-note chimes</td></tr>
+          <tr><td>UR / LR</td><td>7% / 4%</td><td>Brushed Gold / Prism Gold-Violet</td><td>Screen shake, intense seam leak, highest rarity</td></tr>
+        </tbody>
+      </table>
+      <p>Standard stats cap at 100, while era-defining legends shatter the limit into the shimmering <strong>EX tier (101–120)</strong>. Any single dimension rated 90+ stamps an embossed <strong>3D Wax Seal</strong> onto the card, and every pull independently rolls a chance for <strong>Silver Foil (12%)</strong>, <strong>Holographic (5%)</strong>, <strong>Polychrome (2%)</strong>, or <strong>Negative Film (0.8%)</strong>.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <p><strong>Do I need an account to play?</strong> No. Your collection, packs, daily check-ins, and trophies save automatically in your browser—making it 100% playable offline too.</p>
+      <p><strong>How do I unlock the Pack Shop and 10:1 Recycler?</strong> Tear open your first 3 Basic Packs. Pack #3 drops a hidden utility card with code <code>PACK-10-FREE</code> for 10 free packs, which unlock the Meme Dex, Pack Shop, 10:1 Empty Pack Recycler, and ×5 Multi-Rip.</p>
+    </div>
+
+    <div id="guide-zh" class="hidden">
+      <h1>MEMEGACHA：免费 3D 模因与怀旧物件拆包模拟器</h1>
+      <p>打开浏览器即可体验真实物理手感的 3D 金属铝箔卡包。每个卡包均由原生 WebGL1 实时渲染——自带锯齿撕口、热压封边法线反光、撕开裂口时的稀有度透光预警，以及炉石风格 3D 翻牌、Web Audio 合成音效与手机震动反馈。</p>
+
+      <h2>四大互联网文化维度</h2>
+      <div class="seo-grid">
+        <div class="seo-card"><strong>流行 ↔ 硬核</strong><span>衡量全民破圈知名度与深水亚文化圈层门槛。</span></div>
+        <div class="seo-card"><strong>资历（诞生年份）</strong><span>锚定每个经典热梗或实体神物进入互联网历史的年代。</span></div>
+        <div class="seo-card"><strong>写实 ↔ 解构</strong><span>区分经久耐用的日常实体与被网友彻底玩坏的荒诞解构。</span></div>
+        <div class="seo-card"><strong>原教旨 ↔ 二创活性</strong><span>记录它是否保持原貌，或能衍生出无穷无尽的二创整活。</span></div>
+      </div>
+
+      <h2>稀有度概率、EX 破格与实体蜡封</h2>
+      <table class="seo-table">
+        <thead><tr><th>稀有度</th><th>基础概率</th><th>金属边框质感</th><th>专属机制与视效</th></tr></thead>
+        <tbody>
+          <tr><td>N / R</td><td>30% / 30%</td><td>拉丝银 / 翡翠绿箔</td><td>单维度依旧可以冲破 100+ EX 破格</td></tr>
+          <tr><td>SR / SSR</td><td>18% / 11%</td><td>钴蓝金属 / 幻紫流光</td><td>触发爆发冲击波与多音阶和弦音效</td></tr>
+          <tr><td>UR / LR</td><td>7% / 4%</td><td>拉丝鎏金 / 棱镜金紫</td><td>强裂口透光预警、全屏震动与最高收藏价值</td></tr>
+        </tbody>
+      </table>
+      <p>常规维度软上限为 100，但定义时代的传奇卡可冲破上限进入流动炫彩的 <strong>EX 破格段（101–120）</strong>。任意单维达 90+ 会自动加盖立体 <strong>3D 蜡封</strong>；同时每张卡出货时独立随机抽取 <strong>闪银箔（12%）</strong>、<strong>全息镭射（5%）</strong>、<strong>多色炫彩（2%）</strong> 或 <strong>反色底片（0.8%）</strong> 镀膜。点击已翻开的卡牌还可 <strong>3D 翻转卡背</strong> 查看被动词条、梗源考据并一键导出晒卡海报。</p>
+
+      <h2>常见问题</h2>
+      <p><strong>需要注册账号或联网才能玩吗？</strong>不需要。你的图鉴、每日签到、成就奖杯与卡包库存均自动保存在本地浏览器中，纯单机离线也可完整畅玩。</p>
+      <p><strong>怎么解锁商店、图鉴和 10:1 回收站？</strong>先撕开初始赠送的 3 包基础包，第 3 包必掉兑换码 <code>PACK-10-FREE</code> 免费领 10 包，随后会逐包解锁模因图鉴、文化卡包商店、10:1 空包回收站与 ×5 连拆；也可以点顶部「签到」和「成就」持续领免费卡包。</p>
+    </div>
+
+    <footer class="site-footer">
+      <span>© 2026 MEMEGACHA · Built for Desktop &amp; Mobile</span>
+      <nav>
+        <a href="./about.html">About</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </footer>
+  </section>
+
+  <!-- REDEEM MODAL -->
+  <div class="modal-bg" id="redeem-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="redeem-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:8px;" id="redeem-title">输入卡包兑换码</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;" id="redeem-desc">输入第 3 包掉落的兑换码（PACK-10-FREE），免费领取 10 包基础卡包。</p>
+      <input class="text-input" id="redeem-input" placeholder="PACK-10-FREE" />
+      <div class="btn-row" style="margin-top:14px;justify-content:flex-end;">
+        <button class="btn btn-white" id="btn-redeem-submit">确认兑换</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CARD INSPECT MODAL (3D Flip Front/Back + Share Poster) -->
+  <div class="modal-bg" id="inspect-modal">
+    <div class="inspect-wrap">
+      <div class="inspect-scene" id="inspect-scene">
+        <div class="inspect-flipper">
+          <div class="inspect-face" id="inspect-card-slot"></div>
+          <div class="inspect-face inspect-back" id="inspect-card-back"></div>
+        </div>
+      </div>
+      <div class="btn-row" style="gap:8px;">
+        <button class="btn btn-gold" id="btn-inspect-flip" style="padding:8px 14px;font-size:12px;">🔄 翻转卡背</button>
+        <button class="btn btn-ghost" id="btn-inspect-fav" style="padding:8px 14px;font-size:12px;">☆ 收藏</button>
+        <button class="btn btn-white" id="btn-inspect-poster" style="padding:8px 14px;font-size:12px;">📸 晒卡海报</button>
+      </div>
+      <button class="btn btn-ghost" id="inspect-close" style="padding:7px 18px;font-size:12px;">关闭检视</button>
+    </div>
+  </div>
+
+  <!-- DAILY CHECK-IN MODAL -->
+  <div class="modal-bg" id="daily-modal">
+    <div class="modal-box" style="max-width:460px;">
+      <button class="modal-close" id="daily-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:6px;" id="daily-title">每日签到补给</h3>
+      <p style="font-size:12.5px;color:var(--muted);" id="daily-desc">每天登录免费领卡包，连签第 3 天与第 7 天额外赠送文化主题包！</p>
+      <div class="daily-grid" id="daily-grid"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-gold" id="btn-daily-claim">🎁 领取今日补给</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TROPHIES MODAL -->
+  <div class="modal-bg" id="trophies-modal">
+    <div class="modal-box" style="max-width:480px;">
+      <button class="modal-close" id="trophies-close">✕</button>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding-right:34px;">
+        <h3 style="font-family:var(--font-serif);font-size:19px;" id="trophies-title">成就奖杯</h3>
+        <span class="badge" id="trophies-progress">0 / 8</span>
+      </div>
+      <div class="trophy-list" id="trophy-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       1. I18N
+       ============================================================ */
+    const I18N = {
+      zh: {
+        navPack: "拆包", navDex: "图鉴", navShop: "商店", navRecycle: "回收站", navRedeem: "🎁 兑换码",
+        navDaily: "🎁 签到", navTrophies: "🏆 成就",
+        globalCounterLbl: "🌍 全网累计拆包数：",
+        fastOn: "⚡ 跳过翻牌: 开", fastOff: "⚡ 跳过翻牌: 关",
+        flipBack: "🔄 翻转卡背", flipFront: "🔄 返回正面",
+        favAdd: "☆ 收藏", favDone: "★ 已收藏",
+        sharePoster: "📸 晒卡海报", posterSaved: "已生成并下载晒卡海报 PNG！",
+        dailyTitle: "每日签到补给", dailyDesc: (s) => `已连续签到 ${s} 天 · 每天领免费卡包，第 3 / 7 天加赠文化包`,
+        dailyClaim: "🎁 领取今日补给", dailyClaimed: "✓ 今日已领取（明天再来）",
+        dailyToast: (m) => `签到成功！获得 ${m}`,
+        trophiesTitle: "成就奖杯", claimReward: "领取奖励", claimedTag: "已领取", lockedTag: "未达成",
+        filterAll: "全部", filterFav: "★ 收藏",
+        sortDefault: "默认排序", sortScore: "总分从高到低", sortYear: "年份从早到晚",
+        backTraitLbl: "被动词条 · PASSIVE", backLoreLbl: "梗源考据 · ORIGIN", backSynLbl: "羁绊与克制 · SYNERGY",
+        packsLeft: (n) => `剩余 ${n} 包`,
+        noPacks: "当前卡包已拆完",
+        zipText: "向右划开拉链（裂口透光预警）",
+        packHint: "拖动铝箔袋身可 3D 旋转 · 沿顶部封口或拉链向右划开",
+        hsHint: "悬停卡背预判光芒 · 点击卡牌 3D 翻开（已翻开卡牌点击可放大检视）",
+        hsDone: "全部翻开！鼠标悬停或点击卡牌查看稀有度与蜡封详情",
+        flipAll: "✦ 一键全部翻开",
+        backPacks: "继续拆包",
+        quickRedeem: "🎁 兑换 10 包",
+        multiOpen: "⚡ 一键连拆 ×5",
+        goRecycle: "♻️ 去回收空包",
+        dexTitle: "模因图鉴",
+        shopTitle: "卡包商店",
+        recycleTitle: "空包回收站",
+        recycleRatio: "10 空包 → 1 基础包",
+        coins: (n) => `${n} 碎片`,
+        recommended: "按语言推荐",
+        buyPack: (c) => `兑换 (${c} 碎片)`,
+        unlockToast: (n) => `✨ 解锁新功能：${n}`,
+        redeemTitle: "输入卡包兑换码",
+        redeemDesc: "输入第 3 包掉落的兑换码（PACK-10-FREE），免费兑换 10 包基础卡包。",
+        redeemBtn: "确认兑换",
+        redeemOk: "兑换成功！获得 10 包基础卡包",
+        redeemUsed: "该兑换码已使用过",
+        redeemBad: "兑换码无效",
+        recycleDesc: (e, c) => `当前已积攒 <strong>${e}</strong> 个拆过的空铝箔包。按 <strong>10:1</strong> 比例可立即回收合成 <strong>${c}</strong> 个新基础包。`,
+        recycleBtn: (n) => `回收 ${n * 10} 空包 → 换取 ${n} 基础包`,
+        recycleNone: "拆满 10 个空包即可回收换 1 个新包",
+        recycleDone: (n) => `回收成功！获得 ${n} 个基础卡包`,
+        noCoins: "碎片不足（继续拆包自动积累碎片）",
+        bought: (n) => `已购入 1 包「${n}」`,
+        closeInspect: "关闭检视",
+        packNames: { basic: "基础卡包", zh: "华语流行包", en: "欧美文化包" },
+        packDescs: {
+          basic: "日常经典物件、核心热梗与系统解锁卡",
+          zh: "熊猫头、猫猫头、奶龙、双飞燕等华语互联网文化",
+          en: "SCP-173、夜之城大卫、野兽先生杂货店等欧美文化"
+        },
+        statLabels: { pop: "流行", niche: "硬核", era: "资历", real: "现实", dec: "解构", orig: "原教旨", rmx: "二创" },
+        seals: {
+          pop: ["破圈", "绯红破圈蜡封：全网普及度 ≥ 90，极具大众穿透力"],
+          niche: ["深水", "暗紫深水蜡封：硬核圈层门槛 ≥ 90，碎片回收价值更高"],
+          era: ["元老", "鎏金元老蜡封：2000 年及以前的古早互联网/实体活化石"],
+          dec: ["解构", "靛蓝解构蜡封：被互联网彻底玩坏的荒诞解构神物"],
+          rmx: ["二创", "棱镜二创神印：二创活性 ≥ 95 或破格 EX，万物皆可改"]
+        },
+        editions: {
+          none: "标准印刷版",
+          foil: "闪银箔版 (FOIL · 12%)",
+          holo: "全息镭射版 (HOLO · 5%)",
+          poly: "多色炫彩版 (POLYCHROME · 2%)",
+          neg: "反色底片版 (NEGATIVE · 0.8%)"
+        }
+      },
+      en: {
+        navPack: "Packs", navDex: "Dex", navShop: "Shop", navRecycle: "Recycle", navRedeem: "🎁 Redeem",
+        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies",
+        globalCounterLbl: "🌍 Community Packs Opened:",
+        fastOn: "⚡ Fast Flip: ON", fastOff: "⚡ Fast Flip: OFF",
+        flipBack: "🔄 Flip Back", flipFront: "🔄 View Front",
+        favAdd: "☆ Favorite", favDone: "★ Favorited",
+        sharePoster: "📸 Share Poster", posterSaved: "Collector poster PNG downloaded!",
+        dailyTitle: "Daily Check-in Gifts", dailyDesc: (s) => `Current streak: ${s} day(s) · Bonus cultural packs on Day 3 & Day 7`,
+        dailyClaim: "🎁 Claim Today's Gift", dailyClaimed: "✓ Claimed Today (Come back tomorrow)",
+        dailyToast: (m) => `Daily gift claimed: ${m}`,
+        trophiesTitle: "Achievement Trophies", claimReward: "Claim", claimedTag: "Claimed", lockedTag: "Locked",
+        filterAll: "All", filterFav: "★ Fav",
+        sortDefault: "Default Order", sortScore: "Highest Score", sortYear: "Oldest Era",
+        backTraitLbl: "PASSIVE TRAIT", backLoreLbl: "ORIGIN LORE", backSynLbl: "SYNERGY & COUNTER",
+        packsLeft: (n) => `${n} Left`,
+        noPacks: "No packs left",
+        zipText: "Slide zipper right (glow previews rarity)",
+        packHint: "Drag foil pouch to spin in 3D · Swipe top seal or pull zipper right",
+        hsHint: "Hover card backs to sense rarity aura · Tap to flip in 3D",
+        hsDone: "All revealed! Hover or tap any card to inspect seals & breakdown",
+        flipAll: "✦ Reveal All",
+        backPacks: "Next Pack",
+        quickRedeem: "🎁 Redeem 10 Packs",
+        multiOpen: "⚡ Quick Rip ×5",
+        goRecycle: "♻️ Recycle Empty Packs",
+        dexTitle: "Meme Dex",
+        shopTitle: "Pack Shop",
+        recycleTitle: "Empty Pack Recycler",
+        recycleRatio: "10 Empty → 1 Basic Pack",
+        coins: (n) => `${n} Shards`,
+        recommended: "Recommended",
+        buyPack: (c) => `Get (${c} Shards)`,
+        unlockToast: (n) => `✨ Unlocked: ${n}`,
+        redeemTitle: "Redeem Pack Code",
+        redeemDesc: "Enter Pack #3 code (PACK-10-FREE) for 10 free Basic Packs.",
+        redeemBtn: "Redeem",
+        redeemOk: "Redeemed! +10 Basic Packs added",
+        redeemUsed: "Already redeemed",
+        redeemBad: "Invalid code",
+        recycleDesc: (e, c) => `You have <strong>${e}</strong> opened empty foil packs. At <strong>10:1</strong>, recycle into <strong>${c}</strong> fresh Basic Pack(s).`,
+        recycleBtn: (n) => `Recycle ${n * 10} Empty → +${n} Basic Pack`,
+        recycleNone: "Open 10 packs to recycle into 1 new Basic Pack",
+        recycleDone: (n) => `Recycled into +${n} Basic Pack!`,
+        noCoins: "Not enough shards (open packs to earn shards)",
+        bought: (n) => `Added 1× ${n}`,
+        closeInspect: "Close",
+        packNames: { basic: "Basic Pack", zh: "Mandarin Pop Pack", en: "Western Culture Pack" },
+        packDescs: {
+          basic: "Everyday icons, core memes & feature unlock cards",
+          zh: "Panda emote, Nailong, Thinking Cat & Mandarin memes",
+          en: "SCP-173, David's Sandevistan, MrBeast Store & more"
+        },
+        statLabels: { pop: "POP", niche: "NICHE", era: "ERA", real: "REAL", dec: "META", orig: "PURE", rmx: "REMIX" },
+        seals: {
+          pop: ["VIRAL", "Crimson Viral Seal: Mainstream reach ≥ 90"],
+          niche: ["DEEP", "Violet Deep-Lore Seal: Cult threshold ≥ 90"],
+          era: ["OG", "Gold Veteran Seal: Classic relic from 2000 or earlier"],
+          dec: ["META", "Indigo Meta Seal: Deconstruction index ≥ 90"],
+          rmx: ["REMIX", "Prism Remix Seal: Remixability ≥ 95 or EX break"]
+        },
+        editions: {
+          none: "Standard Print",
+          foil: "Silver Foil (12%)",
+          holo: "Holographic (5%)",
+          poly: "Polychrome (2%)",
+          neg: "Negative Film (0.8%)"
+        }
+      }
+    };
+
+    /* ============================================================
+       2. CARD DATA (Soft Cap 100, EX Break up to 120!)
+       ============================================================ */
+    const RARITY_RANK = { N: 1, R: 2, SR: 3, SSR: 4, UR: 5, LR: 6, ITEM: 5 };
+    const RARITY_COLORS = {
+      N:    { rgb: [0.82, 0.85, 0.90], hex: "#CBD5E1", rgba: "rgba(203,213,225,0.65)" },
+      R:    { rgb: [0.25, 0.88, 0.48], hex: "#4ADE80", rgba: "rgba(74,222,128,0.75)" },
+      SR:   { rgb: [0.35, 0.65, 1.00], hex: "#60A5FA", rgba: "rgba(96,165,250,0.82)" },
+      SSR:  { rgb: [0.80, 0.42, 1.00], hex: "#C084FC", rgba: "rgba(192,132,252,0.88)" },
+      UR:   { rgb: [1.00, 0.82, 0.24], hex: "#FACC15", rgba: "rgba(250,204,21,0.92)" },
+      LR:   { rgb: [1.00, 0.40, 0.85], hex: "#F472B6", rgba: "rgba(244,114,182,0.95)" },
+      ITEM: { rgb: [1.00, 0.80, 0.20], hex: "#FBBF24", rgba: "rgba(251,191,36,0.9)" }
+    };
+
+    const CARDS = [
+      {
+        id: "a4tech", pool: "basic", rarity: "N", img: "assets/a4tech.jpg", contain: true, year: 1998,
+        name: { zh: "双飞燕 OP-620D 鼠标", en: "A4Tech OP-620D Mouse" },
+        desc: { zh: "千禧年以来统治全国网吧与学校机房的经典有线光电鼠标，没有任何多余 RGB，主打一个用不坏。", en: "The wired legend that ruled cybercafes and labs since 1998." },
+        flavor: { zh: "“它扛住了十年烟熏与一百万次狂暴左键，依然比你的情绪更稳定。”", en: "\"Survived a million rage-clicks and still refuses to double-click.\"" },
+        popVal: 92, popSide: "pop", decVal: 105, decSide: "real", rmxVal: 94, rmxSide: "orig",
+        rarityReason: { zh: "底框 N（随处可见的日常实体），但写实度破格 105 EX 并获元老蜡封", en: "Common N frame, yet breaks 105 EX in Realism with a Veteran Seal" }
+      },
+      {
+        id: "nokia", pool: "basic", rarity: "SR", img: "assets/nokia3310.jpg", contain: true, year: 2000,
+        name: { zh: "诺基亚 3310", en: "Nokia 3310" },
+        desc: { zh: "2000 年发布的功能机传奇，因不可思议的机身硬度成为全球跨文化物理防御梗的终极符号。", en: "Released in 2000; universal benchmark for indestructibility." },
+        flavor: { zh: "“掉在地上时，人们首先担心的从来不是屏幕，而是地板砖。”", en: "\"When dropped, you check the floor for cracks, not the phone.\"" },
+        popVal: 94, popSide: "pop", decVal: 72, decSide: "real", rmxVal: 76, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SR（跨国经典神物），兼具 2000 年元老蜡封与破圈流行度", en: "SR cross-cultural icon with 2000 Veteran Seal" }
+      },
+      {
+        id: "panda", pool: "zh", rarity: "R", img: "assets/panda.webp", contain: false, year: 2015,
+        name: { zh: "张学友熊猫头", en: "Panda-Head Reaction" },
+        desc: { zh: "源自《旺角卡门》经典截图与熊猫线条模板的完美结合，中文互联网斗图界不可撼动的基石。", en: "Classic Hong Kong film frame fused with the monochrome panda outline." },
+        flavor: { zh: "“给它配任何一行黑体字，它都能精准替你回怼全场。”", en: "\"Add any bold caption and it instantly wins the group chat.\"" },
+        popVal: 98, popSide: "pop", decVal: 94, decSide: "dec", rmxVal: 112, rmxSide: "rmx",
+        rarityReason: { zh: "底框 R（全民高频常见），但二创活性破格 112 EX，盖有棱镜二创神印", en: "Frequent R card, yet shattered 112 EX Remixability with Prism Seal" }
+      },
+      {
+        id: "cat_know", pool: "zh", rarity: "R", img: "assets/cat_know.jpg", contain: false, year: 2020,
+        name: { zh: "奇怪的知识增加了", en: "Weird Knowledge Cat" },
+        desc: { zh: "在高速放射线背景中瞳孔地震的震惊白猫，常用于接收冷门科普、抽象八卦或离谱真相的瞬间。", en: "Wide-eyed cat zooming through hyperspace whenever useless trivia hits." },
+        flavor: { zh: "“大脑刚刚写入了一段这辈子绝对用不上的冷知识。”", en: "\"Brain successfully archived a fact you will never need.\"" },
+        popVal: 88, popSide: "pop", decVal: 91, decSide: "dec", rmxVal: 95, rmxSide: "rmx",
+        rarityReason: { zh: "底框 R（高频表情包），二创活性达 95 触发棱镜二创蜡封", en: "Common R emote with 95 Remixability Prism Seal" }
+      },
+      {
+        id: "nailong", pool: "zh", rarity: "SR", img: "assets/nailong.png", contain: false, year: 2024,
+        name: { zh: "我是奶龙", en: "Nailong Yellow Dino" },
+        desc: { zh: "原本是合家欢动画里的黄色小恐龙，却在短视频与抽象二创浪潮中被彻底解构成洗脑精神图腾。", en: "Cheerful kids' cartoon dino reconstructed into a viral meme totem." },
+        flavor: { zh: "“今夜星光闪闪，我爱你的心满满——别唱了，脑子里停不下来了。”", en: "\"Once the song starts in your head, containment has failed.\"" },
+        popVal: 93, popSide: "pop", decVal: 89, decSide: "dec", rmxVal: 92, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SR（新一代现象级热梗），流行 93 触发绯红破圈蜡封", en: "SR viral wave icon with 93 Crimson Viral Seal" }
+      },
+      {
+        id: "mrbeast", pool: "en", rarity: "SR", img: "assets/mrbeast.jpg", contain: false, year: 2023,
+        name: { zh: "野兽先生 $1 杂货店", en: "MrBeast Grocery Challenge" },
+        desc: { zh: "YouTube 顶流挑战赛标志性名场面：在货架堆满零食的杂货店里每住一天赢一万美元。", en: "Peak YouTube spectacle—surviving inside a real grocery store for cash." },
+        flavor: { zh: "“只要镜头架好，世界上没有什么是钞能力和大字缩略图解决不了的。”", en: "\"Thumbnail expression set to maximum awe; budget set to yes.\"" },
+        popVal: 95, popSide: "pop", decVal: 58, decSide: "real", rmxVal: 78, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SR（全球顶流挑战道具），流行 95 触发绯红破圈蜡封", en: "SR global YouTube icon with 95 Crimson Viral Seal" }
+      },
+      {
+        id: "david", pool: "en", rarity: "SSR", img: "assets/david.jpg", contain: false, year: 2022,
+        name: { zh: "夜之城大卫 · 斯安威斯坦", en: "David's Sandevistan" },
+        desc: { zh: "《赛博朋克：边缘行者》中大卫装在脊椎上的军用级神经加速义体，圈层内极具共鸣的意难平符号。", en: "Military-grade spinal cyberware from Edgerunners—pure tragic cult lore." },
+        flavor: { zh: "“我以为我是特别的。——听到前奏响起全员自动破防。”", en: "\"One chord of that song and an entire fandom collapses.\"" },
+        popVal: 78, popSide: "niche", decVal: 74, decSide: "dec", rmxVal: 82, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SSR（高圈层共鸣与文化厚度），兼具赛博硬核门槛", en: "SSR cult emotional resonance & cyberpunk lore depth" }
+      },
+      {
+        id: "scp173", pool: "en", rarity: "UR", img: "assets/scp173.jpg", contain: false, year: 2007,
+        name: { zh: "SCP-173 混凝土雕塑", en: "SCP-173 The Sculpture" },
+        desc: { zh: "2007 年诞生于匿名版的整个 SCP 基金会原点条目，必须在至少两人注视下才能安全收容。", en: "The 2007 origin of the entire SCP Foundation collaborative mythos." },
+        flavor: { zh: "“眨眼的 0.1 秒里，背后传来了混凝土摩擦地板的声音。”", en: "\"Do not blink. Not even for a tenth of a second.\"" },
+        popVal: 92, popSide: "niche", decVal: 104, decSide: "dec", rmxVal: 96, rmxSide: "rmx",
+        rarityReason: { zh: "底框 UR（亚文化原点圣遗物），解构破格 104 EX + 暗紫深水蜡封", en: "UR foundational mythos relic with 104 EX Deconstruction" }
+      },
+      {
+        id: "xqc_chips", pool: "en", rarity: "LR", img: null, watermark: "ALL IN", year: 2023,
+        name: { zh: "xQc 的高额筹码", en: "xQc's High-Roller Chips" },
+        desc: { zh: "Twitch 顶流直播圈的深水硬核暗号：伴随着每分钟三百词听不清的解说与拍桌瞬间的传奇道具。", en: "Deep-cut Twitch lore charged with 300-WPM commentary and all-in chaos." },
+        flavor: { zh: "“BOOK BOOK BOOK！圈外人满脸问号，老观众已经笑出声了。”", en: "\"Incomprehensible speed-run speech followed by immediate desk slam.\"" },
+        popVal: 108, popSide: "niche", decVal: 88, decSide: "dec", rmxVal: 86, rmxSide: "rmx",
+        rarityReason: { zh: "底框 LR（极高圈层门槛的深水传说），硬核度破格 108 EX", en: "LR deep-cut Twitch legend breaking 108 EX in Niche Lore" }
+      },
+      {
+        id: "hawking_chair", pool: "en", rarity: "UR", img: null, watermark: "∞", year: 1988,
+        name: { zh: "霍金的星际轮椅", en: "Hawking's Cosmic Chair" },
+        desc: { zh: "兼具《时间简史》物理学厚度与互联网荒诞脑洞二创的跨次元传说级收藏卡。", en: "Merges 1988 cosmological legacy with surreal internet sci-fi folklore." },
+        flavor: { zh: "“扶手终端似乎仍在安静地演算着黑洞蒸发与下一个热梗的奇点。”", en: "\"Armrest terminal quietly computing Hawking radiation and meme entropy.\"" },
+        popVal: 74, popSide: "niche", decVal: 85, decSide: "dec", rmxVal: 91, rmxSide: "rmx",
+        rarityReason: { zh: "底框 UR（跨次元历史名物），自带 1988 元老蜡封", en: "UR cross-dimensional legend with 1988 Veteran Seal" }
+      }
+    ];
+
+
+    const CARD_LORE_EXTRA = {
+      a4tech: {
+        trait: { zh: "【千禧耐造】写实 105 EX：承受 100 万次狂暴左键绝不双击；在网吧环境下免疫一切油污与拍桌伤害。", en: "[Millennium Tank] 105 EX Realism: Survives 1M rage-clicks without double-clicking; immune to cybercafe grease." },
+        lore: { zh: "1998 年起统治中国学校微机室与黑网吧的国民光电鼠标，没有 RGB 灯效，却用滚轮和微动陪一代人打完了 CS 1.6 和魔兽争霸。", en: "Ruled Chinese computer labs and cybercafes since 1998—zero RGB, infinite durability across CS 1.6 and Warcraft III." },
+        synergy: { zh: "最佳拍档：网吧烟灰缸 / 蓝色塑料垫 · 天敌：无", en: "Partner: Cybercafe Keyboard · Counter: None" }
+      },
+      nokia: {
+        trait: { zh: "【核桃粉碎机】元老蜡封：从 3 楼摔落时自身掉血 0，对地面瓷砖造成 999 点真实物理伤害。", en: "[Floor Breaker] Veteran Seal: Takes 0 fall damage from 3 stories; deals 999 true damage to ceramic tiles." },
+        lore: { zh: "2000 年上市销量破 1.26 亿台的功能机王者，自带贪吃蛇与一周超长续航，成为全球互联网公认的硬度计量单位。", en: "Sold 126M units since 2000 with Snake II and week-long battery—still the internet's universal unit of indestructibility." },
+        synergy: { zh: "最佳拍档：贪吃蛇 · 天敌：只有另一台诺基亚 3310", en: "Partner: Snake II · Counter: Another Nokia 3310" }
+      },
+      panda: {
+        trait: { zh: "【万能配字】二创 112 EX：任意群聊冷场时打出，配上一行 24 号微软雅黑，说服力立刻 +300%。", en: "[Infinite Caption] 112 EX Remix: Slap any bold caption underneath to immediately win a silent group chat." },
+        lore: { zh: "将 1988 年《旺角卡门》张学友经典挑眉表情嫁接到黑白熊猫轮廓上，2015 年起彻底统治中文斗图生态。", en: "Fused Jacky Cheung's iconic 1988 film frame onto a monochrome panda silhouette, dominating Chinese reaction chats since 2015." },
+        synergy: { zh: "最佳拍档：金馆长 / 教皇 · 天敌：已读不回", en: "Partner: Jin Guanzhang · Counter: Left on Read" }
+      },
+      cat_know: {
+        trait: { zh: "【海马体过载】二创 95：每次听闻毫无用处的冷知识时自动触发，智商无变化但整活欲望 +80%。", en: "[Trivia Overload] 95 Remix: Triggers whenever useless trivia hits; IQ unchanged, shitposting urge +80%." },
+        lore: { zh: "2020 年在 B 站与微博爆火的放射线震惊白猫模板，专门用来精准表达“学到了但完全用不上”的荒诞顿悟。", en: "Exploded across Bilibili and Weibo in 2020 as the go-to reaction for bizarre facts you will never need." },
+        synergy: { zh: "最佳拍档：冷门科普视频 · 天敌：正经教科书", en: "Partner: 3 AM Wikipedia · Counter: Actual Textbooks" }
+      },
+      nailong: {
+        trait: { zh: "【精神污染】流行 93：在短视频流中连续出现 2 次即触发洗脑 BGM，目标 48 小时内无法停止哼唱。", en: "[Earworm Containment Breach] 93 Viral: Appearing twice in a feed loops its theme song in your head for 48 hours." },
+        lore: { zh: "本是少儿动画里的呆萌黄恐龙，2024 年被网友以反差抽象二创彻底解构，成为新一代“又爱又恨”的顶流图腾。", en: "Originally a cheerful kids' cartoon dino, deconstructed by 2024 short-video remixers into an inescapable meme totem." },
+        synergy: { zh: "最佳拍档：抽象鬼畜区 · 天敌：静音键", en: "Partner: Remix Edits · Counter: Mute Button" }
+      },
+      mrbeast: {
+        trait: { zh: "【钞能力缩略图】流行 95：只要镜头张大嘴摆出震惊表情，视频预算上限自动翻倍。", en: "[Thumbnail Shock] 95 Viral: Opening mouth wide in the thumbnail automatically doubles production budget." },
+        lore: { zh: "2023 年 YouTube 顶流挑战赛名场面：把真实超市变成生存擂台，代表了当代流量奇观的极致工业化。", en: "Peak 2023 YouTube spectacle turning a real grocery store into a $10,000/day endurance arena." },
+        synergy: { zh: "最佳拍档：大红箭头缩略图 · 天敌：低调生活", en: "Partner: Red Arrow Thumbnail · Counter: Minimalism" }
+      },
+      david: {
+        trait: { zh: "【军用级义体】高圈层共鸣：开启斯安威斯坦获得 3 秒绝对时停；副作用：听到《I Really Want to Stay at Your House》立即破防。", en: "[Sandevistan Overclock] Grants 3s bullet-time; Side Effect: Instant emotional collapse when THAT song plays." },
+        lore: { zh: "2022 年《赛博朋克：边缘行者》主角大卫的脊椎义体，以极致的悲剧浪漫将无数玩家拉回夜之城。", en: "David Martinez's military spinal cyberware from 2022's Edgerunners—peak tragic cyberpunk cult resonance." },
+        synergy: { zh: "最佳拍档：露西的月球梦 · 天敌：亚当重锤", en: "Partner: Moon Ticket · Counter: Adam Smasher" }
+      },
+      scp173: {
+        trait: { zh: "【禁止眨眼】解构 104 EX：当全场没有玩家注视此卡时，自动瞬间移动至对手卡组首位。", en: "[Do Not Blink] 104 EX Meta: Teleports behind the opponent's deck the instant nobody looks at this card." },
+        lore: { zh: "2007 年诞生于匿名论坛的 SCP 基金会第一份收容档案，凭一段冷峻的公文体开创了全球最大的共创怪谈宇宙。", en: "Posted in 2007 as the very first SCP entry—its clinical tone birthed the world's largest collaborative sci-fi mythos." },
+        synergy: { zh: "最佳拍档：D 级人员 · 天敌：三个人轮流眨眼", en: "Partner: Class-D Personnel · Counter: Taking Turns Blinking" }
+      },
+      xqc_chips: {
+        trait: { zh: "【300 词/分狂暴解说】硬核 108 EX：发言语速提升 400%，圈外人陷入完全眩晕，老观众自动刷屏 BOOK。", en: "[300 WPM All-In] 108 EX Niche: Speech speed +400%; stuns outsiders while veterans spam BOOK BOOK BOOK." },
+        lore: { zh: "Twitch 直播文化中最具混沌气息的深水暗号，浓缩了高能拍桌、听不懂的英语与弹幕狂欢。", en: "Deep-cut Twitch streaming lore encapsulating desk slams, lightning-fast commentary, and chat chaos." },
+        synergy: { zh: "最佳拍档：Twitch 弹幕雨 · 天敌：英语听力考试", en: "Partner: Twitch Chat · Counter: Speech-to-Text" }
+      },
+      hawking_chair: {
+        trait: { zh: "【奇点演算】元老蜡封：每回合无视物理法则，以霍金辐射蒸发对手 1 张普通卡。", en: "[Singularity Calc] Veteran Seal: Ignores physics to evaporate 1 opponent N-card via Hawking radiation." },
+        lore: { zh: "致敬 1988 年《时间简史》与跨次元科幻脑洞二创，在严肃物理学与互联网荒诞美学之间架起虫洞。", en: "Bridges 1988's A Brief History of Time with surreal sci-fi internet folklore." },
+        synergy: { zh: "最佳拍档：黑洞信息悖论 · 天敌：时间旅行者派对没人来", en: "Partner: Event Horizon · Counter: Empty Time-Traveler Party" }
+      }
+    };
+    CARDS.forEach(c => { if (CARD_LORE_EXTRA[c.id]) Object.assign(c, CARD_LORE_EXTRA[c.id]); });
+
+    const UTILITY_CARDS = {
+      redeem_code: {
+        id: "u_redeem", isUtility: true, rarity: "ITEM", watermark: "×10",
+        name: { zh: "隐藏兑换码卡", en: "Secret Redeem Code" },
+        desc: { zh: "随第 3 包掉落的神秘兑换券。点顶部「兑换码」输入下方代码，免费领 10 包基础卡包。", en: "Dropped from Pack #3. Enter the code below in Redeem for 10 free Basic Packs." },
+        flavor: { zh: "“真正的拆包旅程，从免费十连开始。”", en: "\"The real pack-ripping loop begins with ten freebies.\"" },
+        code: "PACK-10-FREE"
+      },
+      unlock_dex: {
+        id: "u_dex", isUtility: true, rarity: "ITEM", watermark: "DEX",
+        name: { zh: "图鉴手册", en: "Meme Dex Unlock" },
+        desc: { zh: "永久解锁顶部「图鉴」功能，随时翻阅已收集的真图模因卡、蜡封与镀膜记录。", en: "Permanently unlocks the Meme Dex to browse all collected cards." },
+        flavor: { zh: "“每一张离谱的图，都值得被郑重收进卡册。”", en: "\"Every absurd meme deserves a proper archival binder.\"" }
+      },
+      unlock_shop: {
+        id: "u_shop", isUtility: true, rarity: "ITEM", watermark: "SHOP",
+        name: { zh: "商店通行证", en: "Pack Shop Pass" },
+        desc: { zh: "永久解锁「商店」功能，可用碎片兑换按语言智能推荐的文化主题卡包。", en: "Permanently unlocks the Pack Shop with language-recommended packs." },
+        flavor: { zh: "“不同语言的互联网，藏着完全不同的抽象宝藏。”", en: "\"Different languages hide wildly different internet relics.\"" }
+      },
+      unlock_recycle: {
+        id: "u_recycle", isUtility: true, rarity: "ITEM", watermark: "10:1",
+        name: { zh: "空包回收站", en: "Empty Pack Recycler" },
+        desc: { zh: "永久解锁「回收站」：每拆 10 个空铝箔包，按 10:1 比例免费合成 1 个新基础包。", en: "Unlocks the 10:1 Recycler: turn 10 empty foil packs into 1 new Basic Pack." },
+        flavor: { zh: "“永动机的尽头，是十换一环保抽卡。”", en: "\"Sustainable gacha: ten empty wrappers forge a fresh pack.\"" }
+      },
+      unlock_multi: {
+        id: "u_multi", isUtility: true, rarity: "ITEM", watermark: "×5",
+        name: { zh: "连拆加速器", en: "Multi-Rip Clip" },
+        desc: { zh: "永久解锁「一键连拆 ×5」，持有 ≥5 包时可一次连续炸包展开。", en: "Unlocks ×5 Quick Rip whenever you hold 5 or more packs." },
+        flavor: { zh: "“单抽看缘分，五连看血压。”", en: "\"Rip five at once and flip through the chaos.\"" }
+      },
+      luck_magnet: {
+        id: "u_magnet", isUtility: true, rarity: "ITEM", watermark: "2×",
+        name: { zh: "幸运磁铁", en: "Luck Magnet" },
+        desc: { zh: "消耗型道具：下一包撕开时，SSR / UR / LR 掉落概率翻倍！", en: "Consumable: doubles SSR, UR & LR odds on your very next pack!" },
+        flavor: { zh: "“玄不救非，但磁铁能吸金光。”", en: "\"Science cannot fix bad luck, but magnets attract gold foil.\"" }
+      }
+    };
+
+    function getPrimarySeal(card) {
+      if (card.isUtility) return null;
+      if (card.rmxSide === "rmx" && card.rmxVal >= 95) return "rmx";
+      if (card.popSide === "niche" && card.popVal >= 90) return "niche";
+      if (card.decSide === "dec" && card.decVal >= 90) return "dec";
+      if (card.year <= 2000) return "era";
+      if (card.popSide === "pop" && card.popVal >= 90) return "pop";
+      return null;
+    }
+
+    function rollEdition() {
+      const r = Math.random() * 100;
+      if (r < 0.8) return "neg";
+      if (r < 2.8) return "poly";
+      if (r < 7.8) return "holo";
+      if (r < 19.8) return "foil";
+      return "none";
+    }
+
+    /* ============================================================
+       3. STATE & STORAGE
+       ============================================================ */
+    const SAVE_KEY = "memegacha_hs_v2";
+    function detectLang() {
+      try { return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"; }
+      catch (e) { return "zh"; }
+    }
+    function initialState() {
+      return {
+        lang: detectLang(),
+        activePackType: "basic",
+        packs: { basic: 3, zh: 0, en: 0 },
+        totalOpened: 0,
+        emptyPacks: 0,
+        shards: 0,
+        luckNext: false,
+        redeemed: false,
+        soundOn: true,
+        unlocks: { redeem: false, dex: false, shop: false, recycle: false, multi: false },
+        owned: {},
+        bestEditions: {},
+        favorites: {},
+        serials: {},
+        nextSerial: 1,
+        dailyLastDate: "",
+        dailyStreak: 0,
+        claimedTrophies: {},
+        fastReveal: false,
+        dexFilter: "all",
+        dexSort: "default"
+      };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return initialState();
+        const p = JSON.parse(raw);
+        return Object.assign(initialState(), p, {
+          packs: Object.assign({ basic: 3, zh: 0, en: 0 }, p.packs || {}),
+          unlocks: Object.assign({ redeem: false, dex: false, shop: false, recycle: false, multi: false }, p.unlocks || {}),
+          favorites: p.favorites || {},
+          serials: p.serials || {},
+          claimedTrophies: p.claimedTrophies || {}
+        });
+      } catch (e) { return initialState(); }
+    }
+    function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    let state = loadState();
+    let currentView = "pack";
+    let pendingPackRoll = null;
+    let boardItems = [];
+
+    /* ============================================================
+       4. HAPTICS + WEB AUDIO SOUND SUITE
+       ============================================================ */
+    function haptic(pattern) {
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+    }
+
+    let audioCtx = null;
+    function getAudio() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playZipTick(p) {
+      haptic(8);
+      const ctx = getAudio(); if (!ctx) return;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = 500 + p * 980;
+      g.gain.setValueAtTime(0.035, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.03);
+    }
+
+    function playPackBurst(rar) {
+      haptic(rar === "UR" || rar === "LR" ? [25, 35, 65] : [20, 25, 35]);
+      const ctx = getAudio(); if (!ctx) return;
+      // Foil tear noise
+      const dur = 0.28;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.09));
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = 2200;
+      const ng = ctx.createGain(); ng.gain.value = 0.2;
+      src.connect(flt); flt.connect(ng); ng.connect(ctx.destination);
+      src.start();
+
+      // Low-end Hearthstone thump
+      const sub = ctx.createOscillator(), sg = ctx.createGain();
+      sub.type = "sine";
+      sub.frequency.setValueAtTime(160, ctx.currentTime);
+      sub.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.32);
+      sg.gain.setValueAtTime(0.26, ctx.currentTime);
+      sg.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
+      sub.connect(sg); sg.connect(ctx.destination);
+      sub.start(); sub.stop(ctx.currentTime + 0.36);
+    }
+
+    function playHoverHum(rar) {
+      const ctx = getAudio(); if (!ctx) return;
+      const freq = { N: 280, R: 340, SR: 420, SSR: 520, UR: 640, LR: 760, ITEM: 600 }[rar] || 320;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.03, ctx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.24);
+    }
+
+    function playCardFlip(rar) {
+      haptic(rar === "UR" || rar === "LR" ? [20, 35, 50, 25, 65] : rar === "SSR" ? [18, 30, 40] : 14);
+      const ctx = getAudio(); if (!ctx) return;
+      const chords = {
+        N: [330],
+        R: [392, 494],
+        SR: [440, 554, 659],
+        SSR: [523, 659, 784, 987],
+        UR: [587, 740, 880, 1175, 1480],
+        LR: [523, 659, 784, 1046, 1318, 1568],
+        ITEM: [587, 880, 1175]
+      }[rar] || [330];
+
+      chords.forEach((f, idx) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = (rar === "UR" || rar === "LR" || rar === "SSR") ? "triangle" : "sine";
+        o.frequency.value = f;
+        const t = ctx.currentTime + idx * 0.055;
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.13, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.44);
+      });
+    }
+
+    /* ============================================================
+       5. FULLSCREEN PARTICLE & SHOCKWAVE ENGINE (2D Canvas)
+       ============================================================ */
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let particles = [];
+    let shockwaves = [];
+
+    function resizeFx() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.round(window.innerWidth * dpr);
+      fxCanvas.height = Math.round(window.innerHeight * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFx();
+    window.addEventListener("resize", resizeFx);
+
+    function spawnBurst(x, y, hex, count = 42, big = true) {
+      if (big) {
+        shockwaves.push({ x, y, r: 14, maxR: Math.min(window.innerWidth, 560) * 0.65, alpha: 0.9, color: hex });
+      }
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (big ? 3.2 : 1.8) + Math.random() * (big ? 9.5 : 5.5);
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - (big ? 1.5 : 0.8),
+          size: 2.2 + Math.random() * 4.8,
+          rot: Math.random() * 6.28,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          decay: 0.016 + Math.random() * 0.018,
+          color: Math.random() < 0.3 ? "#FFFFFF" : hex
+        });
+      }
+    }
+
+    function fxLoop() {
+      requestAnimationFrame(fxLoop);
+      if (!particles.length && !shockwaves.length) return;
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const s = shockwaves[i];
+        s.r += (s.maxR - s.r) * 0.14;
+        s.alpha -= 0.036;
+        if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fxCtx.strokeStyle = s.color;
+        fxCtx.globalAlpha = s.alpha;
+        fxCtx.lineWidth = 4 * s.alpha + 1;
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.vx *= 0.985;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        fxCtx.restore();
+      }
+    }
+    requestAnimationFrame(fxLoop);
+
+    function flashScreen(rgba) {
+      const fl = document.getElementById("burst-flash");
+      fl.style.background = `radial-gradient(circle at 50% 45%, ${rgba}, transparent 72%)`;
+      fl.style.opacity = "0.75";
+      setTimeout(() => { fl.style.opacity = "0"; }, 90);
+    }
+
+    function triggerShake() {
+      document.body.classList.remove("shake");
+      void document.body.offsetWidth;
+      document.body.classList.add("shake");
+    }
+
+    /* ============================================================
+       6. NATIVE WEBGL1 3D FOIL PACK ENGINE
+       ============================================================ */
+    const PACK_VS = `
+      attribute vec3 aP;
+      uniform mat3 uM;
+      uniform float uTear, uPass, uFly, uAspect, uKappa, uScale;
+      varying vec2 vUV;
+      varying float vSide, vTheta;
+      const float HH = 1.44;
+      const float V0 = 0.125;
+      float pillow(vec2 uv) {
+        float x = abs(uv.x * 2.0 - 1.0);
+        float fu = pow(max(1.0 - x * x * x, 0.0), 0.72);
+        float gv = smoothstep(0.085, 0.22, uv.y) * smoothstep(0.915, 0.78, uv.y);
+        return 0.18 * fu * gv + 0.005;
+      }
+      void main() {
+        vec2 uv = aP.xy;
+        vec3 p = vec3(uv.x * 2.0 - 1.0, (1.0 - 2.0 * uv.y) * HH, aP.z * pillow(uv));
+        float th = 0.0;
+        if (uPass > 0.5) {
+          float px = uTear * 2.0 - 1.0;
+          float yl = (1.0 - 2.0 * V0) * HH;
+          float d = max(0.0, px - p.x);
+          float k = max(uKappa, 0.001);
+          float h = p.y - yl;
+          th = k * d;
+          if (d > 0.0) {
+            p.xy = vec2(px, yl) + vec2(-sin(th) / k, (1.0 - cos(th)) / k) + h * vec2(sin(th), cos(th));
+            p.z += d * 0.28;
+          }
+          p.xy += uFly * vec2(1.45, 2.35);
+          p.z += uFly * 0.95;
+        }
+        vTheta = th; vUV = uv; vSide = aP.z;
+        vec3 q = uM * (p * uScale);
+        float w = 8.8 - q.z;
+        gl_Position = vec4(q.x * 4.25 / uAspect, q.y * 4.25, -q.z * 0.25, w);
+      }
+    `;
+
+    const PACK_FS = `
+      precision highp float;
+      uniform sampler2D uTexFront, uTexBack;
+      uniform mat3 uM;
+      uniform float uTear, uPass, uTime, uAlpha, uGlow;
+      uniform vec3 uLeakColor;
+      varying vec2 vUV;
+      varying float vSide, vTheta;
+      const float HH = 1.44;
+      const float V0 = 0.125;
+      float tri(float x) { return abs(fract(x) - 0.5) * 2.0; }
+      float pillow(vec2 uv) {
+        float x = abs(uv.x * 2.0 - 1.0);
+        float fu = pow(max(1.0 - x * x * x, 0.0), 0.72);
+        float gv = smoothstep(0.085, 0.22, uv.y) * smoothstep(0.915, 0.78, uv.y);
+        return 0.18 * fu * gv + 0.005;
+      }
+      float heightField(vec2 uv, float side) {
+        float h = pillow(uv);
+        float seal = 1.0 - smoothstep(0.082, 0.094, uv.y) * smoothstep(0.918, 0.906, uv.y);
+        h += seal * 0.0065 * sin(uv.x * 265.0);
+        float dSeam = min(abs(uv.y - 0.092), abs(uv.y - 0.908));
+        h += (1.0 - seal) * 0.0028 * sin(uv.x * 54.0 + sin(uv.y * 8.5) * 1.6) * exp(-dSeam * 10.5);
+        h += 0.0038 * sin(uv.x * 6.8 + uv.y * 5.2 + sin(uv.y * 10.5) * 1.8);
+        if (side > 0.0) {
+          vec2 c = (vec2(uv.x * 2.0 - 1.0, (1.0 - 2.0 * uv.y) * HH) - vec2(0.0, 0.14)) / 0.44;
+          float r = length(c);
+          h += exp(-pow((r - 0.92) * 12.0, 2.0)) * 0.018 + smoothstep(0.95, 0.15, r) * 0.022;
+        }
+        return h;
+      }
+      void main() {
+        vec2 uv = vUV;
+        float zz = 0.0115 * tri(uv.x * 28.0);
+        if (uv.y < zz || uv.y > 1.0 - zz) discard;
+        float jag = V0 + 0.0085 * (tri(uv.x * 23.7) - 0.5) + 0.005 * (tri(uv.x * 61.3 + 0.3) - 0.5);
+        bool isStrip = uv.y < jag;
+        if (uPass < 0.5) { if (isStrip && uv.x < uTear) discard; }
+        else { if (!isStrip || uv.x > uTear + 0.002) discard; }
+
+        float e = 0.0022;
+        float hc = heightField(uv, vSide);
+        float hx = heightField(uv + vec2(e, 0.0), vSide) - hc;
+        float hy = heightField(uv + vec2(0.0, e), vSide) - hc;
+        vec3 nLocal = normalize(vec3(-hx / (e * 2.0), hy / (e * 2.0 * HH), vSide));
+        if (uPass > 0.5 && vTheta > 0.001) {
+          float c = cos(vTheta), s = sin(vTheta);
+          nLocal.xy = vec2(c * nLocal.x + s * nLocal.y, -s * nLocal.x + c * nLocal.y);
+        }
+        vec3 N = normalize(uM * nLocal);
+        vec3 V = vec3(0.0, 0.0, 1.0);
+        if (dot(N, V) < 0.0) N = -N;
+
+        vec2 sampleUV = vSide > 0.0 ? uv : vec2(1.0 - uv.x, uv.y);
+        vec3 albedo = (vSide > 0.0 ? texture2D(uTexFront, sampleUV) : texture2D(uTexBack, sampleUV)).rgb;
+
+        vec3 L1 = normalize(vec3(0.45, 0.65, 0.85));
+        vec3 L2 = normalize(vec3(-0.7, -0.25, 0.65));
+        float diff1 = max(dot(N, L1), 0.0);
+        float diff2 = max(dot(N, L2), 0.0);
+        float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 38.0);
+        float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 18.0);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+
+        float sealMask = 1.0 - smoothstep(0.082, 0.098, uv.y) * smoothstep(0.918, 0.902, uv.y);
+        vec3 col = albedo * (0.46 + 0.60 * diff1 + 0.22 * diff2);
+        col += vec3(1.0, 0.99, 0.95) * (spec1 * (0.55 + 0.45 * sealMask) + spec2 * 0.22);
+        col += vec3(0.9, 0.94, 1.0) * fresnel * 0.24;
+
+        float seamGlow = smoothstep(0.045, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.02) * smoothstep(0.02, 0.25, uTear);
+        col += uLeakColor * seamGlow * 1.25;
+        float ripEdge = smoothstep(0.0065, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.006);
+        col = mix(col, mix(vec3(1.0), uLeakColor, 0.6), ripEdge * 0.92);
+        col += uLeakColor * uGlow * 0.65;
+
+        gl_FragColor = vec4(col * uAlpha, uAlpha);
+      }
+    `;
+
+    const glPack = {
+      ok: false, gl: null, loc: {}, count: 0,
+      rotX: 0.06, rotY: -0.2, targetX: 0.06, targetY: -0.2,
+      tear: 0, fly: 0, alpha: 1, glow: 0, scale: 1,
+      opening: false, texFront: null, texBack: null,
+      leakColor: [0.9, 0.9, 0.95]
+    };
+
+    function paintPackFaces(packType) {
+      const themes = {
+        basic: { bg1: "#F4F2EC", bg2: "#D8D3C7", ink: "#141417", vol: "VOL.01 · BASIC", title: "MEME", sub: "3 SEALED CARDS" },
+        zh:    { bg1: "#FEF3C7", bg2: "#E6C174", ink: "#451A03", vol: "VOL.02 · MANDARIN", title: "华语模因", sub: "3 SEALED CARDS" },
+        en:    { bg1: "#DBEAFE", bg2: "#93C5FD", ink: "#1E3A8A", vol: "VOL.03 · WESTERN", title: "WESTERN", sub: "3 SEALED CARDS" }
+      };
+      const cfg = themes[packType] || themes.basic;
+
+      const cf = document.createElement("canvas");
+      cf.width = 768; cf.height = 1080;
+      const ctx = cf.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 768, 1080);
+      grad.addColorStop(0, cfg.bg1); grad.addColorStop(0.5, "#FFFFFF"); grad.addColorStop(1, cfg.bg2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 768, 1080);
+
+      ctx.fillStyle = "rgba(20,20,23,0.08)";
+      ctx.fillRect(0, 0, 768, 118); ctx.fillRect(0, 976, 768, 104);
+      ctx.setLineDash([14, 10]); ctx.strokeStyle = cfg.ink; ctx.globalAlpha = 0.45; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(24, 134); ctx.lineTo(744, 134); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = cfg.ink; ctx.lineWidth = 4; ctx.strokeRect(48, 174, 672, 764);
+      ctx.fillStyle = cfg.ink; ctx.textAlign = "center";
+      ctx.font = "700 22px monospace"; ctx.fillText(cfg.vol, 384, 240);
+
+      const cx = 384, cy = 476;
+      ctx.beginPath(); ctx.arc(cx, cy, 146, 0, Math.PI * 2); ctx.fillStyle = "#141417"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 130, 0, Math.PI * 2); ctx.strokeStyle = "#F5C542"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 96px Georgia, serif"; ctx.fillText("M", cx, cy + 34);
+
+      ctx.fillStyle = cfg.ink; ctx.font = "800 68px Georgia, serif"; ctx.fillText(cfg.title, 384, 742);
+      ctx.font = "700 22px monospace"; ctx.fillStyle = "rgba(20,20,23,0.62)"; ctx.fillText(cfg.sub, 384, 792);
+      ctx.fillStyle = cfg.ink; ctx.fillRect(244, 834, 280, 44);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "700 18px monospace"; ctx.fillText("SWIPE TO OPEN", 384, 862);
+
+      const cb = document.createElement("canvas");
+      cb.width = 768; cb.height = 1080;
+      const bx = cb.getContext("2d");
+      bx.fillStyle = grad; bx.fillRect(0, 0, 768, 1080);
+      bx.fillStyle = "rgba(20,20,23,0.08)";
+      bx.fillRect(0, 0, 768, 118); bx.fillRect(0, 976, 768, 104); bx.fillRect(364, 118, 40, 858);
+      bx.strokeStyle = cfg.ink; bx.lineWidth = 3; bx.strokeRect(56, 180, 656, 748);
+      bx.fillStyle = cfg.ink; bx.textAlign = "left";
+      bx.font = "700 28px Georgia, serif"; bx.fillText("MEMEGACHA · FOIL SPEC", 96, 254);
+      bx.font = "600 20px monospace"; bx.fillStyle = "rgba(20,20,23,0.72)";
+      ["RARITY ...... N / R / SR / SSR / UR / LR", "WAX SEALS ... SINGLE-STAT 90+ MASTERY", "EDITIONS .... FOIL · HOLO · POLY · NEG", "RECYCLE ..... 10 EMPTY = 1 BASIC PACK"].forEach((t, i) => bx.fillText(t, 96, 340 + i * 56));
+      return [cf, cb];
+    }
+
+    function uploadTex(gl, unit, canvas, existing) {
+      const tex = existing || gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+      return tex;
+    }
+
+    function refreshPackTex() {
+      if (!glPack.ok) return;
+      const [cf, cb] = paintPackFaces(state.activePackType);
+      glPack.texFront = uploadTex(glPack.gl, 0, cf, glPack.texFront);
+      glPack.texBack = uploadTex(glPack.gl, 1, cb, glPack.texBack);
+    }
+
+    function rotMatrix3(rx, ry) {
+      const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+      return new Float32Array([cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]);
+    }
+
+    function initWebGLPack() {
+      const canvas = document.getElementById("pack-gl");
+      const stage = document.getElementById("gl-stage");
+      const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+      if (!gl) return;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+        return sh;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, PACK_VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, PACK_FS));
+      gl.bindAttribLocation(prog, 0, "aP");
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const NU = 48, NV = 68, verts = [], indices = [];
+      for (let s = 0; s < 2; s++) {
+        const side = s === 0 ? 1.0 : -1.0;
+        const base = s * (NU + 1) * (NV + 1);
+        for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) verts.push(i / NU, j / NV, side);
+        for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+          const a = base + j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1;
+          if (side > 0) indices.push(a, c, b, b, c, d); else indices.push(a, b, c, b, d, c);
+        }
+      }
+      const vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const loc = {};
+      ["uM","uTear","uPass","uFly","uAspect","uKappa","uScale","uTexFront","uTexBack","uTime","uAlpha","uGlow","uLeakColor"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+      gl.uniform1i(loc.uTexFront, 0); gl.uniform1i(loc.uTexBack, 1);
+
+      Object.assign(glPack, { ok: true, gl, loc, count: indices.length });
+      refreshPackTex();
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(Math.max(100, stage.clientWidth) * dpr);
+        canvas.height = Math.round(Math.max(100, stage.clientHeight) * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize(); window.addEventListener("resize", resize);
+
+      let mode = null, sx = 0, sy = 0, lastStep = 0;
+      canvas.addEventListener("pointerdown", (e) => {
+        if (glPack.opening) return;
+        const rect = canvas.getBoundingClientRect();
+        sx = e.clientX; sy = e.clientY;
+        if ((e.clientY - rect.top) / rect.height < 0.36 && (state.packs[state.activePackType] || 0) > 0) {
+          mode = "tear"; lastStep = 0;
+          preparePendingRoll();
+          glPack.targetX = 0.03; glPack.targetY = -0.04;
+        } else { mode = "spin"; }
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!mode || glPack.opening) return;
+        if (mode === "spin") {
+          glPack.targetY += (e.clientX - sx) * 0.011;
+          glPack.targetX = Math.max(-0.55, Math.min(0.55, glPack.targetX + (e.clientY - sy) * 0.009));
+          sx = e.clientX; sy = e.clientY;
+        } else if (mode === "tear") {
+          const rect = canvas.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(1, (e.clientX - (rect.left + rect.width * 0.26)) / (rect.width * 0.48)));
+          setTearAmount(pct);
+          const step = Math.floor(pct * 12);
+          if (step > lastStep) { lastStep = step; playZipTick(pct); }
+          if (pct >= 0.85) { mode = null; finishTear(1); }
+        }
+      });
+      window.addEventListener("pointerup", () => {
+        if (mode === "tear" && glPack.tear < 0.85 && !glPack.opening) setTearAmount(0);
+        mode = null;
+      });
+
+      function loop(ms) {
+        requestAnimationFrame(loop);
+        const t = ms * 0.001;
+        if (!mode && !glPack.opening && glPack.tear < 0.02) glPack.targetY += Math.sin(t * 0.85) * 0.0014;
+        glPack.rotX += (glPack.targetX - glPack.rotX) * 0.11;
+        glPack.rotY += (glPack.targetY - glPack.rotY) * 0.11;
+
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix3fv(loc.uM, false, rotMatrix3(glPack.rotX + Math.sin(t * 1.4) * 0.02, glPack.rotY));
+        gl.uniform1f(loc.uAspect, canvas.width / Math.max(1, canvas.height));
+        gl.uniform1f(loc.uTime, t); gl.uniform1f(loc.uTear, glPack.tear); gl.uniform1f(loc.uFly, glPack.fly);
+        gl.uniform1f(loc.uKappa, 1.38); gl.uniform1f(loc.uScale, glPack.scale); gl.uniform1f(loc.uAlpha, glPack.alpha);
+        gl.uniform1f(loc.uGlow, glPack.glow); gl.uniform3fv(loc.uLeakColor, glPack.leakColor);
+
+        gl.uniform1f(loc.uPass, 0.0); gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0);
+        if (glPack.tear > 0.005) { gl.uniform1f(loc.uPass, 1.0); gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0); }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    /* ============================================================
+       7. GACHA ROLL + HEARTHSTONE BURST SEQUENCE
+       ============================================================ */
+    function rollCardFromPool(packType) {
+      const boost = state.luckNext ? 2 : 1;
+      const r = Math.random() * 100;
+      let rar = "N";
+      if (r < 4 * boost) rar = "LR";
+      else if (r < 11 * boost) rar = "UR";
+      else if (r < 22 * boost) rar = "SSR";
+      else if (r < 40) rar = "SR";
+      else if (r < 70) rar = "R";
+      else rar = "N";
+
+      let pool = CARDS;
+      if (packType === "zh") pool = CARDS.filter(c => c.pool === "zh" || c.pool === "basic");
+      if (packType === "en") pool = CARDS.filter(c => c.pool === "en" || c.pool === "basic");
+      let cands = pool.filter(c => c.rarity === rar);
+      if (!cands.length) cands = pool;
+      return cands[Math.floor(Math.random() * cands.length)];
+    }
+
+    function simulateSinglePack(packType, simulatedOpenedNum) {
+      const items = [
+        { card: rollCardFromPool(packType), edition: rollEdition() },
+        { card: rollCardFromPool(packType), edition: rollEdition() }
+      ];
+      let unlockKey = null;
+      if (simulatedOpenedNum === 3 && !state.unlocks.redeem) { items.push({ card: UTILITY_CARDS.redeem_code, edition: "none" }); unlockKey = "redeem"; }
+      else if (simulatedOpenedNum === 4 && !state.unlocks.dex) { items.push({ card: UTILITY_CARDS.unlock_dex, edition: "none" }); unlockKey = "dex"; }
+      else if (simulatedOpenedNum === 5 && !state.unlocks.shop) { items.push({ card: UTILITY_CARDS.unlock_shop, edition: "none" }); unlockKey = "shop"; }
+      else if (simulatedOpenedNum === 7 && !state.unlocks.recycle) { items.push({ card: UTILITY_CARDS.unlock_recycle, edition: "none" }); unlockKey = "recycle"; }
+      else if (simulatedOpenedNum === 9 && !state.unlocks.multi) { items.push({ card: UTILITY_CARDS.unlock_multi, edition: "none" }); unlockKey = "multi"; }
+      else if (simulatedOpenedNum > 3 && Math.random() < 0.22) { items.push({ card: UTILITY_CARDS.luck_magnet, edition: "none" }); unlockKey = "magnet"; }
+      else { items.push({ card: rollCardFromPool(packType), edition: rollEdition() }); }
+
+      let best = "N";
+      items.forEach(it => { if ((RARITY_RANK[it.card.rarity] || 1) > (RARITY_RANK[best] || 1)) best = it.card.rarity; });
+      return { items, unlockKey, bestRarity: best };
+    }
+
+    function preparePendingRoll() {
+      if (pendingPackRoll) return;
+      pendingPackRoll = simulateSinglePack(state.activePackType, state.totalOpened + 1);
+      const col = RARITY_COLORS[pendingPackRoll.bestRarity] || RARITY_COLORS.N;
+      glPack.leakColor = col.rgb;
+      document.getElementById("rarity-aura").style.background = `radial-gradient(circle, ${col.rgba} 0%, transparent 72%)`;
+    }
+
+    const zipTrack = document.getElementById("zip-track");
+    const zipKnob = document.getElementById("zip-knob");
+    const zipFill = document.getElementById("zip-fill");
+    const auraEl = document.getElementById("rarity-aura");
+    let zipDrag = false, zipStep = 0;
+
+    function setTearAmount(pct) {
+      const c = Math.max(0, Math.min(1, pct));
+      glPack.tear = c;
+      const maxX = Math.max(10, zipTrack.clientWidth - 42);
+      zipKnob.style.left = `${4 + c * maxX}px`;
+      zipFill.style.width = `${c * 100}%`;
+      auraEl.style.opacity = String(c > 0.05 ? Math.min(0.96, c * 1.15) : 0);
+      auraEl.style.transform = `translate(-50%, -20%) scale(${0.7 + c * 0.6})`;
+    }
+
+    function onZipMove(clientX) {
+      const rect = zipTrack.getBoundingClientRect();
+      const pct = (clientX - rect.left - 21) / Math.max(10, rect.width - 42);
+      setTearAmount(pct);
+      const step = Math.floor(glPack.tear * 12);
+      if (step > zipStep) { zipStep = step; playZipTick(glPack.tear); }
+      if (glPack.tear >= 0.86) { zipDrag = false; finishTear(1); }
+    }
+
+    zipTrack.addEventListener("pointerdown", (e) => {
+      if (glPack.opening || (state.packs[state.activePackType] || 0) <= 0) return;
+      zipDrag = true; zipStep = 0;
+      preparePendingRoll();
+      glPack.targetX = 0.03; glPack.targetY = -0.04;
+      onZipMove(e.clientX);
+    });
+    window.addEventListener("pointermove", (e) => { if (zipDrag) onZipMove(e.clientX); });
+    window.addEventListener("pointerup", () => {
+      if (!zipDrag) return;
+      zipDrag = false;
+      if (glPack.tear < 0.86 && !glPack.opening) setTearAmount(0);
+    });
+
+    const ED_RANK = { none: 0, foil: 1, holo: 2, poly: 3, neg: 4 };
+    function commitRollToState(roll) {
+      const t = I18N[state.lang];
+      state.packs[state.activePackType] -= 1;
+      state.totalOpened += 1;
+      state.emptyPacks += 1;
+      state.shards += 15;
+      state.luckNext = false;
+
+      if (roll.unlockKey === "redeem") state.unlocks.redeem = true;
+      else if (roll.unlockKey === "dex") { state.unlocks.dex = true; showToast(t.unlockToast(t.navDex)); }
+      else if (roll.unlockKey === "shop") { state.unlocks.shop = true; showToast(t.unlockToast(t.navShop)); }
+      else if (roll.unlockKey === "recycle") { state.unlocks.recycle = true; showToast(t.unlockToast(t.navRecycle)); }
+      else if (roll.unlockKey === "multi") { state.unlocks.multi = true; showToast(t.unlockToast(t.multiOpen)); }
+      else if (roll.unlockKey === "magnet") { state.luckNext = true; }
+
+      return roll.items.map(entry => {
+        const c = entry.card;
+        const isNew = !c.isUtility && !state.owned[c.id];
+        if (!c.isUtility) {
+          state.owned[c.id] = (state.owned[c.id] || 0) + 1;
+          if (!state.serials[c.id]) {
+            state.serials[c.id] = state.nextSerial++;
+          }
+          const prevEd = state.bestEditions[c.id] || "none";
+          if (ED_RANK[entry.edition] > ED_RANK[prevEd]) state.bestEditions[c.id] = entry.edition;
+        }
+        return { card: c, edition: entry.edition, isNew, flipped: false };
+      });
+    }
+
+    function finishTear(count) {
+      const avail = state.packs[state.activePackType] || 0;
+      const toOpen = Math.min(count, avail);
+      if (toOpen <= 0 || glPack.opening) return;
+
+      if (!pendingPackRoll) preparePendingRoll();
+      const bestRar = pendingPackRoll.bestRarity;
+      const col = RARITY_COLORS[bestRar] || RARITY_COLORS.N;
+
+      glPack.opening = true;
+      glPack.tear = 1.0;
+      playPackBurst(bestRar);
+
+      // Center burst coordinates
+      const rect = document.getElementById("gl-stage").getBoundingClientRect();
+      const bx = rect.left + rect.width / 2;
+      const by = rect.top + rect.height * 0.44;
+      spawnBurst(bx, by, col.hex, bestRar === "UR" || bestRar === "LR" ? 64 : 42, true);
+      flashScreen(col.rgba);
+      if (RARITY_RANK[bestRar] >= 4) triggerShake();
+
+      const start = performance.now();
+      function stepAnim(now) {
+        const p = Math.min(1, (now - start) / 400);
+        const ease = 1 - Math.pow(1 - p, 3);
+        glPack.fly = ease * 1.2;
+        glPack.glow = Math.sin(p * Math.PI);
+        glPack.scale = 1 + Math.sin(p * Math.PI) * 0.08;
+        glPack.alpha = p < 0.45 ? 1 : Math.max(0, 1 - (p - 0.45) / 0.55);
+        auraEl.style.opacity = String(glPack.alpha);
+
+        if (p < 1) requestAnimationFrame(stepAnim);
+        else {
+          let drawn = [];
+          for (let i = 0; i < toOpen; i++) {
+            const roll = (i === 0 && pendingPackRoll) ? pendingPackRoll : simulateSinglePack(state.activePackType, state.totalOpened + 1);
+            drawn = drawn.concat(commitRollToState(roll));
+          }
+          pendingPackRoll = null;
+          saveState();
+
+          boardItems = drawn;
+          document.getElementById("pack-idle").classList.add("hidden");
+          document.getElementById("pack-reveal").classList.remove("hidden");
+          renderHearthstoneBoard();
+
+          glPack.opening = false; glPack.fly = 0; glPack.glow = 0; glPack.scale = 1; glPack.alpha = 1;
+          setTearAmount(0);
+          syncUI();
+        }
+      }
+      requestAnimationFrame(stepAnim);
+    }
+
+    /* ============================================================
+       8. CARD RENDERER (Tiered Glowing Stats + Wax Seal + Edition)
+       ============================================================ */
+    function statTierClass(val) {
+      if (val >= 100) return "val-ex";
+      if (val >= 90) return "val-t3";
+      if (val >= 70) return "val-t2";
+      return "val-t1";
+    }
+
+    function buildStatCell(lbl, val, isYear = false) {
+      if (isYear) {
+        const cls = val <= 2000 ? "val-t3" : val >= 2024 ? "val-t2" : "val-t1";
+        return `<div class="wg-stat-cell"><span class="wg-stat-lbl">${lbl}</span><span class="wg-stat-val ${cls}">${val}</span></div>`;
+      }
+      const cls = statTierClass(val);
+      const ex = val >= 100 ? `<span class="ex-sup">EX</span>` : "";
+      return `<div class="wg-stat-cell"><span class="wg-stat-lbl">${lbl}</span><span class="wg-stat-val ${cls}">${val}${ex}</span></div>`;
+    }
+
+    function buildWGCardInner(card, edition = "none", isNew = false) {
+      const t = I18N[state.lang];
+      const sl = t.statLabels;
+      const showStar = ["R","SR","SSR","UR","LR","ITEM"].includes(card.rarity);
+      const sealKey = getPrimarySeal(card);
+      const sealHTML = sealKey
+        ? `<div class="wax-seal seal-${sealKey}" title="${t.seals[sealKey][1]}">${t.seals[sealKey][0]}</div>`
+        : "";
+      const edLabels = { foil: "FOIL", holo: "HOLO", poly: "POLY", neg: "NEG" };
+      const edChip = edition && edition !== "none" ? `<span class="ed-chip">${edLabels[edition]}</span>` : "";
+
+      const mediaHTML = card.img
+        ? `<img src="${card.img}" alt="${card.name[state.lang]}" class="${card.contain ? "contain-fit" : ""}" />`
+        : `<div class="wg-wm">${card.watermark || "M"}</div><div class="wg-wm-t">${card.name[state.lang]}</div>`;
+
+      let footerHTML = "";
+      if (card.isUtility) {
+        footerHTML = card.code
+          ? `<div class="wg-code-bar">${card.code}</div>`
+          : `<div class="wg-code-bar" style="font-size:11px;">SYSTEM UNLOCK</div>`;
+      } else {
+        footerHTML = `
+          <div class="wg-stats">
+            ${buildStatCell(sl[card.popSide], card.popVal)}
+            ${buildStatCell(sl.era, card.year, true)}
+            ${buildStatCell(sl[card.decSide], card.decVal)}
+            ${buildStatCell(sl[card.rmxSide], card.rmxVal)}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="wg-card r-${card.rarity} ${edition !== "none" ? "ed-" + edition : ""}">
+          ${showStar ? `<span class="wg-star">★</span>` : ""}
+          ${edChip}
+          ${sealHTML}
+          <div class="wg-ed-layer"></div>
+          <div class="wg-inner">
+            <div class="wg-head">
+              <span class="wg-rar">${card.rarity}</span>
+              <span class="wg-title">${card.name[state.lang]}</span>
+              ${isNew ? `<span class="wg-new">NEW</span>` : ""}
+            </div>
+            <div class="wg-media">${mediaHTML}</div>
+            <div class="wg-body">
+              <div class="wg-desc">${card.desc[state.lang]}</div>
+              <div class="wg-flavor">${card.flavor[state.lang]}</div>
+            </div>
+            ${footerHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCardTilt(el) {
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        el.style.transform = `rotateX(${(0.5 - py) * 16}deg) rotateY(${(px - 0.5) * 16}deg)`;
+        el.style.setProperty("--mx", `${Math.round(px * 100)}%`);
+        el.style.setProperty("--my", `${Math.round(py * 100)}%`);
+        el.style.setProperty("--ang", `${Math.round(Math.atan2(py - 0.5, px - 0.5) * 180 / Math.PI + 180)}deg`);
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    function renderHearthstoneBoard() {
+      const spread = document.getElementById("hs-spread");
+      const n = boardItems.length;
+      const mid = (n - 1) / 2;
+
+      spread.innerHTML = boardItems.map((it, idx) => {
+        const col = RARITY_COLORS[it.card.rarity] || RARITY_COLORS.N;
+        const fanDeg = n <= 5 ? (idx - mid) * 3.5 : 0;
+        const fromX = -(idx - mid) * 90;
+        return `
+          <div class="flip-scene ${it.flipped ? "flipped" : ""}" data-idx="${idx}"
+               style="--glow-rgba:${col.rgba};--glow-solid:${col.hex};--fan-r:${fanDeg}deg;--from-x:${fromX}px;--from-y:80px;--from-r:${fanDeg * 2.5}deg;animation-delay:${idx * 75}ms;">
+            <div class="flip-inner">
+              <div class="card-face card-back">
+                <div class="back-emblem">M</div>
+                <div class="back-tap-hint">TAP TO REVEAL</div>
+              </div>
+              <div class="card-face card-front">
+                ${buildWGCardInner(it.card, it.edition, it.isNew)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      spread.querySelectorAll(".flip-scene").forEach(scene => {
+        const idx = Number(scene.getAttribute("data-idx"));
+        const it = boardItems[idx];
+
+        scene.addEventListener("pointerenter", (e) => {
+          if (e.pointerType !== "touch" && !it.flipped) {
+            playHoverHum(it.card.rarity);
+          }
+        });
+
+        scene.addEventListener("click", () => {
+          if (!it.flipped) {
+            flipSingleCard(scene, idx);
+          } else {
+            openInspect(it.card, it.edition);
+          }
+        });
+
+        const frontCard = scene.querySelector(".wg-card");
+        if (frontCard) bindCardTilt(frontCard);
+      });
+
+      updateBoardButtons();
+      if (state.fastReveal) {
+        const scenes = spread.querySelectorAll(".flip-scene");
+        scenes.forEach((sc, idx) => {
+          setTimeout(() => flipSingleCard(sc, idx), 60 + idx * 55);
+        });
+      }
+    }
+
+    function flipSingleCard(sceneEl, idx) {
+      const it = boardItems[idx];
+      if (!it || it.flipped) return;
+      it.flipped = true;
+      sceneEl.classList.add("flipped");
+      playCardFlip(it.card.rarity);
+
+      const col = RARITY_COLORS[it.card.rarity] || RARITY_COLORS.N;
+      const rect = sceneEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const rank = RARITY_RANK[it.card.rarity] || 1;
+      spawnBurst(cx, cy, col.hex, rank >= 5 ? 48 : rank >= 3 ? 24 : 12, rank >= 4);
+      if (rank >= 5) {
+        flashScreen(col.rgba);
+        triggerShake();
+      }
+      updateBoardButtons();
+    }
+
+    function updateBoardButtons() {
+      const t = I18N[state.lang];
+      const allFlipped = boardItems.every(x => x.flipped);
+      document.getElementById("hs-status").textContent = allFlipped ? t.hsDone : t.hsHint;
+      document.getElementById("btn-flip-all").classList.toggle("hidden", allFlipped);
+      document.getElementById("btn-back-packs").classList.toggle("hidden", !allFlipped);
+      const hasRedeem = allFlipped && boardItems.some(x => x.card.id === "u_redeem") && !state.redeemed;
+      document.getElementById("btn-quick-redeem").classList.toggle("hidden", !hasRedeem);
+    }
+
+    document.getElementById("btn-flip-all").addEventListener("click", () => {
+      const scenes = document.querySelectorAll("#hs-spread .flip-scene");
+      let delay = 0;
+      scenes.forEach((sc, idx) => {
+        if (!boardItems[idx].flipped) {
+          setTimeout(() => flipSingleCard(sc, idx), delay);
+          delay += 120;
+        }
+      });
+    });
+
+    let inspectedCard = null;
+    let inspectedEdition = "none";
+
+    function formatSerial(id) {
+      const num = state.serials[id] || 1;
+      return "ARCHIVE · NO. " + String(num).padStart(6, "0");
+    }
+
+    function cardTotalScore(c) {
+      return (c.popVal || 0) + (c.decVal || 0) + (c.rmxVal || 0) + (c.year <= 2000 ? 100 : Math.max(40, 2026 - c.year));
+    }
+
+    function openInspect(card, edition) {
+      inspectedCard = card;
+      inspectedEdition = edition || "none";
+      const t = I18N[state.lang];
+      const scene = document.getElementById("inspect-scene");
+      scene.classList.remove("show-back");
+
+      const slot = document.getElementById("inspect-card-slot");
+      slot.innerHTML = buildWGCardInner(card, inspectedEdition, false);
+      const cEl = slot.querySelector(".wg-card");
+      if (cEl) bindCardTilt(cEl);
+
+      const sealKey = getPrimarySeal(card);
+      const back = document.getElementById("inspect-card-back");
+      const serialStr = card.isUtility ? "SYSTEM · UTILITY" : formatSerial(card.id);
+      const traitTxt = card.trait ? card.trait[state.lang] : card.desc[state.lang];
+      const loreTxt = card.lore ? card.lore[state.lang] : card.flavor[state.lang];
+      const synTxt = card.synergy ? card.synergy[state.lang] : (state.lang === "zh" ? "系统核心组件" : "Core System Relic");
+      const appraisal = [
+        card.rarityReason ? card.rarityReason[state.lang] : "",
+        sealKey ? t.seals[sealKey][1] : "",
+        t.editions[inspectedEdition]
+      ].filter(Boolean).join(" · ");
+
+      back.innerHTML = `
+        <div>
+          <div class="back-top"><span>${serialStr}</span><span>${card.rarity} · ${card.year || "SYS"}</span></div>
+          <div class="back-title" style="margin-top:8px;">${card.name[state.lang]}</div>
+        </div>
+        <div class="back-block back-trait">
+          <div class="back-lbl">${t.backTraitLbl}</div>
+          <div class="back-txt">${traitTxt}</div>
+        </div>
+        <div class="back-block">
+          <div class="back-lbl">${t.backLoreLbl}</div>
+          <div class="back-txt">${loreTxt}</div>
+        </div>
+        <div class="back-block">
+          <div class="back-lbl">${t.backSynLbl}</div>
+          <div class="back-txt">${synTxt}</div>
+        </div>
+        <div class="back-foot">${appraisal}</div>
+      `;
+
+      updateInspectButtons();
+      document.getElementById("inspect-modal").classList.add("open");
+    }
+
+    function updateInspectButtons() {
+      const t = I18N[state.lang];
+      const isBack = document.getElementById("inspect-scene").classList.contains("show-back");
+      document.getElementById("btn-inspect-flip").textContent = isBack ? t.flipFront : t.flipBack;
+      const favBtn = document.getElementById("btn-inspect-fav");
+      if (inspectedCard && !inspectedCard.isUtility) {
+        favBtn.classList.remove("hidden");
+        favBtn.textContent = state.favorites[inspectedCard.id] ? t.favDone : t.favAdd;
+      } else {
+        favBtn.classList.add("hidden");
+      }
+      document.getElementById("btn-inspect-poster").textContent = t.sharePoster;
+    }
+
+    function toggleInspectFlip() {
+      const scene = document.getElementById("inspect-scene");
+      scene.classList.toggle("show-back");
+      haptic(10);
+      playCardFlip(inspectedCard ? inspectedCard.rarity : "N");
+      trackEvent("inspect_flip", { card: inspectedCard ? inspectedCard.id : "" });
+      updateInspectButtons();
+    }
+
+    function exportSharePoster() {
+      if (!inspectedCard) return;
+      const c = inspectedCard;
+      const ed = inspectedEdition || "none";
+      const t = I18N[state.lang];
+      const col = RARITY_COLORS[c.rarity] || RARITY_COLORS.N;
+
+      const cv = document.createElement("canvas");
+      cv.width = 760; cv.height = 1080;
+      const ctx = cv.getContext("2d");
+
+      // Obsidian background
+      const bg = ctx.createLinearGradient(0, 0, 760, 1080);
+      bg.addColorStop(0, "#1C1E2B"); bg.addColorStop(1, "#0B0C10");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 760, 1080);
+
+      // Outer metallic frame
+      ctx.strokeStyle = col.hex; ctx.lineWidth = 6;
+      ctx.strokeRect(32, 32, 696, 1016);
+      ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(46, 46, 668, 988);
+
+      // Header
+      ctx.fillStyle = col.hex; ctx.font = "800 26px Georgia, serif";
+      ctx.fillText(`${c.rarity}  ·  ${c.isUtility ? "SYSTEM" : formatSerial(c.id)}`, 68, 98);
+      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 40px Georgia, serif";
+      ctx.fillText(c.name[state.lang], 68, 152);
+
+      // Artwork frame
+      ctx.fillStyle = "#11131A";
+      ctx.fillRect(68, 182, 624, 410);
+      const domImg = document.querySelector("#inspect-card-slot img");
+      if (domImg && domImg.complete && domImg.naturalWidth > 0) {
+        const iw = domImg.naturalWidth, ih = domImg.naturalHeight;
+        const scale = c.contain ? Math.min(600 / iw, 386 / ih) : Math.max(624 / iw, 410 / ih);
+        const dw = iw * scale, dh = ih * scale;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(68, 182, 624, 410); ctx.clip();
+        if (c.contain) { ctx.fillStyle = "#F5F4EE"; ctx.fillRect(68, 182, 624, 410); }
+        ctx.drawImage(domImg, 68 + (624 - dw) / 2, 182 + (410 - dh) / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "rgba(245,197,66,0.18)";
+        ctx.font = "800 120px Georgia, serif"; ctx.textAlign = "center";
+        ctx.fillText(c.watermark || "M", 380, 420);
+        ctx.textAlign = "left";
+      }
+
+      // Quote & Passive Trait
+      function wrapText(text, x, y, maxW, lineH, maxLines) {
+        const chars = text.split("");
+        let line = "", lines = [];
+        for (let i = 0; i < chars.length; i++) {
+          const test = line + chars[i];
+          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = chars[i]; }
+          else line = test;
+        }
+        if (line) lines.push(line);
+        lines.slice(0, maxLines).forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineH));
+      }
+
+      ctx.fillStyle = "#F5C542"; ctx.font = "700 20px monospace";
+      ctx.fillText(t.backTraitLbl, 68, 642);
+      ctx.fillStyle = "#F5F3EC"; ctx.font = "600 23px sans-serif";
+      wrapText(c.trait ? c.trait[state.lang] : c.desc[state.lang], 68, 678, 624, 34, 3);
+
+      ctx.fillStyle = "#C4B5FD"; ctx.font = "italic 21px Georgia, serif";
+      wrapText(c.flavor[state.lang], 68, 800, 624, 30, 2);
+
+      // 4 Stat boxes
+      if (!c.isUtility) {
+        const sl = t.statLabels;
+        const stats = [
+          [sl[c.popSide], String(c.popVal) + (c.popVal >= 100 ? " EX" : "")],
+          [sl.era, String(c.year)],
+          [sl[c.decSide], String(c.decVal) + (c.decVal >= 100 ? " EX" : "")],
+          [sl[c.rmxSide], String(c.rmxVal) + (c.rmxVal >= 100 ? " EX" : "")]
+        ];
+        stats.forEach((st, i) => {
+          const bx = 68 + i * 158;
+          ctx.fillStyle = "rgba(255,255,255,0.06)";
+          ctx.fillRect(bx, 876, 146, 86);
+          ctx.fillStyle = "#9A968C"; ctx.font = "700 16px monospace";
+          ctx.fillText(st[0], bx + 14, 904);
+          ctx.fillStyle = st[1].includes("EX") ? "#F472B6" : "#FDE047";
+          ctx.font = "900 28px Georgia, serif";
+          ctx.fillText(st[1], bx + 14, 944);
+        });
+      }
+
+      // Footer
+      ctx.fillStyle = "#9A968C"; ctx.font = "700 18px monospace";
+      ctx.fillText(`MEMEGACHA  ·  ${t.editions[ed]}`, 68, 1012);
+
+      const link = document.createElement("a");
+      link.download = `memegacha-${c.id}.png`;
+      link.href = cv.toDataURL("image/png");
+      link.click();
+      trackEvent("poster_export", { card: c.id, rarity: c.rarity });
+      showToast(t.posterSaved);
+    }
+
+    /* ============================================================
+       9. DAILY CHECK-IN, TROPHIES & SUB-VIEWS
+       ============================================================ */
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    const DAILY_REWARDS = [
+      { day: 1, zh: "基础包 ×3", en: "3× Basic", grant: () => { state.packs.basic += 3; } },
+      { day: 2, zh: "基础包 ×3", en: "3× Basic", grant: () => { state.packs.basic += 3; } },
+      { day: 3, zh: "基础×3 + 文化×1", en: "3× Basic + 1× Cult", grant: () => { state.packs.basic += 3; state.packs[state.lang === "zh" ? "zh" : "en"] += 1; } },
+      { day: 4, zh: "基础包 ×4", en: "4× Basic", grant: () => { state.packs.basic += 4; } },
+      { day: 5, zh: "基础包 ×4", en: "4× Basic", grant: () => { state.packs.basic += 4; } },
+      { day: 6, zh: "基础×4 + 碎片40", en: "4× Basic + 40 Shards", grant: () => { state.packs.basic += 4; state.shards += 40; } },
+      { day: 7, zh: "基础×5 + 双文化包", en: "5× Basic + 2× Cult", grant: () => { state.packs.basic += 5; state.packs.zh += 1; state.packs.en += 1; } }
+    ];
+
+    function canClaimDaily() { return state.dailyLastDate !== getTodayStr(); }
+
+    function renderDailyModal() {
+      const t = I18N[state.lang];
+      const claimedToday = !canClaimDaily();
+      const cycleIdx = claimedToday ? ((Math.max(1, state.dailyStreak) - 1) % 7) : (state.dailyStreak % 7);
+      document.getElementById("daily-title").textContent = t.dailyTitle;
+      document.getElementById("daily-desc").textContent = t.dailyDesc(state.dailyStreak);
+      document.getElementById("daily-grid").innerHTML = DAILY_REWARDS.map((r, i) => {
+        const isDone = claimedToday ? i <= cycleIdx : i < cycleIdx;
+        const isToday = !claimedToday && i === cycleIdx;
+        return `<div class="daily-day ${isDone ? "claimed" : ""} ${isToday ? "today" : ""}">
+          <strong>DAY ${r.day}</strong>
+          <span>${state.lang === "zh" ? r.zh : r.en}</span>
+        </div>`;
+      }).join("");
+      const btn = document.getElementById("btn-daily-claim");
+      btn.textContent = claimedToday ? t.dailyClaimed : t.dailyClaim;
+      btn.disabled = claimedToday;
+    }
+
+    const TROPHIES = [
+      { id: "first_rip", zh: ["初次撕包", "撕开第 1 个卡包"], en: ["First Rip", "Open your first pack"], rewardZh: "基础包 +1", rewardEn: "+1 Basic Pack", check: () => state.totalOpened >= 1, grant: () => { state.packs.basic += 1; } },
+      { id: "rip_10", zh: ["拆包上头", "累计撕开 10 个卡包"], en: ["Pack Addict", "Open 10 packs total"], rewardZh: "基础包 +2", rewardEn: "+2 Basic Packs", check: () => state.totalOpened >= 10, grant: () => { state.packs.basic += 2; } },
+      { id: "first_ex", zh: ["破格传说", "收集任意 1 张 100+ EX 破格卡"], en: ["EX Breaker", "Collect any 100+ EX stat card"], rewardZh: "碎片 +60", rewardEn: "+60 Shards", check: () => CARDS.some(c => state.owned[c.id] && (c.popVal >= 100 || c.decVal >= 100 || c.rmxVal >= 100)), grant: () => { state.shards += 60; } },
+      { id: "first_ur", zh: ["金光乍现", "抽到任意 UR 或 LR 卡"], en: ["Gold Rush", "Pull any UR or LR card"], rewardZh: "基础包 +2", rewardEn: "+2 Basic Packs", check: () => CARDS.some(c => state.owned[c.id] && (c.rarity === "UR" || c.rarity === "LR")), grant: () => { state.packs.basic += 2; } },
+      { id: "coating_rare", zh: ["镀膜收藏家", "获得全息/多色/反色镀膜卡"], en: ["Foil Hunter", "Own a Holo, Polychrome, or Negative card"], rewardZh: "碎片 +80", rewardEn: "+80 Shards", check: () => Object.values(state.bestEditions).some(e => ["holo","poly","neg"].includes(e)), grant: () => { state.shards += 80; } },
+      { id: "seal_3", zh: ["蜡封大师", "集齐 3 种不同的 3D 蜡封"], en: ["Wax Master", "Collect 3 distinct 3D Wax Seals"], rewardZh: "基础包 +2", rewardEn: "+2 Basic Packs", check: () => new Set(CARDS.filter(c => state.owned[c.id]).map(c => getPrimarySeal(c)).filter(Boolean)).size >= 3, grant: () => { state.packs.basic += 2; } },
+      { id: "dex_5", zh: ["图鉴半壁", "收集 5 张不同的模因卡"], en: ["Halfway Archivist", "Collect 5 unique meme cards"], rewardZh: "碎片 +100", rewardEn: "+100 Shards", check: () => Object.keys(state.owned).length >= 5, grant: () => { state.shards += 100; } },
+      { id: "daily_3", zh: ["三日打卡", "累计签到 3 天"], en: ["3-Day Streak", "Check in for 3 days"], rewardZh: "文化包 +1", rewardEn: "+1 Cultural Pack", check: () => state.dailyStreak >= 3, grant: () => { state.packs[state.lang === "zh" ? "zh" : "en"] += 1; } }
+    ];
+
+    function hasClaimableTrophy() {
+      return TROPHIES.some(tr => tr.check() && !state.claimedTrophies[tr.id]);
+    }
+
+    function renderTrophiesModal() {
+      const t = I18N[state.lang];
+      const doneCnt = TROPHIES.filter(tr => state.claimedTrophies[tr.id]).length;
+      document.getElementById("trophies-title").textContent = t.trophiesTitle;
+      document.getElementById("trophies-progress").textContent = `${doneCnt} / ${TROPHIES.length}`;
+      const list = document.getElementById("trophy-list");
+      list.innerHTML = TROPHIES.map(tr => {
+        const unlocked = tr.check();
+        const claimed = !!state.claimedTrophies[tr.id];
+        const title = state.lang === "zh" ? tr.zh[0] : tr.en[0];
+        const desc = state.lang === "zh" ? tr.zh[1] : tr.en[1];
+        const rew = state.lang === "zh" ? tr.rewardZh : tr.rewardEn;
+        let btnHTML = `<span class="badge">${t.lockedTag}</span>`;
+        if (claimed) btnHTML = `<span class="badge" style="color:#4ADE80;border-color:rgba(74,222,128,0.4);">✓ ${t.claimedTag}</span>`;
+        else if (unlocked) btnHTML = `<button class="btn btn-gold claim-trophy-btn" data-tid="${tr.id}" style="padding:6px 12px;font-size:11.5px;">${t.claimReward} (${rew})</button>`;
+        return `<div class="trophy-item ${unlocked && !claimed ? "ready" : ""} ${claimed ? "done" : ""}">
+          <div class="trophy-info">
+            <span class="trophy-name">${unlocked ? "🏆" : "🔒"} ${title}</span>
+            <span class="trophy-desc">${desc} · ${rew}</span>
+          </div>
+          ${btnHTML}
+        </div>`;
+      }).join("");
+
+      list.querySelectorAll(".claim-trophy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-tid");
+          const tr = TROPHIES.find(x => x.id === tid);
+          if (!tr || state.claimedTrophies[tid] || !tr.check()) return;
+          state.claimedTrophies[tid] = true;
+          tr.grant();
+          saveState(); syncUI(); renderTrophiesModal();
+          trackEvent("trophy_claim", { trophy: tid });
+          showToast(`🏆 ${state.lang === "zh" ? tr.zh[0] + " · " + tr.rewardZh : tr.en[0] + " · " + tr.rewardEn}`);
+        });
+      });
+    }
+
+    function renderDex() {
+      const t = I18N[state.lang];
+      const allOwned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
+      document.getElementById("dex-stats").textContent = `${allOwned.length} / ${CARDS.length}`;
+
+      const filters = [
+        ["all", t.filterAll], ["fav", t.filterFav],
+        ["N", "N"], ["R", "R"], ["SR", "SR"], ["SSR", "SSR"], ["UR", "UR"], ["LR", "LR"]
+      ];
+      const fBox = document.getElementById("dex-filters");
+      fBox.innerHTML = filters.map(([k, lbl]) =>
+        `<button class="filter-pill ${state.dexFilter === k ? "active" : ""}" data-df="${k}">${lbl}</button>`
+      ).join("");
+      fBox.querySelectorAll("[data-df]").forEach(b => b.addEventListener("click", () => {
+        state.dexFilter = b.getAttribute("data-df");
+        trackEvent("dex_filter", { filter: state.dexFilter });
+        renderDex();
+      }));
+
+      const sortEl = document.getElementById("dex-sort");
+      sortEl.options[0].textContent = t.sortDefault;
+      sortEl.options[1].textContent = t.sortScore;
+      sortEl.options[2].textContent = t.sortYear;
+      sortEl.value = state.dexSort;
+
+      let list = allOwned.slice();
+      if (state.dexFilter === "fav") list = list.filter(c => state.favorites[c.id]);
+      else if (state.dexFilter !== "all") list = list.filter(c => c.rarity === state.dexFilter);
+
+      if (state.dexSort === "score") list.sort((a, b) => cardTotalScore(b) - cardTotalScore(a));
+      else if (state.dexSort === "year") list.sort((a, b) => a.year - b.year);
+
+      const grid = document.getElementById("dex-grid");
+      grid.innerHTML = list.map(c => `
+        <div class="dex-slot" data-cid="${c.id}">
+          ${state.favorites[c.id] ? `<span class="dex-fav-mark">★</span>` : ""}
+          ${buildWGCardInner(c, state.bestEditions[c.id] || "none", false)}
+        </div>
+      `).join("");
+      grid.querySelectorAll(".dex-slot").forEach(slot => {
+        const cid = slot.getAttribute("data-cid");
+        const c = CARDS.find(x => x.id === cid);
+        const cardEl = slot.querySelector(".wg-card");
+        if (cardEl) bindCardTilt(cardEl);
+        slot.addEventListener("click", () => { if (c) openInspect(c, state.bestEditions[c.id] || "none"); });
+      });
+    }
+
+    function renderShop() {
+      const t = I18N[state.lang];
+      document.getElementById("shop-coin").textContent = t.coins(state.shards);
+      const catalog = [
+        { type: "basic", cost: 30, rec: null },
+        { type: "zh", cost: 40, rec: "zh" },
+        { type: "en", cost: 40, rec: "en" }
+      ];
+      catalog.sort((a, b) => (b.rec === state.lang ? 1 : 0) - (a.rec === state.lang ? 1 : 0));
+
+      const grid = document.getElementById("shop-grid");
+      grid.innerHTML = catalog.map(it => `
+        <div class="dark-box">
+          ${it.rec === state.lang ? `<span class="rec-pill">★ ${t.recommended}</span>` : ""}
+          <div>
+            <h3 style="font-family:var(--font-serif);font-size:17px;margin-bottom:6px;">${t.packNames[it.type]}</h3>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">${t.packDescs[it.type]}</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);">${t.packsLeft(state.packs[it.type] || 0)}</span>
+            <button class="btn btn-white buy-btn" data-type="${it.type}" data-cost="${it.cost}" style="padding:7px 14px;font-size:12px;">${t.buyPack(it.cost)}</button>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".buy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tp = btn.getAttribute("data-type"), cost = Number(btn.getAttribute("data-cost"));
+          if (state.shards < cost) { showToast(t.noCoins); return; }
+          state.shards -= cost;
+          state.packs[tp] = (state.packs[tp] || 0) + 1;
+          state.activePackType = tp;
+          saveState(); refreshPackTex(); renderShop(); syncUI();
+          showToast(t.bought(t.packNames[tp]));
+        });
+      });
+    }
+
+    function renderRecycle() {
+      const t = I18N[state.lang];
+      const canMake = Math.floor(state.emptyPacks / 10);
+      document.getElementById("recycle-box").innerHTML = `
+        <p style="font-size:14px;line-height:1.65;">${t.recycleDesc(state.emptyPacks, canMake)}</p>
+        <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:${Math.min(100, (state.emptyPacks % 10) * 10)}%;background:var(--gold);transition:width 0.3s ease;"></div>
+        </div>
+        <div>
+          <button class="btn btn-white" id="btn-do-recycle" ${canMake <= 0 ? "disabled" : ""}>
+            ${canMake > 0 ? t.recycleBtn(canMake) : t.recycleNone}
+          </button>
+        </div>
+      `;
+      const b = document.getElementById("btn-do-recycle");
+      if (b && canMake > 0) {
+        b.addEventListener("click", () => {
+          state.emptyPacks -= canMake * 10;
+          state.packs.basic += canMake;
+          state.activePackType = "basic";
+          saveState(); refreshPackTex(); renderRecycle(); syncUI();
+          showToast(t.recycleDone(canMake));
+        });
+      }
+    }
+
+    function switchView(v) {
+      currentView = v;
+      ["pack","dex","shop","recycle"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v));
+      document.querySelectorAll("#top-nav [data-view]").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === v));
+      if (v === "dex") renderDex();
+      if (v === "shop") renderShop();
+      if (v === "recycle") renderRecycle();
+    }
+
+    function syncUI() {
+      const t = I18N[state.lang];
+      document.getElementById("nav-pack").textContent = t.navPack;
+      document.getElementById("nav-dex").textContent = t.navDex;
+      document.getElementById("nav-shop").textContent = t.navShop;
+      document.getElementById("nav-recycle").textContent = t.navRecycle;
+      document.getElementById("nav-daily").textContent = t.navDaily;
+      document.getElementById("nav-trophies").textContent = t.navTrophies;
+      document.getElementById("nav-daily").classList.toggle("tab-alert", canClaimDaily());
+      document.getElementById("nav-trophies").classList.toggle("tab-alert", hasClaimableTrophy());
+      document.getElementById("nav-redeem").textContent = t.navRedeem;
+      document.getElementById("btn-sound").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("guide-en").classList.toggle("hidden", state.lang === "zh");
+      document.getElementById("guide-zh").classList.toggle("hidden", state.lang !== "zh");
+      document.getElementById("global-counter-lbl").textContent = t.globalCounterLbl;
+      const ft = document.getElementById("btn-fast-toggle");
+      ft.textContent = state.fastReveal ? t.fastOn : t.fastOff;
+      ft.classList.toggle("fast-on", state.fastReveal);
+
+      document.getElementById("nav-dex").classList.toggle("hidden", !state.unlocks.dex);
+      document.getElementById("nav-shop").classList.toggle("hidden", !state.unlocks.shop);
+      document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
+      document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem || state.redeemed);
+
+      if ((state.packs[state.activePackType] || 0) <= 0) {
+        const alt = ["basic","zh","en"].find(k => (state.packs[k] || 0) > 0);
+        if (alt) { state.activePackType = alt; refreshPackTex(); }
+      }
+
+      const cnt = state.packs[state.activePackType] || 0;
+      document.getElementById("pack-name-label").textContent = t.packNames[state.activePackType];
+      document.getElementById("pack-count-badge").textContent = cnt > 0 ? t.packsLeft(cnt) : t.noPacks;
+      document.getElementById("luck-badge").classList.toggle("hidden", !state.luckNext);
+      document.getElementById("zip-text").textContent = cnt > 0 ? t.zipText : t.noPacks;
+      document.getElementById("zip-track").style.opacity = cnt > 0 ? "1" : "0.4";
+      document.getElementById("pack-hint").textContent = t.packHint;
+      document.getElementById("btn-flip-all").textContent = t.flipAll;
+      document.getElementById("btn-back-packs").textContent = t.backPacks;
+      document.getElementById("btn-quick-redeem").textContent = t.quickRedeem;
+      document.getElementById("btn-multi-open").textContent = t.multiOpen;
+      document.getElementById("btn-go-recycle").textContent = t.goRecycle;
+      document.getElementById("inspect-close").textContent = t.closeInspect;
+
+      document.getElementById("btn-multi-open").classList.toggle("hidden", !(state.unlocks.multi && cnt >= 5));
+      document.getElementById("btn-go-recycle").classList.toggle("hidden", !(state.unlocks.recycle && cnt === 0 && state.emptyPacks >= 10));
+
+      const ownedTypes = ["basic","zh","en"].filter(k => (state.packs[k] || 0) > 0);
+      const sw = document.getElementById("pack-switcher");
+      if (ownedTypes.length > 1) {
+        sw.classList.remove("hidden");
+        sw.innerHTML = ownedTypes.map(k => `<button class="tab-btn ${k === state.activePackType ? "active" : ""}" data-sw="${k}">${t.packNames[k]} (${state.packs[k]})</button>`).join("");
+        sw.querySelectorAll("[data-sw]").forEach(b => b.addEventListener("click", () => {
+          state.activePackType = b.getAttribute("data-sw");
+          pendingPackRoll = null;
+          refreshPackTex(); syncUI();
+        }));
+      } else sw.classList.add("hidden");
+
+      document.getElementById("dex-title").textContent = t.dexTitle;
+      document.getElementById("shop-title").textContent = t.shopTitle;
+      document.getElementById("recycle-title").textContent = t.recycleTitle;
+      document.getElementById("recycle-ratio").textContent = t.recycleRatio;
+      document.getElementById("redeem-title").textContent = t.redeemTitle;
+      document.getElementById("redeem-desc").textContent = t.redeemDesc;
+      document.getElementById("btn-redeem-submit").textContent = t.redeemBtn;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    document.querySelectorAll("#top-nav [data-view]").forEach(b => b.addEventListener("click", () => switchView(b.getAttribute("data-view"))));
+    document.getElementById("btn-back-packs").addEventListener("click", () => {
+      document.getElementById("pack-reveal").classList.add("hidden");
+      document.getElementById("pack-idle").classList.remove("hidden");
+      syncUI();
+    });
+    document.getElementById("btn-multi-open").addEventListener("click", () => finishTear(5));
+    document.getElementById("btn-go-recycle").addEventListener("click", () => switchView("recycle"));
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      state.soundOn = !state.soundOn; saveState(); syncUI();
+    });
+    const openRedeem = () => {
+      document.getElementById("redeem-input").value = "PACK-10-FREE";
+      document.getElementById("redeem-modal").classList.add("open");
+    };
+    document.getElementById("nav-redeem").addEventListener("click", openRedeem);
+    document.getElementById("btn-quick-redeem").addEventListener("click", openRedeem);
+    document.getElementById("redeem-close").addEventListener("click", () => document.getElementById("redeem-modal").classList.remove("open"));
+    document.getElementById("btn-redeem-submit").addEventListener("click", () => {
+      const t = I18N[state.lang];
+      const code = document.getElementById("redeem-input").value.trim().toUpperCase();
+      if (state.redeemed) { showToast(t.redeemUsed); return; }
+      if (code === "PACK-10-FREE") {
+        state.redeemed = true; state.packs.basic += 10; saveState();
+        document.getElementById("redeem-modal").classList.remove("open");
+        document.getElementById("pack-reveal").classList.add("hidden");
+        document.getElementById("pack-idle").classList.remove("hidden");
+        syncUI(); showToast(t.redeemOk);
+      } else showToast(t.redeemBad);
+    });
+    document.getElementById("inspect-close").addEventListener("click", () => document.getElementById("inspect-modal").classList.remove("open"));
+    document.getElementById("inspect-modal").addEventListener("click", (e) => { if (e.target.id === "inspect-modal") e.target.classList.remove("open"); });
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      state.lang = state.lang === "zh" ? "en" : "zh";
+      saveState(); syncUI();
+      if (!document.getElementById("pack-reveal").classList.contains("hidden")) renderHearthstoneBoard();
+      if (currentView === "dex") renderDex();
+      if (currentView === "shop") renderShop();
+      if (currentView === "recycle") renderRecycle();
+    });
+
+    document.getElementById("btn-fast-toggle").addEventListener("click", () => {
+      state.fastReveal = !state.fastReveal;
+      saveState(); syncUI();
+    });
+    document.getElementById("dex-sort").addEventListener("change", (e) => {
+      state.dexSort = e.target.value;
+      renderDex();
+    });
+    document.getElementById("inspect-scene").addEventListener("click", toggleInspectFlip);
+    document.getElementById("btn-inspect-flip").addEventListener("click", toggleInspectFlip);
+    document.getElementById("btn-inspect-fav").addEventListener("click", () => {
+      if (!inspectedCard || inspectedCard.isUtility) return;
+      state.favorites[inspectedCard.id] = !state.favorites[inspectedCard.id];
+      saveState(); updateInspectButtons();
+      if (currentView === "dex") renderDex();
+    });
+    document.getElementById("btn-inspect-poster").addEventListener("click", exportSharePoster);
+
+    document.getElementById("nav-daily").addEventListener("click", () => {
+      renderDailyModal();
+      document.getElementById("daily-modal").classList.add("open");
+    });
+    document.getElementById("daily-close").addEventListener("click", () => document.getElementById("daily-modal").classList.remove("open"));
+    document.getElementById("daily-modal").addEventListener("click", (e) => { if (e.target.id === "daily-modal") e.target.classList.remove("open"); });
+    document.getElementById("btn-daily-claim").addEventListener("click", () => {
+      if (!canClaimDaily()) return;
+      const idx = state.dailyStreak % 7;
+      const rew = DAILY_REWARDS[idx];
+      rew.grant();
+      state.dailyLastDate = getTodayStr();
+      state.dailyStreak += 1;
+      saveState(); syncUI(); renderDailyModal();
+      trackEvent("daily_claim", { streak: state.dailyStreak });
+      showToast(I18N[state.lang].dailyToast(state.lang === "zh" ? rew.zh : rew.en));
+    });
+
+    document.getElementById("nav-trophies").addEventListener("click", () => {
+      renderTrophiesModal();
+      document.getElementById("trophies-modal").classList.add("open");
+    });
+    document.getElementById("trophies-close").addEventListener("click", () => document.getElementById("trophies-modal").classList.remove("open"));
+    document.getElementById("trophies-modal").addEventListener("click", (e) => { if (e.target.id === "trophies-modal") e.target.classList.remove("open"); });
+
+    /* ============================================================
+       10. CLOUDFLARE D1 GLOBAL STATS & PVUV CUSTOM EVENT HOOKS
+       ============================================================ */
+    function trackEvent(name, props = {}) {
+      try {
+        if (window.pvuv && typeof window.pvuv.track === "function") {
+          window.pvuv.track(name, props);
+        }
+      } catch (e) {}
+    }
+
+    async function fetchGlobalStats() {
+      try {
+        const res = await fetch("/api/stats", { method: "GET" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.packs_opened === "number" && data.packs_opened > 0) {
+          document.getElementById("global-packs-num").textContent = data.packs_opened.toLocaleString();
+        } else {
+          document.getElementById("global-packs-num").textContent = String(state.totalOpened);
+        }
+      } catch (e) {
+        document.getElementById("global-packs-num").textContent = String(state.totalOpened);
+      }
+    }
+
+    async function reportPackToD1(packsCount, items, redeemCode = null) {
+      trackEvent("pack_open_complete", { packs: packsCount, packType: state.activePackType });
+      try {
+        const cardsPayload = items.filter(x => !x.card.isUtility).map(x => ({ id: x.card.id, rarity: x.card.rarity }));
+        const exCount = items.filter(x => !x.card.isUtility && (x.card.popVal >= 100 || x.card.decVal >= 100 || x.card.rmxVal >= 100)).length;
+        const res = await fetch("/api/stats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ packs: packsCount, cards: cardsPayload, exCount, redeemCode })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.packs_opened === "number" && data.packs_opened > 0) {
+            document.getElementById("global-packs-num").textContent = data.packs_opened.toLocaleString();
+          }
+        }
+      } catch (e) {}
+    }
+
+    const _origFinishTear = finishTear;
+    finishTear = function(count) {
+      trackEvent("pack_tear_start", { count, packType: state.activePackType });
+      const prevTotal = state.totalOpened;
+      _origFinishTear(count);
+      setTimeout(() => {
+        if (state.totalOpened > prevTotal && boardItems.length) {
+          reportPackToD1(state.totalOpened - prevTotal, boardItems);
+        }
+      }, 480);
+    };
+
+    syncUI();
+    initWebGLPack();
+    fetchGlobalStats();
+  </script>
+</body>
+</html>

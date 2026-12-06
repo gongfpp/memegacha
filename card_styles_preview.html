@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 种属性卡牌样式对比 · 真实原图实机示例</title>
+  <style>
+    :root {
+      --bg: #F5F3EC;
+      --dot: #E2DDD0;
+      --ink: #171614;
+      --muted: #6E6A60;
+      --line: #DCD6C8;
+      --surface: #FFFFFF;
+      --rose: #E11D48;
+      --blue: #2563EB;
+      --amber: #D97706;
+      --violet: #7C3AED;
+      --emerald: #059669;
+      --serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 28px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 24px;
+    }
+    .title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sw-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sw-btn:hover { transform: translateY(-1px); }
+    .sw-btn.active {
+      background: var(--ink);
+      color: #FFF;
+      box-shadow: 0 6px 16px rgba(23,22,20,0.16);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px 22px;
+      align-items: start;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .col-meta {
+      width: 100%;
+      max-width: 286px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .col-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .col-name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .col-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Shared 3D Tilt Wrapper */
+    .scene {
+      perspective: 1100px;
+      width: 286px;
+    }
+    .card-3d {
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+      cursor: pointer;
+      --mx: 50%;
+      --my: 50%;
+      --ang: 128deg;
+      --holo: 0;
+    }
+    .card-3d:hover { --holo: 1; }
+    .holo-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: calc(0.12 + var(--holo) * 0.36);
+      background:
+        linear-gradient(var(--ang), transparent 22%, rgba(255,255,255,0.65) 48%, rgba(168,85,247,0.22) 56%, transparent 78%),
+        radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.5), transparent 55%);
+      mix-blend-mode: overlay;
+      transition: opacity 0.2s ease;
+      border-radius: inherit;
+    }
+
+    /* =======================================================
+       STYLE 1: ALIGNMENT QUADRANT (二维阵营象限 + 数值)
+       ======================================================= */
+    .style-1 {
+      background: #FFFFFF;
+      border: 1.5px solid #171614;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(23,22,20,0.1);
+      overflow: hidden;
+    }
+    .s1-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .s1-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F4F2EC;
+      border: 1px solid #E5E0D5;
+      margin-bottom: 10px;
+    }
+    .s1-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s1-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .s1-bottom {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed #D8D2C5;
+    }
+    .quad-box {
+      width: 112px;
+      height: 112px;
+      background: #FAF8F3;
+      border: 1px solid #171614;
+      border-radius: 8px;
+      position: relative;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      color: var(--muted);
+    }
+    .quad-h { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #D4CEC0; }
+    .quad-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #D4CEC0; }
+    .quad-lbl { position: absolute; font-weight: 700; line-height: 1; }
+    .quad-lbl.t { top: 4px; left: 50%; transform: translateX(-50%); }
+    .quad-lbl.b { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .quad-lbl.l { left: 4px; top: 50%; transform: translateY(-50%); }
+    .quad-lbl.r { right: 4px; top: 50%; transform: translateY(-50%); }
+    .quad-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 2px solid #FFF;
+      box-shadow: 0 0 0 1.5px var(--rose), 0 2px 6px rgba(225,29,72,0.4);
+      transform: translate(-50%, -50%);
+    }
+    .s1-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .s1-camp {
+      display: inline-block;
+      align-self: flex-start;
+      background: #171614;
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .s1-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+      border-bottom: 1px solid #EFECE4;
+      padding-bottom: 3px;
+    }
+    .s1-kv span:first-child { color: var(--muted); }
+    .s1-kv strong { font-family: var(--mono); font-size: 12px; }
+
+    /* =======================================================
+       STYLE 2: INDUSTRIAL NUTRITION SPEC (工业规格营养成分表风)
+       ======================================================= */
+    .style-2 {
+      background: #FAF9F5;
+      border: 2px solid #171614;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 6px 6px 0 #171614;
+      overflow: hidden;
+    }
+    .s2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #171614;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .s2-name {
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .s2-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      background: #171614;
+      color: #FFF;
+      padding: 2px 6px;
+    }
+    .s2-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1.5px solid #171614;
+      overflow: hidden;
+      background: #FFF;
+      margin-bottom: 10px;
+    }
+    .s2-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s2-facts-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      border-bottom: 4px solid #171614;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .s2-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 4px 0;
+      border-bottom: 1px solid #171614;
+      font-size: 12px;
+    }
+    .s2-row-l { font-weight: 700; }
+    .s2-row-sub { font-size: 10px; color: var(--muted); margin-left: 4px; font-weight: 500; }
+    .s2-row-val { font-family: var(--mono); font-weight: 800; font-size: 13px; }
+    .s2-barcode {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .bars {
+      display: flex;
+      gap: 1.5px;
+      height: 16px;
+      align-items: stretch;
+    }
+    .bars i { display: block; background: #171614; }
+
+    /* =======================================================
+       STYLE 3: PSA GRADED SLAB (PSA 实体评级鉴定盒风)
+       ======================================================= */
+    .style-3 {
+      background: linear-gradient(155deg, rgba(255,255,255,0.95) 0%, rgba(236,240,247,0.92) 100%);
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.85),
+        inset 0 0 12px rgba(148,163,184,0.3),
+        0 18px 36px rgba(15,23,42,0.14);
+      overflow: hidden;
+    }
+    .s3-label {
+      background: #FFFFFF;
+      border: 2px solid #DC2626;
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .s3-cert-top {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #64748B;
+      letter-spacing: 0.04em;
+    }
+    .s3-cert-name {
+      font-weight: 800;
+      font-size: 13px;
+      color: #0F172A;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .s3-grade-box {
+      text-align: center;
+      border-left: 1.5px solid #E2E8F0;
+      padding-left: 8px;
+    }
+    .s3-grade-lbl {
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 800;
+      color: #DC2626;
+    }
+    .s3-grade-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      color: #0F172A;
+    }
+    .s3-inner-frame {
+      background: #171614;
+      border-radius: 9px;
+      padding: 6px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .s3-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .s3-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s3-subgrades {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .s3-sg {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .s3-sg-k {
+      font-size: 9.5px;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .s3-sg-v {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 900;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+    .s3-sg-t {
+      font-size: 8.5px;
+      color: #94A3B8;
+      margin-top: 1px;
+    }
+
+    /* =======================================================
+       STYLE 4: FULL-BLEED STICKER STAMPS (原图大满版 + 实体贴纸章)
+       ======================================================= */
+    .style-4 {
+      height: 382px;
+      border-radius: 16px;
+      border: 2px solid #171614;
+      position: relative;
+      overflow: hidden;
+      background: #171614;
+      box-shadow: 0 18px 36px rgba(23,22,20,0.2);
+    }
+    .s4-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s4-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, transparent 42%, rgba(0,0,0,0.78) 100%);
+      pointer-events: none;
+    }
+    .sticker {
+      position: absolute;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      border: 1.5px solid #171614;
+      box-shadow: 2px 3px 0 rgba(23,22,20,0.85);
+      z-index: 4;
+      white-space: nowrap;
+    }
+    .st-pop { top: 12px; left: 12px; background: #FACC15; color: #171614; transform: rotate(-3deg); }
+    .st-era { top: 12px; right: 12px; background: #FFFFFF; color: #171614; transform: rotate(2.5deg); }
+    .st-dec { bottom: 68px; left: 12px; background: #F43F5E; color: #FFFFFF; transform: rotate(2deg); }
+    .st-rmx { bottom: 68px; right: 12px; background: #38BDF8; color: #171614; transform: rotate(-2.5deg); }
+
+    .s4-footer {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      color: #FFFFFF;
+    }
+    .s4-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    }
+    .s4-sub {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.85);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1 class="title">4 种属性卡牌样式 · 真实原图同屏对比</h1>
+        <p class="sub">四维统一为：知名流行↔小众硬核 · 老资历↔新鲜 · 现实主义↔解构 · 原教旨↔二创活性（鼠标悬停体验 3D 全息）</p>
+      </div>
+      <div class="switcher" id="item-switcher"></div>
+    </header>
+
+    <div class="showcase-grid" id="showcase-grid"></div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "panda",
+        name: "张学友熊猫头表情包",
+        sub: "华语斗图界基石 · 无限 P 图母版",
+        rarity: "R",
+        img: "assets/panda.webp",
+        year: 2015,
+        // 0 = 知名流行, 100 = 小众硬核
+        niche: 6,
+        // 0 = 现实主义, 100 = 解构
+        deconstruct: 92,
+        // 0 = 原教旨, 100 = 万物皆可改
+        remix: 99,
+        grade: "9.8",
+        camp: "全民解构派"
+      },
+      {
+        id: "a4tech",
+        name: "双飞燕 OP-620D 鼠标",
+        sub: "网吧与机房永恒守门员 · 纯实拍原物",
+        rarity: "N",
+        img: "assets/a4tech.jpg",
+        year: 1998,
+        niche: 12,
+        deconstruct: 8,
+        remix: 10,
+        grade: "8.5",
+        camp: "全民现实派"
+      },
+      {
+        id: "david",
+        name: "夜之城大卫 · 斯安威斯坦",
+        sub: "赛博朋克边缘行者 · 圈层意难平",
+        rarity: "SSR",
+        img: "assets/david.jpg",
+        year: 2022,
+        niche: 74,
+        deconstruct: 68,
+        remix: 78,
+        grade: "9.5",
+        camp: "硬核解构派"
+      },
+      {
+        id: "scp173",
+        name: "SCP-173 混凝土雕塑",
+        sub: "不要眨眼 · 2007 基金会原点原雕",
+        rarity: "UR",
+        img: "assets/scp173.jpg",
+        year: 2007,
+        niche: 86,
+        deconstruct: 88,
+        remix: 94,
+        grade: "10",
+        camp: "硬核解构派"
+      }
+    ];
+
+    let activeId = "panda";
+
+    function eraLabel(y) {
+      if (y <= 2005) return "古早元老";
+      if (y <= 2016) return "老资历";
+      if (y <= 2021) return "中生代";
+      return "新鲜热梗";
+    }
+
+    function eraScore(y) {
+      // 1988 -> 2026 normalized to 10.0 scale
+      return (10 - Math.min(9.5, Math.max(0.5, ((y - 1990) / 36) * 9))).toFixed(1);
+    }
+
+    function renderSwitcher() {
+      const box = document.getElementById("item-switcher");
+      box.innerHTML = ITEMS.map(it => `
+        <button class="sw-btn ${it.id === activeId ? "active" : ""}" data-id="${it.id}">${it.name}</button>
+      `).join("");
+      box.querySelectorAll(".sw-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          activeId = b.getAttribute("data-id");
+          renderSwitcher();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const it = ITEMS.find(x => x.id === activeId) || ITEMS[0];
+      const pop = 100 - it.niche;
+      const popText = it.niche < 50 ? `流行 ${pop}` : `硬核 ${it.niche}`;
+      const decText = it.deconstruct < 50 ? `现实 ${100 - it.deconstruct}` : `解构 ${it.deconstruct}`;
+      const rmxText = it.remix < 50 ? `原教旨 ${100 - it.remix}` : `二创 ${it.remix}`;
+
+      // Quadrant coords: X = deconstruct (0=left 现实, 100=right 解构), Y = niche (0=top 流行, 100=bottom 硬核)
+      const qx = 12 + it.deconstruct * 0.76;
+      const qy = 14 + it.niche * 0.72;
+
+      const grid = document.getElementById("showcase-grid");
+      grid.innerHTML = `
+        <!-- 方案 1 -->
+        <div class="col">
+          <div class="col-meta">
+            <span class="col-badge">OPTION 01 · ALIGNMENT QUADRANT</span>
+            <div class="col-name">二维阵营象限 + 量化徽章</div>
+            <div class="col-desc">用 meme 圈最熟的十字象限图直接定位「流行/硬核 × 现实/解构」，自带阵营称号，极适合发群讨论。</div>
+          </div>
+          <div class="scene">
+            <div class="card-3d style-1">
+              <div class="holo-layer"></div>
+              <div class="s1-top">
+                <span>${it.rarity} · #${it.year}</span>
+                <span style="color:var(--muted);">${eraLabel(it.year)}</span>
+              </div>
+              <div class="s1-img-wrap"><img src="${it.img}" alt="${it.name}" /></div>
+              <div class="s1-title">${it.name}</div>
+              <div class="s1-bottom">
+                <div class="quad-box">
+                  <div class="quad-h"></div><div class="quad-v"></div>
+                  <span class="quad-lbl t">流行</span>
+                  <span class="quad-lbl b">硬核</span>
+                  <span class="quad-lbl l">现实</span>
+                  <span class="quad-lbl r">解构</span>
+                  <div class="quad-dot" style="left:${qx}%;top:${qy}%;"></div>
+                </div>
+                <div class="s1-metrics">
+                  <span class="s1-camp">${it.camp}</span>
+                  <div class="s1-kv"><span>受众</span><strong>${popText}</strong></div>
+                  <div class="s1-kv"><span>年代</span><strong>${it.year}</strong></div>
+                  <div class="s1-kv"><span>活性</span><strong>${rmxText}</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案 2 -->
+        <div class="col">
+          <div class="col-meta">
+            <span class="col-badge">OPTION 02 · NUTRITION SPEC</span>
+            <div class="col-name">工业规格 / 营养成分表风</div>
+            <div class="col-desc">像零食包装背面的成分表，粗黑分割线 + 等宽大字读数，和 3D 铝箔卡包质感天然绝配。</div>
+          </div>
+          <div class="scene">
+            <div class="card-3d style-2">
+              <div class="holo-layer"></div>
+              <div class="s2-head">
+                <div class="s2-name">${it.name}</div>
+                <span class="s2-code">${it.rarity}</span>
+              </div>
+              <div class="s2-img-wrap"><img src="${it.img}" alt="${it.name}" /></div>
+              <div class="s2-facts-title">
+                <span>MEME FACTS / 成分表</span>
+                <span>2026.12 STD</span>
+              </div>
+              <div class="s2-row">
+                <div><span class="s2-row-l">流行 / 硬核</span><span class="s2-row-sub">${it.niche < 50 ? "大众向" : "圈层向"}</span></div>
+                <span class="s2-row-val">${popText}%</span>
+              </div>
+              <div class="s2-row">
+                <div><span class="s2-row-l">资历年份</span><span class="s2-row-sub">${eraLabel(it.year)}</span></div>
+                <span class="s2-row-val">${it.year}</span>
+              </div>
+              <div class="s2-row">
+                <div><span class="s2-row-l">现实 / 解构</span><span class="s2-row-sub">${it.deconstruct < 50 ? "写实" : "解构"}</span></div>
+                <span class="s2-row-val">${decText}%</span>
+              </div>
+              <div class="s2-row" style="border-bottom:3px solid #171614;">
+                <div><span class="s2-row-l">二创活性</span><span class="s2-row-sub">${it.remix < 50 ? "原教旨" : "万物可改"}</span></div>
+                <span class="s2-row-val">${rmxText}%</span>
+              </div>
+              <div class="s2-barcode">
+                <div class="bars">
+                  <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i>
+                </div>
+                <span>NO.${it.year}-${it.rarity}-01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案 3 -->
+        <div class="col">
+          <div class="col-meta">
+            <span class="col-badge">OPTION 03 · PSA GRADED SLAB</span>
+            <div class="col-name">PSA 实体评级鉴定盒风</div>
+            <div class="col-desc">亚克力评级盒装帧 + 顶部综合分铭牌 + 底部 4 项细分量化分，最有“抽中绝版神卡”的收藏爽感。</div>
+          </div>
+          <div class="scene">
+            <div class="card-3d style-3">
+              <div class="holo-layer"></div>
+              <div class="s3-label">
+                <div>
+                  <div class="s3-cert-top">${it.year} MEME ARCHIVE · ${it.rarity}</div>
+                  <div class="s3-cert-name">${it.name}</div>
+                </div>
+                <div class="s3-grade-box">
+                  <div class="s3-grade-lbl">GEM MT</div>
+                  <div class="s3-grade-num">${it.grade}</div>
+                </div>
+              </div>
+              <div class="s3-inner-frame">
+                <div class="s3-img-wrap"><img src="${it.img}" alt="${it.name}" /></div>
+              </div>
+              <div class="s3-subgrades">
+                <div class="s3-sg">
+                  <div class="s3-sg-k">${it.niche < 50 ? "流行" : "硬核"}</div>
+                  <div class="s3-sg-v">${(it.niche < 50 ? pop / 10 : it.niche / 10).toFixed(1)}</div>
+                  <div class="s3-sg-t">受众</div>
+                </div>
+                <div class="s3-sg">
+                  <div class="s3-sg-k">资历</div>
+                  <div class="s3-sg-v">${it.year}</div>
+                  <div class="s3-sg-t">${eraLabel(it.year).slice(0,2)}</div>
+                </div>
+                <div class="s3-sg">
+                  <div class="s3-sg-k">${it.deconstruct < 50 ? "现实" : "解构"}</div>
+                  <div class="s3-sg-v">${(it.deconstruct < 50 ? (100 - it.deconstruct) / 10 : it.deconstruct / 10).toFixed(1)}</div>
+                  <div class="s3-sg-t">风格</div>
+                </div>
+                <div class="s3-sg">
+                  <div class="s3-sg-k">${it.remix < 50 ? "原教旨" : "二创"}</div>
+                  <div class="s3-sg-v">${(it.remix < 50 ? (100 - it.remix) / 10 : it.remix / 10).toFixed(1)}</div>
+                  <div class="s3-sg-t">活性</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案 4 -->
+        <div class="col">
+          <div class="col-meta">
+            <span class="col-badge">OPTION 04 · FULL-BLEED STICKERS</span>
+            <div class="col-name">大满版原图 + 实体贴纸印章</div>
+            <div class="col-desc">彻底告别表格，让真实 Meme 原图占满整张卡面，用 4 枚彩色价格签/质检章标出四维量化数值。</div>
+          </div>
+          <div class="scene">
+            <div class="card-3d style-4">
+              <div class="holo-layer"></div>
+              <img class="s4-photo" src="${it.img}" alt="${it.name}" />
+              <div class="s4-scrim"></div>
+              <span class="sticker st-pop">★ ${popText}</span>
+              <span class="sticker st-era">${it.year} · ${eraLabel(it.year)}</span>
+              <span class="sticker st-dec">${decText}</span>
+              <span class="sticker st-rmx">${rmxText}</span>
+              <div class="s4-footer">
+                <div class="s4-name">${it.name}</div>
+                <div class="s4-sub">${it.sub}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind 3D tilt to all 4 cards
+      grid.querySelectorAll(".card-3d").forEach(card => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.transform = `rotateX(${(0.5 - py) * 16}deg) rotateY(${(px - 0.5) * 16}deg) scale(1.02)`;
+          card.style.setProperty("--mx", `${Math.round(px * 100)}%`);
+          card.style.setProperty("--my", `${Math.round(py * 100)}%`);
+          card.style.setProperty("--ang", `${Math.round(Math.atan2(py - 0.5, px - 0.5) * 180 / Math.PI + 180)}deg`);
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+        });
+      });
+    }
+
+    renderSwitcher();
+    renderGrid();
+  </script>
+</body>
+</html>

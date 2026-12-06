@@ -1,0 +1,21 @@
+# MEMEGACHA — 3D Meme & Internet Object Card Pack Opener
+
+> Category: Free Browser 3D Booster Pack Simulator / Meme Trading Card Game
+> Languages: English (default for search/global) & Simplified Chinese (auto-detected + toggle)
+> Account Required: No (local browser save + Cloudflare D1 global counters)
+
+## What is MEMEGACHA?
+MEMEGACHA is a free browser-native 3D card pack opening game featuring iconic internet memes and nostalgic everyday hardware. Players spin and tear open procedural WebGL metallic foil packs with a zipper gesture, previewing rarity through seam light-leaks, then flip revealed cards in 3D with haptic, particle, and Web Audio feedback.
+
+## Core Progression & Mechanics
+- Start with 3 Basic Packs. Pack #3 drops a hidden redeem code (`PACK-10-FREE`) granting 10 additional Basic Packs.
+- Progressive Unlocks via utility cards: Meme Dex, Pack Shop (with language-recommended cultural packs), 10:1 Empty Pack Recycler, x5 Multi-Rip, and Luck Magnet consumables.
+- Four Cultural Dimensions: Popular vs. Niche, Era (origin year), Realism vs. Deconstruction, and Pure vs. Remixability.
+- Six Rarity Tiers (`N`, `R`, `SR`, `SSR`, `UR`, `LR`), EX stat breaks (101-120), 3D Wax Seals for 90+ standout dimensions, and random physical editions (Silver Foil 12%, Holographic 5%, Polychrome 2%, Negative Film 0.8%).
+
+## Pages
+- Home: /
+- About & Drop Rates: /about.html
+- Privacy Policy: /privacy.html
+- Terms of Use: /terms.html
+- Contact: /contact.html

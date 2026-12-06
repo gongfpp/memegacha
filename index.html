@@ -1446,6 +1446,57 @@
       background: rgba(245,197,66,0.16);
       box-shadow: 0 0 16px rgba(245,197,66,0.25);
     }
+
+    /* v2.6 High-Craft Archival Plate for Cards Without Local Photos Yet */
+    .wg-plate {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      background: radial-gradient(circle at 50% 38%, rgba(245,197,66,0.16), rgba(15,17,23,0.96) 72%),
+                  repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 4px, transparent 4px 10px);
+    }
+    .wg-plate.pool-retro { background: radial-gradient(circle at 50% 38%, rgba(214,211,209,0.2), rgba(20,18,16,0.96) 72%); }
+    .wg-plate.pool-zh    { background: radial-gradient(circle at 50% 38%, rgba(251,191,36,0.22), rgba(22,16,12,0.96) 72%); }
+    .wg-plate.pool-en    { background: radial-gradient(circle at 50% 38%, rgba(96,165,250,0.22), rgba(14,18,28,0.96) 72%); }
+    .wg-plate::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(245,197,66,0.24);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .wg-plate-era {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: rgba(245,197,66,0.72);
+      text-transform: uppercase;
+    }
+    .wg-plate-wm {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.65);
+      line-height: 1.05;
+      text-align: center;
+    }
+    .wg-plate-sub {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.62);
+      text-align: center;
+      max-width: 90%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body>
@@ -1461,9 +1512,9 @@
       <button class="tab-btn hidden" data-view="dex" id="nav-dex">图鉴</button>
       <button class="tab-btn hidden" data-view="shop" id="nav-shop">商店</button>
       <button class="tab-btn hidden" data-view="recycle" id="nav-recycle">回收站</button>
-      <button class="tab-btn" data-view="tower" id="nav-tower">⚔️ 爬塔</button>
-      <button class="tab-btn" id="nav-daily">🎁 签到</button>
-      <button class="tab-btn" id="nav-trophies">🏆 成就</button>
+      <button class="tab-btn hidden" data-view="tower" id="nav-tower">🃏 救场擂台</button>
+      <button class="tab-btn hidden" id="nav-daily">🎁 签到</button>
+      <button class="tab-btn hidden" id="nav-trophies">🏆 成就</button>
       <button class="tab-btn tab-alert hidden" id="nav-redeem">🎁 兑换码</button>
       <button class="tab-btn" id="btn-sound" title="Sound">🔊</button>
       <button class="tab-btn" id="btn-lang">中文 / EN</button>
@@ -1471,7 +1522,7 @@
   </header>
 
   <!-- PERSONAL PROGRESS & RETENTION ANCHOR HUD -->
-  <div class="player-hud" id="player-hud">
+  <div class="player-hud hidden" id="player-hud">
     <button class="hud-pill" id="hud-packs" type="button">📦 <span id="hud-packs-txt">已拆 0 包</span></button>
     <button class="hud-pill" id="hud-dex" type="button">🃏 <span id="hud-dex-txt">图鉴 0/100</span> <span class="hud-bar"><span class="hud-bar-fill" id="hud-dex-fill" style="width:0%"></span></span></button>
     <button class="hud-pill" id="hud-luck" type="button">✨ <span id="hud-luck-txt">UR+ 0 · EX 0</span></button>
@@ -1505,7 +1556,7 @@
 
         <div class="btn-row">
           <button class="btn btn-ghost hidden" id="btn-multi-open">⚡ 一键连拆 ×5</button>
-          <button class="btn btn-ghost" id="btn-fast-toggle">⚡ 跳过翻牌: 关</button>
+          <button class="btn btn-ghost hidden" id="btn-fast-toggle">⚡ 跳过翻牌: 关</button>
           <button class="btn btn-white hidden" id="btn-go-recycle">♻️ 去回收空包</button>
         </div>
 
@@ -1842,7 +1893,7 @@
         buyPack: (c) => `Get (${c} Shards)`,
         unlockToast: (n) => `✨ Unlocked: ${n}`,
         redeemTitle: "Redeem Pack Code",
-        redeemDesc: "Enter a pack code (e.g. PACK-10-FREE) or a friend's Card Gift Code (GIFT-...)!",
+        redeemDesc: "Enter a pack code (e.g. PACK-10-FREE) or a friend's Card Gift Code (MG-XXXX-XXXX)!",
         giftBtn: "✉️ Gift Code",
         giftCopied: (code) => `Gift code copied: ${code} (friends paste in Redeem)`,
         giftReceived: (name) => `🎁 Received gifted card: ${name}!`,
@@ -1925,6 +1976,18 @@
         desc: { zh: "永久解锁「回收站」：每拆 10 个空铝箔包，按 10:1 比例免费合成 1 个新基础包。", en: "Unlocks the 10:1 Recycler: turn 10 empty foil packs into 1 new Basic Pack." },
         flavor: { zh: "“永动机的尽头，是十换一环保抽卡。”", en: "\"Sustainable gacha: ten empty wrappers forge a fresh pack.\"" }
       },
+      unlock_daily: {
+        id: "u_daily", isUtility: true, rarity: "ITEM", watermark: "DAILY",
+        name: { zh: "每日签到与成就册", en: "Daily & Trophies Pass" },
+        desc: { zh: "永久解锁「签到」与「成就」功能：每天领免费卡包，达成里程碑领丰厚奖励。", en: "Permanently unlocks Daily Check-in Gifts and Achievement Trophies." },
+        flavor: { zh: "“每天来撕三包，欧气自然来。”", en: "\"Three fresh packs a day keeps bad RNG away.\"" }
+      },
+      unlock_tower: {
+        id: "u_tower", isUtility: true, rarity: "ITEM", watermark: "CLASH",
+        name: { zh: "救场擂台入场券", en: "Crisis Clash Ticket" },
+        desc: { zh: "永久解锁「救场擂台」：用抽到的 3 张卡组小丑牌羁绊应对互联网危机，赢卡包和碎片！", en: "Permanently unlocks 3-Card Crisis Clash mode to battle with combo multipliers!" },
+        flavor: { zh: "“抽出来的梗图，终于能在危急时刻派上用场了。”", en: "\"Time to put your meme collection to the ultimate test.\"" }
+      },
       unlock_multi: {
         id: "u_multi", isUtility: true, rarity: "ITEM", watermark: "×5",
         name: { zh: "连拆加速器", en: "Multi-Rip Clip" },
@@ -1981,7 +2044,8 @@
         luckNext: false,
         redeemed: false,
         soundOn: true,
-        unlocks: { redeem: false, dex: false, shop: false, recycle: false, multi: false },
+        unlocks: { redeem: false, dex: false, shop: false, daily: false, recycle: false, tower: false, multi: false },
+        giftedCards: {},
         owned: {},
         bestEditions: {},
         favorites: {},
@@ -2003,7 +2067,16 @@
         const p = JSON.parse(raw);
         return Object.assign(initialState(), p, {
           packs: Object.assign({ basic: 3, retro: 0, zh: 0, en: 0 }, p.packs || {}),
-          unlocks: Object.assign({ redeem: false, dex: false, shop: false, recycle: false, multi: false }, p.unlocks || {}),
+          unlocks: Object.assign({
+            redeem: (p.totalOpened || 0) >= 3,
+            dex: (p.totalOpened || 0) >= 4,
+            shop: (p.totalOpened || 0) >= 5,
+            daily: (p.totalOpened || 0) >= 6,
+            recycle: (p.totalOpened || 0) >= 7,
+            tower: (p.totalOpened || 0) >= 8,
+            multi: (p.totalOpened || 0) >= 9
+          }, p.unlocks || {}),
+          giftedCards: p.giftedCards || {},
           favorites: p.favorites || {},
           serials: p.serials || {},
           claimedTrophies: p.claimedTrophies || {},
@@ -2551,7 +2624,9 @@
       if (simulatedOpenedNum === 3 && !state.unlocks.redeem) { items.push({ card: UTILITY_CARDS.redeem_code, edition: "none" }); unlockKey = "redeem"; }
       else if (simulatedOpenedNum === 4 && !state.unlocks.dex) { items.push({ card: UTILITY_CARDS.unlock_dex, edition: "none" }); unlockKey = "dex"; }
       else if (simulatedOpenedNum === 5 && !state.unlocks.shop) { items.push({ card: UTILITY_CARDS.unlock_shop, edition: "none" }); unlockKey = "shop"; }
+      else if (simulatedOpenedNum === 6 && !state.unlocks.daily) { items.push({ card: UTILITY_CARDS.unlock_daily, edition: "none" }); unlockKey = "daily"; }
       else if (simulatedOpenedNum === 7 && !state.unlocks.recycle) { items.push({ card: UTILITY_CARDS.unlock_recycle, edition: "none" }); unlockKey = "recycle"; }
+      else if (simulatedOpenedNum === 8 && !state.unlocks.tower) { items.push({ card: UTILITY_CARDS.unlock_tower, edition: "none" }); unlockKey = "tower"; }
       else if (simulatedOpenedNum === 9 && !state.unlocks.multi) { items.push({ card: UTILITY_CARDS.unlock_multi, edition: "none" }); unlockKey = "multi"; }
       else if (simulatedOpenedNum > 3 && Math.random() < 0.22) { items.push({ card: UTILITY_CARDS.luck_magnet, edition: "none" }); unlockKey = "magnet"; }
       else { items.push({ card: rollCardFromPool(packType), edition: rollEdition(packType) }); }
@@ -2622,7 +2697,9 @@
       if (roll.unlockKey === "redeem") state.unlocks.redeem = true;
       else if (roll.unlockKey === "dex") { state.unlocks.dex = true; showToast(t.unlockToast(t.navDex)); }
       else if (roll.unlockKey === "shop") { state.unlocks.shop = true; showToast(t.unlockToast(t.navShop)); }
+      else if (roll.unlockKey === "daily") { state.unlocks.daily = true; showToast(t.unlockToast(t.navDaily + " & " + t.navTrophies)); }
       else if (roll.unlockKey === "recycle") { state.unlocks.recycle = true; showToast(t.unlockToast(t.navRecycle)); }
+      else if (roll.unlockKey === "tower") { state.unlocks.tower = true; showToast(t.unlockToast(t.navTower)); }
       else if (roll.unlockKey === "multi") { state.unlocks.multi = true; showToast(t.unlockToast(t.multiOpen)); }
       else if (roll.unlockKey === "magnet") { state.luckNext = true; }
 
@@ -2729,7 +2806,11 @@
 
       const mediaHTML = card.img
         ? `<img src="${card.img}" alt="${card.name[state.lang]}" class="${card.contain ? "contain-fit" : ""}" />`
-        : `<div class="wg-wm">${card.watermark || "M"}</div><div class="wg-wm-t">${card.name[state.lang]}</div>`;
+        : `<div class="wg-plate pool-${card.pool || "basic"}">
+             <span class="wg-plate-era">${card.isUtility ? "SYSTEM MODULE" : `${(card.pool || "basic").toUpperCase()} · ${card.year || ""}`}</span>
+             <div class="wg-plate-wm">${card.watermark || "M"}</div>
+             <div class="wg-plate-sub">${card.name[state.lang]}</div>
+           </div>`;
 
       let footerHTML = "";
       if (card.isUtility) {
@@ -3623,7 +3704,16 @@
 
       document.getElementById("nav-dex").classList.toggle("hidden", !state.unlocks.dex);
       document.getElementById("nav-shop").classList.toggle("hidden", !state.unlocks.shop);
+      document.getElementById("nav-daily").classList.toggle("hidden", !state.unlocks.daily);
+      document.getElementById("nav-trophies").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
+      document.getElementById("nav-tower").classList.toggle("hidden", !state.unlocks.tower);
+      document.getElementById("btn-fast-toggle").classList.toggle("hidden", !state.unlocks.multi);
+      document.getElementById("player-hud").classList.toggle("hidden", state.totalOpened < 1);
+      document.getElementById("hud-dex").classList.toggle("hidden", !state.unlocks.dex);
+      document.getElementById("hud-luck").classList.toggle("hidden", !state.unlocks.daily);
+      document.getElementById("hud-tower").classList.toggle("hidden", !state.unlocks.tower);
+      document.getElementById("hud-streak").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem);
       document.getElementById("nav-redeem").classList.toggle("tab-alert", state.unlocks.redeem && !state.redeemed);
 
@@ -3701,8 +3791,9 @@
     document.getElementById("nav-redeem").addEventListener("click", openRedeem);
     document.getElementById("btn-quick-redeem").addEventListener("click", openRedeem);
     document.getElementById("redeem-close").addEventListener("click", () => document.getElementById("redeem-modal").classList.remove("open"));
-    document.getElementById("btn-redeem-submit").addEventListener("click", () => {
+    document.getElementById("btn-redeem-submit").addEventListener("click", async () => {
       const t = I18N[state.lang];
+      const zh = state.lang === "zh";
       const code = document.getElementById("redeem-input").value.trim().toUpperCase();
       if (code === "PACK-10-FREE") {
         if (state.redeemed) { showToast(t.redeemUsed); return; }
@@ -3714,22 +3805,35 @@
         syncUI(); showToast(t.redeemOk);
         return;
       }
-      const gift = parseGiftCode(code);
-      if (gift) {
-        if (state.claimedGifts[gift.key]) { showToast(t.giftUsed); return; }
-        state.claimedGifts[gift.key] = true;
-        state.owned[gift.card.id] = (state.owned[gift.card.id] || 0) + 1;
-        if (!state.serials[gift.card.id]) state.serials[gift.card.id] = state.nextSerial++;
-        const prevEd = state.bestEditions[gift.card.id] || "none";
-        if (ED_RANK[gift.edition] > ED_RANK[prevEd]) state.bestEditions[gift.card.id] = gift.edition;
-        saveState(); syncUI();
-        document.getElementById("redeem-modal").classList.remove("open");
-        playCardFlip(gift.card.rarity);
-        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.4, "#FACC15", 42, true);
-        trackEvent("gift_code_redeem", { card: gift.card.id, edition: gift.edition });
-        showToast(t.giftReceived(gift.card.name[state.lang]));
-        openInspect(gift.card, gift.edition);
-        return;
+      if (/^MG-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+        try {
+          const res = await fetch("/api/gift", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code })
+          });
+          const data = await res.json();
+          if (res.status === 409) { showToast(zh ? "手慢啦！该送卡口令已被其他好友领走" : "Too late! This gift code was already claimed"); return; }
+          if (!res.ok || !data.ok) { showToast(t.redeemBad); return; }
+          const card = CARDS.find(c => c.id === data.cardId);
+          if (!card) { showToast(t.redeemBad); return; }
+          const ed = data.edition || "none";
+          state.owned[card.id] = (state.owned[card.id] || 0) + 1;
+          if (!state.serials[card.id]) state.serials[card.id] = state.nextSerial++;
+          const prevEd = state.bestEditions[card.id] || "none";
+          if (ED_RANK[ed] > ED_RANK[prevEd]) state.bestEditions[card.id] = ed;
+          saveState(); syncUI();
+          document.getElementById("redeem-modal").classList.remove("open");
+          playCardFlip(card.rarity);
+          spawnBurst(window.innerWidth / 2, window.innerHeight * 0.4, "#FACC15", 42, true);
+          trackEvent("gift_code_redeem", { card: card.id, edition: ed });
+          showToast(t.giftReceived(card.name[state.lang]));
+          openInspect(card, ed);
+          return;
+        } catch (e) {
+          showToast(zh ? "网络异常，无法验证一次性送卡码" : "Network error verifying gift code");
+          return;
+        }
       }
       showToast(t.redeemBad);
     });
@@ -3763,30 +3867,34 @@
       saveState(); updateInspectButtons();
       if (currentView === "dex") renderDex();
     });
-    function generateGiftCode(card, edition) {
-      const edCode = { none: "0", foil: "1", holo: "2", poly: "3", neg: "4" }[edition || "none"] || "0";
-      const salt = Math.random().toString(36).slice(2, 5).toUpperCase();
-      return `GIFT-${card.id.toUpperCase()}-${edCode}-${salt}`;
-    }
-
-    function parseGiftCode(raw) {
-      const m = raw.trim().toUpperCase().match(/^GIFT-([A-Z0-9_]+)-([0-4])-([A-Z0-9]{3})$/);
-      if (!m) return null;
-      const cid = m[1].toLowerCase();
-      const card = CARDS.find(c => c.id === cid);
-      if (!card) return null;
-      const edMap = ["none", "foil", "holo", "poly", "neg"];
-      return { card, edition: edMap[Number(m[2])] || "none", key: raw.trim().toUpperCase() };
-    }
-
-    document.getElementById("btn-inspect-gift").addEventListener("click", () => {
+    document.getElementById("btn-inspect-gift").addEventListener("click", async () => {
       if (!inspectedCard || inspectedCard.isUtility) return;
-      const code = generateGiftCode(inspectedCard, inspectedEdition);
-      trackEvent("gift_code_create", { card: inspectedCard.id, edition: inspectedEdition });
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
+      const zh = state.lang === "zh";
+      if (state.giftedCards[inspectedCard.id]) {
+        showToast(zh ? "这张卡已经赠送过 1 份副本给好友了（每张卡限赠 1 次）" : "You already gifted 1 copy of this card (limit 1 per card)");
+        return;
       }
-      showToast(I18N[state.lang].giftCopied(code));
+      try {
+        const res = await fetch("/api/gift", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cardId: inspectedCard.id, edition: inspectedEdition || "none" })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !data.code) {
+          showToast(zh ? "当前为离线单机模式，一对一送卡仅在线上版可用" : "1-to-1 gifting requires online mode");
+          return;
+        }
+        state.giftedCards[inspectedCard.id] = data.code;
+        saveState();
+        trackEvent("gift_code_create", { card: inspectedCard.id, edition: inspectedEdition });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(data.code).catch(() => {});
+        }
+        showToast(zh ? `已生成一次性送卡码 ${data.code}（仅限 1 位好友领取，已复制）` : `One-time gift code ${data.code} copied (single claim only)!`);
+      } catch (e) {
+        showToast(zh ? "当前为离线单机模式，一对一送卡仅在线上版可用" : "1-to-1 gifting requires online mode");
+      }
     });
 
     document.getElementById("btn-inspect-poster").addEventListener("click", exportSharePoster);

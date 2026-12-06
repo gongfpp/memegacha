@@ -68,3 +68,13 @@
   - Total curated bilingual card pool reached **220 unique cards** (`retro: 50/50`, `zh: 54/50`, `en: 57/50`, `basic: 59/120`; `32 N / 66 R / 74 SR / 29 SSR / 16 UR / 3 LR`), verified via `node --check`.
 - **Next Iteration Plan (v2.6)**:
   - Fill the remaining **61 Basic Pack cards** to hit `120/120` (**281 total full-set milestone**) + launch **🔥 3-for-1 Duplicate Card Alchemy Furnace** (fuse 3 duplicate cards to upgrade rarity or reroll Foil/Holo/Polychrome/Negative coatings).
+
+## v2.6 — 2026-12-07 00:36 (True 1-to-1 D1 Gift Codes + Clean Progressive Unlocks + Archival Plates)
+- **Fixed Cheat-Code Vulnerability in Card Gifting (`functions/api/gift.js` + `index.html`)**:
+  - Replaced client-side `GIFT-...` codes with true **single-use 1-to-1 Cloudflare D1 gift tokens (`MG-XXXX-XXXX`)**: each player can gift at most 1 copy per card, and `PUT /api/gift` atomically marks `claimed = 1` in D1 so strictly ONE friend in the world can claim it.
+- **Restored Minimalist Pack #0 First Screen & Progressive Unlock Ladder**:
+  - Brand-new players now see ONLY `拆包 + 🔊 + 中文/EN`. Unlocks step in cleanly via utility cards: Pack #3 Redeem → #4 Dex → #5 Shop → #6 Daily & Trophies → #7 Recycler → #8 Crisis Clash → #9 Multi-Rip & Fast Flip (existing players auto-migrated by `totalOpened`).
+- **Upgraded Unphotographed Cards**:
+  - Replaced bare grey fallback boxes with pool-tinted archival collector plates (`.wg-plate`), ready for drop-in local photos in `assets/`.
+- **Next Iteration Plan (v2.7)**:
+  - Batch-fetch real photos into `assets/` + complete Basic Pack (`59 → 120/120`, hitting 281 total cards) + add 3-for-1 Duplicate Coating Reforge.

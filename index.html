@@ -1497,6 +1497,46 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* v2.7 Codex-Style 5-Hour & Weekly Quota Panel */
+    .quota-card {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quota-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .quota-timer {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .quota-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+    }
+    .quota-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F5C542, #4ADE80);
+      transition: width 0.3s ease;
+    }
+    .quota-bar-fill.weekly {
+      background: linear-gradient(90deg, #60A5FA, #C084FC);
+    }
   </style>
 </head>
 <body>
@@ -1735,15 +1775,39 @@
     </div>
   </div>
 
-  <!-- DAILY CHECK-IN MODAL -->
+  <!-- CODEX-STYLE 5-HOUR & WEEKLY QUOTA MODAL -->
   <div class="modal-bg" id="daily-modal">
     <div class="modal-box" style="max-width:460px;">
       <button class="modal-close" id="daily-close">✕</button>
-      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:6px;" id="daily-title">每日签到补给</h3>
-      <p style="font-size:12.5px;color:var(--muted);" id="daily-desc">每天登录免费领卡包，连签第 3 天与第 7 天额外赠送文化主题包！</p>
-      <div class="daily-grid" id="daily-grid"></div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="btn btn-gold" id="btn-daily-claim">🎁 领取今日补给</button>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:4px;" id="daily-title">卡包补给额度</h3>
+      <p style="font-size:12px;color:var(--muted);" id="daily-desc">无需担心断签——每 5 小时自动刷新基础包额度，每周一刷新主题包额度。</p>
+
+      <div class="quota-card">
+        <div class="quota-head">
+          <span id="q5-title">⏱️ 5 小时滚动额度</span>
+          <span class="badge" id="q5-badge">3 / 3</span>
+        </div>
+        <div class="quota-bar"><div class="quota-bar-fill" id="q5-fill" style="width:100%"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="quota-timer" id="q5-timer">已充满，随时可领</span>
+          <button class="btn btn-gold" id="btn-q5-claim" style="padding:7px 14px;font-size:12px;">领取 +3 基础包</button>
+        </div>
+      </div>
+
+      <div class="quota-card">
+        <div class="quota-head">
+          <span id="qw-title">📅 本周主题包额度</span>
+          <span class="badge" id="qw-badge">5 / 5</span>
+        </div>
+        <div class="quota-bar"><div class="quota-bar-fill weekly" id="qw-fill" style="width:100%"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="quota-timer" id="qw-timer">每周一 00:00 重置</span>
+          <div class="btn-row" style="gap:6px;" id="qw-actions">
+            <button class="btn btn-ghost qw-pick" data-qpack="retro" style="padding:6px 10px;font-size:11.5px;">+1 怀旧</button>
+            <button class="btn btn-ghost qw-pick" data-qpack="zh" style="padding:6px 10px;font-size:11.5px;">+1 中文</button>
+            <button class="btn btn-ghost qw-pick" data-qpack="en" style="padding:6px 10px;font-size:11.5px;">+1 欧美</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1770,7 +1834,7 @@
     const I18N = {
       zh: {
         navPack: "拆包", navDex: "图鉴", navShop: "商店", navRecycle: "回收站", navRedeem: "🎁 兑换码",
-        navDaily: "🎁 签到", navTrophies: "🏆 成就", navTower: "🃏 救场擂台",
+        navDaily: "⏱️ 额度", navTrophies: "🏆 成就", navTower: "🃏 救场擂台",
         towerTitle: "互联网危机救场 · 3卡羁绊构筑",
         towerBest: (n) => `最高第 ${n} 层`,
         towerEmpty: "先去拆开你的第 1 个卡包，拿到卡牌后再来挑战模因高塔！",
@@ -1852,7 +1916,7 @@
       },
       en: {
         navPack: "Packs", navDex: "Dex", navShop: "Shop", navRecycle: "Recycle", navRedeem: "🎁 Redeem",
-        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies", navTower: "🃏 Crisis Clash",
+        navDaily: "⏱️ Quota", navTrophies: "🏆 Trophies", navTower: "🃏 Crisis Clash",
         towerTitle: "Meme Crisis Clash · 3-Card Combo",
         towerBest: (n) => `Best Floor ${n}`,
         towerEmpty: "Tear open your first pack to recruit cards before climbing the Meme Tower!",
@@ -2053,6 +2117,11 @@
         nextSerial: 1,
         dailyLastDate: "",
         dailyStreak: 0,
+        q5ResetAt: 0,
+        q5Left: 3,
+        qwKey: "",
+        qwLeft: 5,
+        quotaClaims: 0,
         claimedTrophies: {},
         claimedGifts: {},
         fastReveal: false,
@@ -2626,7 +2695,6 @@
       else if (simulatedOpenedNum === 5 && !state.unlocks.shop) { items.push({ card: UTILITY_CARDS.unlock_shop, edition: "none" }); unlockKey = "shop"; }
       else if (simulatedOpenedNum === 6 && !state.unlocks.daily) { items.push({ card: UTILITY_CARDS.unlock_daily, edition: "none" }); unlockKey = "daily"; }
       else if (simulatedOpenedNum === 7 && !state.unlocks.recycle) { items.push({ card: UTILITY_CARDS.unlock_recycle, edition: "none" }); unlockKey = "recycle"; }
-      else if (simulatedOpenedNum === 8 && !state.unlocks.tower) { items.push({ card: UTILITY_CARDS.unlock_tower, edition: "none" }); unlockKey = "tower"; }
       else if (simulatedOpenedNum === 9 && !state.unlocks.multi) { items.push({ card: UTILITY_CARDS.unlock_multi, edition: "none" }); unlockKey = "multi"; }
       else if (simulatedOpenedNum > 3 && Math.random() < 0.22) { items.push({ card: UTILITY_CARDS.luck_magnet, edition: "none" }); unlockKey = "magnet"; }
       else { items.push({ card: rollCardFromPool(packType), edition: rollEdition(packType) }); }
@@ -3169,35 +3237,90 @@
       return formatLocalDate(d);
     }
 
-    const DAILY_REWARDS = [
-      { day: 1, zh: "基础包 ×3", en: "3× Basic", grant: () => { state.packs.basic += 3; } },
-      { day: 2, zh: "基础包 ×3", en: "3× Basic", grant: () => { state.packs.basic += 3; } },
-      { day: 3, zh: "基础×3 + 文化×1", en: "3× Basic + 1× Cult", grant: () => { state.packs.basic += 3; state.packs[state.lang === "zh" ? "zh" : "en"] += 1; } },
-      { day: 4, zh: "基础包 ×4", en: "4× Basic", grant: () => { state.packs.basic += 4; } },
-      { day: 5, zh: "基础包 ×4", en: "4× Basic", grant: () => { state.packs.basic += 4; } },
-      { day: 6, zh: "基础×4 + 碎片40", en: "4× Basic + 40 Shards", grant: () => { state.packs.basic += 4; state.shards += 40; } },
-      { day: 7, zh: "基础×5 + 双文化包", en: "5× Basic + 2× Cult", grant: () => { state.packs.basic += 5; state.packs.zh += 1; state.packs.en += 1; } }
-    ];
+    const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+    const Q5_MAX = 3;
+    const QW_MAX = 5;
 
-    function canClaimDaily() { return state.dailyLastDate !== getTodayStr(); }
+    function getWeekKey(now = new Date()) {
+      const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+    }
+
+    function refreshQuotas() {
+      const now = Date.now();
+      let changed = false;
+      if (!state.q5ResetAt || now >= state.q5ResetAt) {
+        if (state.q5Left !== Q5_MAX || state.q5ResetAt !== 0) {
+          state.q5Left = Q5_MAX;
+          state.q5ResetAt = 0;
+          changed = true;
+        }
+      }
+      const wk = getWeekKey();
+      if (state.qwKey !== wk) {
+        state.qwKey = wk;
+        state.qwLeft = QW_MAX;
+        changed = true;
+      }
+      if (changed) saveState();
+    }
+
+    function fmtCountdown(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function canClaimDaily() {
+      refreshQuotas();
+      return (state.q5Left || 0) > 0 || (state.qwLeft || 0) > 0;
+    }
 
     function renderDailyModal() {
-      const t = I18N[state.lang];
-      const claimedToday = !canClaimDaily();
-      const cycleIdx = claimedToday ? ((Math.max(1, state.dailyStreak) - 1) % 7) : (state.dailyStreak % 7);
-      document.getElementById("daily-title").textContent = t.dailyTitle;
-      document.getElementById("daily-desc").textContent = t.dailyDesc(state.dailyStreak);
-      document.getElementById("daily-grid").innerHTML = DAILY_REWARDS.map((r, i) => {
-        const isDone = claimedToday ? i <= cycleIdx : i < cycleIdx;
-        const isToday = !claimedToday && i === cycleIdx;
-        return `<div class="daily-day ${isDone ? "claimed" : ""} ${isToday ? "today" : ""}">
-          <strong>DAY ${r.day}</strong>
-          <span>${state.lang === "zh" ? r.zh : r.en}</span>
-        </div>`;
-      }).join("");
-      const btn = document.getElementById("btn-daily-claim");
-      btn.textContent = claimedToday ? t.dailyClaimed : t.dailyClaim;
-      btn.disabled = claimedToday;
+      refreshQuotas();
+      const zh = state.lang === "zh";
+      const q5 = state.q5Left || 0;
+      const qw = state.qwLeft || 0;
+
+      document.getElementById("daily-title").textContent = zh ? "卡包补给额度（5 小时 / 周）" : "Pack Recharge Quotas (5h / Weekly)";
+      document.getElementById("daily-desc").textContent = zh
+        ? "仿照 Codex 滚动额度——零断签焦虑：每 5 小时刷新 3 包基础包，每周一刷新 5 包自选文化主题包。"
+        : "Zero streak anxiety: 3 Basic Packs refresh every 5 hours, plus 5 Weekly Cultural Packs every Monday.";
+
+      document.getElementById("q5-title").textContent = zh ? "⏱️ 5 小时滚动额度" : "⏱️ 5-Hour Rolling Quota";
+      document.getElementById("q5-badge").textContent = `${q5} / ${Q5_MAX}`;
+      document.getElementById("q5-fill").style.width = `${Math.round((q5 / Q5_MAX) * 100)}%`;
+
+      const remMs = state.q5ResetAt ? Math.max(0, state.q5ResetAt - Date.now()) : 0;
+      document.getElementById("q5-timer").textContent = q5 > 0
+        ? (zh ? "额度已就绪，随时可领取" : "Ready to claim now")
+        : (zh ? `下次刷新倒计时：${fmtCountdown(remMs)}` : `Refreshes in ${fmtCountdown(remMs)}`);
+
+      const btn5 = document.getElementById("btn-q5-claim");
+      btn5.disabled = q5 <= 0;
+      btn5.textContent = q5 > 0
+        ? (zh ? `领取 +${q5} 基础包` : `Claim +${q5} Basic`)
+        : (zh ? "本周期已领完" : "Recharging...");
+
+      document.getElementById("qw-title").textContent = zh ? "📅 本周主题包额度" : "📅 Weekly Cultural Quota";
+      document.getElementById("qw-badge").textContent = `${qw} / ${QW_MAX}`;
+      document.getElementById("qw-fill").style.width = `${Math.round((qw / QW_MAX) * 100)}%`;
+      document.getElementById("qw-timer").textContent = zh
+        ? `当前周期 ${state.qwKey} · 每周一重置`
+        : `Week ${state.qwKey} · Resets every Monday`;
+
+      document.querySelectorAll(".qw-pick").forEach(btn => {
+        const pk = btn.getAttribute("data-qpack");
+        btn.disabled = qw <= 0;
+        const lbl = pk === "retro" ? (zh ? "+1 怀旧" : "+1 Retro") : pk === "zh" ? (zh ? "+1 中文" : "+1 CN") : (zh ? "+1 欧美" : "+1 West");
+        btn.textContent = lbl;
+      });
     }
 
     const TROPHIES = [
@@ -3208,7 +3331,7 @@
       { id: "coating_rare", zh: ["镀膜收藏家", "获得全息/多色/反色镀膜卡"], en: ["Foil Hunter", "Own a Holo, Polychrome, or Negative card"], rewardZh: "碎片 +80", rewardEn: "+80 Shards", check: () => Object.values(state.bestEditions).some(e => ["holo","poly","neg"].includes(e)), grant: () => { state.shards += 80; } },
       { id: "seal_3", zh: ["蜡封大师", "集齐 3 种不同的 3D 蜡封"], en: ["Wax Master", "Collect 3 distinct 3D Wax Seals"], rewardZh: "基础包 +2", rewardEn: "+2 Basic Packs", check: () => new Set(CARDS.filter(c => state.owned[c.id]).map(c => getPrimarySeal(c)).filter(Boolean)).size >= 3, grant: () => { state.packs.basic += 2; } },
       { id: "dex_5", zh: ["图鉴半壁", "收集 5 张不同的模因卡"], en: ["Halfway Archivist", "Collect 5 unique meme cards"], rewardZh: "碎片 +100", rewardEn: "+100 Shards", check: () => Object.keys(state.owned).length >= 5, grant: () => { state.shards += 100; } },
-      { id: "daily_3", zh: ["三日打卡", "累计签到 3 天"], en: ["3-Day Streak", "Check in for 3 days"], rewardZh: "文化包 +1", rewardEn: "+1 Cultural Pack", check: () => state.dailyStreak >= 3, grant: () => { state.packs[state.lang === "zh" ? "zh" : "en"] += 1; } }
+      { id: "daily_3", zh: ["补给达人", "累计领取 3 次滚动/周额度"], en: ["Quota Pro", "Claim recharge quota 3 times"], rewardZh: "怀旧包 +1", rewardEn: "+1 Retro Pack", check: () => (state.quotaClaims || 0) >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 1; } }
     ];
 
     function hasClaimableTrophy() {
@@ -3697,7 +3820,8 @@
       document.getElementById("hud-dex-fill").style.width = `${dexPct}%`;
       document.getElementById("hud-luck-txt").innerHTML = `UR+ <strong>${highCnt}</strong> · EX <strong>${exCnt}</strong>`;
       document.getElementById("hud-tower-txt").innerHTML = zh ? `爬塔 <strong>F.${state.towerBest || 1}</strong>` : `Tower <strong>F.${state.towerBest || 1}</strong>`;
-      document.getElementById("hud-streak-txt").innerHTML = zh ? `连签 <strong>${state.dailyStreak || 0}</strong> 天` : `Streak <strong>${state.dailyStreak || 0}d</strong>`;
+      refreshQuotas();
+      document.getElementById("hud-streak-txt").innerHTML = zh ? `额度 <strong>${state.q5Left}/${Q5_MAX}</strong> · 周 <strong>${state.qwLeft}/${QW_MAX}</strong>` : `5h <strong>${state.q5Left}/${Q5_MAX}</strong> · Wk <strong>${state.qwLeft}/${QW_MAX}</strong>`;
       const ft = document.getElementById("btn-fast-toggle");
       ft.textContent = state.fastReveal ? t.fastOn : t.fastOff;
       ft.classList.toggle("fast-on", state.fastReveal);
@@ -3707,12 +3831,12 @@
       document.getElementById("nav-daily").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-trophies").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
-      document.getElementById("nav-tower").classList.toggle("hidden", !state.unlocks.tower);
+      document.getElementById("nav-tower").classList.add("hidden");
       document.getElementById("btn-fast-toggle").classList.toggle("hidden", !state.unlocks.multi);
       document.getElementById("player-hud").classList.toggle("hidden", state.totalOpened < 1);
       document.getElementById("hud-dex").classList.toggle("hidden", !state.unlocks.dex);
       document.getElementById("hud-luck").classList.toggle("hidden", !state.unlocks.daily);
-      document.getElementById("hud-tower").classList.toggle("hidden", !state.unlocks.tower);
+      document.getElementById("hud-tower").classList.add("hidden");
       document.getElementById("hud-streak").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-redeem").classList.toggle("hidden", !state.unlocks.redeem);
       document.getElementById("nav-redeem").classList.toggle("tab-alert", state.unlocks.redeem && !state.redeemed);
@@ -3905,18 +4029,39 @@
     });
     document.getElementById("daily-close").addEventListener("click", () => document.getElementById("daily-modal").classList.remove("open"));
     document.getElementById("daily-modal").addEventListener("click", (e) => { if (e.target.id === "daily-modal") e.target.classList.remove("open"); });
-    document.getElementById("btn-daily-claim").addEventListener("click", () => {
-      if (!canClaimDaily()) return;
-      const idx = state.dailyStreak % 7;
-      const rew = DAILY_REWARDS[idx];
-      rew.grant();
-      const wasYesterday = state.dailyLastDate === getYesterdayStr();
-      state.dailyLastDate = getTodayStr();
-      state.dailyStreak = wasYesterday ? (state.dailyStreak + 1) : 1;
+    document.getElementById("btn-q5-claim").addEventListener("click", () => {
+      refreshQuotas();
+      const n = state.q5Left || 0;
+      if (n <= 0) return;
+      state.packs.basic += n;
+      state.q5Left = 0;
+      state.q5ResetAt = Date.now() + FIVE_HOURS_MS;
+      state.quotaClaims = (state.quotaClaims || 0) + 1;
       saveState(); syncUI(); renderDailyModal();
-      trackEvent("daily_claim", { streak: state.dailyStreak });
-      showToast(I18N[state.lang].dailyToast(state.lang === "zh" ? rew.zh : rew.en));
+      trackEvent("quota_5h_claim", { amount: n });
+      showToast(state.lang === "zh" ? `已领取 5 小时额度：基础包 +${n}！` : `Claimed 5h quota: +${n} Basic Packs!`);
     });
+
+    document.querySelectorAll(".qw-pick").forEach(btn => {
+      btn.addEventListener("click", () => {
+        refreshQuotas();
+        if ((state.qwLeft || 0) <= 0) return;
+        const pk = btn.getAttribute("data-qpack");
+        state.packs[pk] = (state.packs[pk] || 0) + 1;
+        state.qwLeft -= 1;
+        state.quotaClaims = (state.quotaClaims || 0) + 1;
+        state.activePackType = pk;
+        saveState(); refreshPackTex(); syncUI(); renderDailyModal();
+        trackEvent("quota_weekly_claim", { packType: pk, left: state.qwLeft });
+        showToast(state.lang === "zh" ? `周额度领取成功：${I18N.zh.packNames[pk]} +1！` : `Weekly quota: +1 ${I18N.en.packNames[pk]}!`);
+      });
+    });
+
+    setInterval(() => {
+      if (document.getElementById("daily-modal").classList.contains("open")) {
+        renderDailyModal();
+      }
+    }, 1000);
 
     document.getElementById("nav-trophies").addEventListener("click", () => {
       renderTrophiesModal();

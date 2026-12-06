@@ -8857,3 +8857,71 @@ const CARDS = [
   }
 ];
     CARDS.push(...EXPANSION_PACK_V25);
+
+const AUTO_IMGS={"winxp_hill": "assets/winxp_hill.jpg", "doge_shiba": "assets/doge_shiba.jpg", "subor_fc": "assets/subor_fc.jpg", "gameboy": "assets/gameboy.jpg", "walkman": "assets/walkman.jpg", "pepe_frog": "assets/pepe_frog.jpg", "nyan_cat": "assets/nyan_cat.jpg", "this_is_fine": "assets/this_is_fine.jpg", "stonks": "assets/stonks.jpg", "distracted_bf": "assets/distracted_bf.png", "woman_yelling_cat": "assets/woman_yelling_cat.jpg", "gigachad": "assets/gigachad.jpg", "cheems": "assets/cheems.jpg", "wojak": "assets/wojak.jpg", "plastic_stool": "assets/plastic_stool.jpg", "captcha_bus": "assets/captcha_bus.jpg", "ruhua_nose": "assets/ruhua_nose.jpg"};CARDS.forEach(c=>{if(!c.img&&AUTO_IMGS[c.id])c.img=AUTO_IMGS[c.id];});
+
+const AUTO_IMGS_2={"modem_56k": "assets/modem_56k.jpg", "floppy_disk": "assets/floppy_disk.jpg", "enamel_mug": "assets/enamel_mug.jpg", "snake_game": "assets/snake_game.jpg", "clippy": "assets/clippy.jpg", "ps2_red": "assets/ps2_red.png", "imac_g3": "assets/imac_g3.jpg", "digital_muyu": "assets/digital_muyu.jpg", "subject_three": "assets/subject_three.jpg", "polite_cat": "assets/polite_cat.jpg", "rat_lit": "assets/rat_lit.jpg", "rickroll": "assets/rickroll.jpg", "harold_pain": "assets/harold_pain.jpg", "galaxy_brain": "assets/galaxy_brain.jpg", "spidey_point": "assets/spidey_point.jpg", "press_f": "assets/press_f.jpg", "leeroy": "assets/leeroy.jpg", "among_us": "assets/among_us.jpg", "drake_format": "assets/drake_format.jpg", "shrek_swamp": "assets/shrek_swamp.jpg", "loss_comic": "assets/loss_comic.png", "keyboard_cat": "assets/keyboard_cat.jpg", "sigma_stare": "assets/sigma_stare.jpg", "skibidi": "assets/skibidi.jpg", "big_chungus": "assets/big_chungus.png", "master_sword": "assets/master_sword.jpg", "dark_bonfire": "assets/dark_bonfire.jpg", "master_ball": "assets/master_ball.jpg", "pot_boy": "assets/pot_boy.jpg", "tamagotchi": "assets/tamagotchi.jpg", "psp_1000": "assets/psp_1000.jpg", "flash_player": "assets/flash_player.png", "ms_paint": "assets/ms_paint.jpg", "minesweeper": "assets/minesweeper.png", "pinball_3d": "assets/pinball_3d.jpg", "chrome_dino": "assets/chrome_dino.png", "gba_sp": "assets/gba_sp.jpg", "nokia_brick_charger": "assets/nokia_brick_charger.jpg", "city_not_city": "assets/city_not_city.jpg", "uno_reverse": "assets/uno_reverse.jpg", "uno_plus4": "assets/uno_plus4.jpg", "expanding_math": "assets/expanding_math.png", "change_my_mind": "assets/change_my_mind.jpg", "always_has_been": "assets/always_has_been.jpg", "surprised_pika": "assets/surprised_pika.jpg", "grumpy_cat": "assets/grumpy_cat.jpg", "is_this_pigeon": "assets/is_this_pigeon.jpg", "doom_bfg": "assets/doom_bfg.jpg", "portal_cake": "assets/portal_cake.jpg", "arrow_knee": "assets/arrow_knee.jpg", "brick_9999": "assets/brick_9999.jpg", "mini4wd": "assets/mini4wd.jpg", "white_rabbit": "assets/white_rabbit.jpg", "rubber_duck": "assets/rubber_duck.jpg", "dark_mode": "assets/dark_mode.jpg", "incognito_hat": "assets/incognito_hat.jpg", "mechanical_kb": "assets/mechanical_kb.jpg", "chair_clothes": "assets/chair_clothes.jpg", "grocery_bag_bag": "assets/grocery_bag_bag.jpg", "fidget_spinner": "assets/fidget_spinner.jpg", "mario_blue_shell": "assets/mario_blue_shell.jpg", "sims_ladder": "assets/sims_ladder.jpg"};CARDS.forEach(c=>{if(!c.img&&AUTO_IMGS_2[c.id])c.img=AUTO_IMGS_2[c.id];});
+
+
+// v2.7: Realistic Stat Curve & Polarized Archetype Rebalance (Eliminates 90+ Stat Inflation!)
+(function rebalanceCardStatsV27() {
+  const TRUE_EX_LEGENDS = {
+    a4tech:        { decVal: 105 },
+    panda:         { rmxVal: 112 },
+    scp173:        { decVal: 104 },
+    xqc_chips:     { popVal: 108 },
+    winxp_hill:    { decVal: 102 },
+    ikun_ball:     { rmxVal: 115 },
+    doge_shiba:    { popVal: 106, rmxVal: 103 },
+    rickroll:      { popVal: 109, rmxVal: 110 },
+    pepe_frog:     { rmxVal: 114 },
+    loss_comic:    { decVal: 106 },
+    konami_code:   { popVal: 105 },
+    zhuge_scold:   { rmxVal: 112 },
+    huaqiang_melon:{ rmxVal: 111 },
+    uno_reverse:   { rmxVal: 108 }
+  };
+
+  // Deterministic hash in [0, 1) per card+slot so stats stay stable across reloads
+  function h01(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0) % 10000) / 10000;
+  }
+  function rng(id, salt, lo, hi) {
+    return Math.round(lo + h01(id + ":" + salt) * (hi - lo));
+  }
+
+  // Distinct tier bands: [primaryPeak, secondary, weakSpot]
+  const BANDS = {
+    N:   [[56, 74], [34, 54], [14, 34]],
+    R:   [[68, 84], [44, 66], [20, 42]],
+    SR:  [[78, 93], [52, 74], [26, 50]],
+    SSR: [[86, 97], [62, 82], [32, 58]],
+    UR:  [[91, 99], [70, 88], [38, 66]],
+    LR:  [[95, 99], [76, 92], [44, 72]]
+  };
+
+  CARDS.forEach(c => {
+    const b = BANDS[c.rarity] || BANDS.N;
+    // Preserve original relative ranking of the 3 numeric stats so each card keeps its natural spike!
+    const entries = [
+      { k: "popVal", v: c.popVal || 50 },
+      { k: "decVal", v: c.decVal || 50 },
+      { k: "rmxVal", v: c.rmxVal || 50 }
+    ].sort((a, z) => (z.v - a.v) || (h01(c.id + a.k) - h01(c.id + z.k)));
+
+    c[entries[0].k] = rng(c.id, "p0", b[0][0], b[0][1]);
+    c[entries[1].k] = rng(c.id, "p1", b[1][0], b[1][1]);
+    c[entries[2].k] = rng(c.id, "p2", b[2][0], b[2][1]);
+
+    // Apply true EX legend overrides
+    const ex = TRUE_EX_LEGENDS[c.id];
+    if (ex) {
+      Object.keys(ex).forEach(k => { c[k] = ex[k]; });
+    }
+  });
+})();

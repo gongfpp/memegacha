@@ -78,3 +78,14 @@
   - Replaced bare grey fallback boxes with pool-tinted archival collector plates (`.wg-plate`), ready for drop-in local photos in `assets/`.
 - **Next Iteration Plan (v2.7)**:
   - Batch-fetch real photos into `assets/` + complete Basic Pack (`59 → 120/120`, hitting 281 total cards) + add 3-for-1 Duplicate Coating Reforge.
+
+## v2.7 — 2026-12-07 01:18 (Codex-Style 5h/Weekly Quotas + Full 220-Card Stat Curve Rebalance)
+- **Codex-Style Dual Recharge Quotas (Replaced 7-Day Streak Check-in)**:
+  - **⏱️ 5-Hour Rolling Quota**: Automatically refreshes `3 / 3` Basic Packs every 5 hours with live `HH:MM:SS` countdown—zero broken-streak anxiety.
+  - **📅 Weekly Cultural Quota**: Resets every Monday (`5 / 5` packs) letting players freely pick Retro, Mandarin, or Western theme packs.
+  - Updated HUD pill & Trophy #8 to align with quota claims (`quota_5h_claim` / `quota_weekly_claim` telemetry).
+- **Full 220-Card Stat Rebalance (`rebalanceCardStatsV27` in `cards_data.js`)**:
+  - Eliminated 90+ stat inflation by sculpting distinct rarity tiers and polarized strong/weak stat silhouettes per card.
+  - Verified distribution: Avg stat by rarity **`N: 46 · R: 54 · SR: 62 · SSR: 70 · UR: 77 · LR: 86`**; **`54 / 220` (24.5%)** reach Gold 90+; only **`14 / 220` (6.4%)** true legends break **`100+ EX`**.
+- **Next Iteration Plan (v2.8 — ~02:00 Scheduled Run)**:
+  - Finish batch-fetching remaining missing card photos + complete Basic Pack (`59 → 120/120`, 281 total) + launch **Themed Mini-Collections (主题收集册)** & **9-Slot Showcase Binder**.

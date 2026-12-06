@@ -10,3 +10,15 @@
   - Fast-reveal (`Skip Flip`) toggle for multi-pack ripping.
 - **Bilingual Below-the-Fold Guide**: Wired `.seo-guide` to `state.lang` so Chinese users see 100% Chinese while static HTML retains English SEO by default.
 - **Repository & Automation**: Initialized Git repository (`main` branch) and configured hourly self-iteration schedule.
+
+## v2.1 — 2026-12-06 23:07 (Hourly Iteration #1)
+- **Bug Fixes**:
+  - Fixed D1 & PVUV `pack_open_complete` race condition (moved from flaky 480ms `setTimeout` directly into `finishTear` completion callback).
+  - Fixed `dailyStreak` consecutive-day calculation using `getYesterdayStr()` so skipped days properly reset streak to 1.
+- **Retention & Gameplay**:
+  - Added **10-Pack SSR+ Pity System** (`pityCount` + visible `SSR+ 保底 X/10` stage badge that highlights in gold at 8+/10 and guarantees an SSR/UR/LR on pack #10).
+- **3D Visual Craft**:
+  - Enhanced native WebGL1 foil shader (`PACK_FS`) with subtle view-dependent iridescent metallic micro-sheen.
+- **Funnel Analytics Coverage (PVUV.ai)**:
+  - Added 6 missing funnel events: `redeem_code_success`, `shop_buy_pack`, `recycle_packs`, `view_switch`, `flip_all`, `lang_toggle`.
+- **Competitor Gap Note**: Compared against `100bcards.com` & `WikiGacha` — next highest-ROI gaps are expanding the card pool beyond 10 cards (currently 2 cards lack real photos) and adding a lightweight offline Meme Tower / Battle sink for pulled stats.

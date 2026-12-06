@@ -1201,6 +1201,7 @@
         <div class="pack-meta">
           <span id="pack-name-label">基础卡包</span>
           <span class="badge" id="pack-count-badge">剩余 3 包</span>
+          <span class="badge" id="pity-badge" style="color:#E2DFD5;">✦ 保底 0/10</span>
           <span class="badge hidden" id="luck-badge" style="color:#FDE047;border-color:rgba(253,224,71,0.4);">🧲 幸运磁铁生效</span>
         </div>
 
@@ -1423,6 +1424,7 @@
         sortDefault: "默认排序", sortScore: "总分从高到低", sortYear: "年份从早到晚",
         backTraitLbl: "被动词条 · PASSIVE", backLoreLbl: "梗源考据 · ORIGIN", backSynLbl: "羁绊与克制 · SYNERGY",
         packsLeft: (n) => `剩余 ${n} 包`,
+        pityLabel: (n) => n >= 9 ? `✦ 下包必出 SSR+ (${n}/10)` : `✦ SSR+ 保底 ${n}/10`,
         noPacks: "当前卡包已拆完",
         zipText: "向右划开拉链（裂口透光预警）",
         packHint: "拖动铝箔袋身可 3D 旋转 · 沿顶部封口或拉链向右划开",
@@ -1492,6 +1494,7 @@
         sortDefault: "Default Order", sortScore: "Highest Score", sortYear: "Oldest Era",
         backTraitLbl: "PASSIVE TRAIT", backLoreLbl: "ORIGIN LORE", backSynLbl: "SYNERGY & COUNTER",
         packsLeft: (n) => `${n} Left`,
+        pityLabel: (n) => n >= 9 ? `✦ Next Pack SSR+ (${n}/10)` : `✦ SSR+ Pity ${n}/10`,
         noPacks: "No packs left",
         zipText: "Slide zipper right (glow previews rarity)",
         packHint: "Drag foil pouch to spin in 3D · Swipe top seal or pull zipper right",
@@ -1772,6 +1775,7 @@
         activePackType: "basic",
         packs: { basic: 3, zh: 0, en: 0 },
         totalOpened: 0,
+        pityCount: 0,
         emptyPacks: 0,
         shards: 0,
         luckNext: false,
@@ -2100,8 +2104,11 @@
 
         float sealMask = 1.0 - smoothstep(0.082, 0.098, uv.y) * smoothstep(0.918, 0.902, uv.y);
         vec3 col = albedo * (0.46 + 0.60 * diff1 + 0.22 * diff2);
+        float iridPhase = dot(N.xy, vec2(4.2, 3.1)) + uTime * 0.35;
+        vec3 foilSheen = 0.5 + 0.5 * cos(iridPhase + vec3(0.0, 2.094, 4.188));
         col += vec3(1.0, 0.99, 0.95) * (spec1 * (0.55 + 0.45 * sealMask) + spec2 * 0.22);
-        col += vec3(0.9, 0.94, 1.0) * fresnel * 0.24;
+        col += mix(vec3(0.9, 0.94, 1.0), foilSheen, 0.38) * fresnel * 0.28;
+        col += foilSheen * spec1 * (0.14 + 0.12 * sealMask);
 
         float seamGlow = smoothstep(0.045, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.02) * smoothstep(0.02, 0.25, uTear);
         col += uLeakColor * seamGlow * 1.25;
@@ -2300,29 +2307,40 @@
     /* ============================================================
        7. GACHA ROLL + HEARTHSTONE BURST SEQUENCE
        ============================================================ */
-    function rollCardFromPool(packType) {
+    function rollCardFromPool(packType, forceHigh = false) {
       const boost = state.luckNext ? 2 : 1;
       const r = Math.random() * 100;
       let rar = "N";
-      if (r < 4 * boost) rar = "LR";
-      else if (r < 11 * boost) rar = "UR";
-      else if (r < 22 * boost) rar = "SSR";
-      else if (r < 40) rar = "SR";
-      else if (r < 70) rar = "R";
-      else rar = "N";
+      if (forceHigh) {
+        if (r < 18) rar = "LR";
+        else if (r < 50) rar = "UR";
+        else rar = "SSR";
+      } else {
+        if (r < 4 * boost) rar = "LR";
+        else if (r < 11 * boost) rar = "UR";
+        else if (r < 22 * boost) rar = "SSR";
+        else if (r < 40) rar = "SR";
+        else if (r < 70) rar = "R";
+        else rar = "N";
+      }
 
       let pool = CARDS;
       if (packType === "zh") pool = CARDS.filter(c => c.pool === "zh" || c.pool === "basic");
       if (packType === "en") pool = CARDS.filter(c => c.pool === "en" || c.pool === "basic");
       let cands = pool.filter(c => c.rarity === rar);
+      if (!cands.length && forceHigh) cands = CARDS.filter(c => ["SSR","UR","LR"].includes(c.rarity));
       if (!cands.length) cands = pool;
       return cands[Math.floor(Math.random() * cands.length)];
     }
 
     function simulateSinglePack(packType, simulatedOpenedNum) {
+      const hitPity = (state.pityCount || 0) >= 9;
+      const c1 = rollCardFromPool(packType, false);
+      const alreadyHigh = ["SSR","UR","LR"].includes(c1.rarity);
+      const c2 = rollCardFromPool(packType, hitPity && !alreadyHigh);
       const items = [
-        { card: rollCardFromPool(packType), edition: rollEdition() },
-        { card: rollCardFromPool(packType), edition: rollEdition() }
+        { card: c1, edition: rollEdition() },
+        { card: c2, edition: rollEdition() }
       ];
       let unlockKey = null;
       if (simulatedOpenedNum === 3 && !state.unlocks.redeem) { items.push({ card: UTILITY_CARDS.redeem_code, edition: "none" }); unlockKey = "redeem"; }
@@ -2393,6 +2411,8 @@
       state.emptyPacks += 1;
       state.shards += 15;
       state.luckNext = false;
+      const gotHigh = roll.items.some(it => !it.card.isUtility && ["SSR","UR","LR"].includes(it.card.rarity));
+      state.pityCount = gotHigh ? 0 : (state.pityCount || 0) + 1;
 
       if (roll.unlockKey === "redeem") state.unlocks.redeem = true;
       else if (roll.unlockKey === "dex") { state.unlocks.dex = true; showToast(t.unlockToast(t.navDex)); }
@@ -2456,6 +2476,7 @@
           }
           pendingPackRoll = null;
           saveState();
+          reportPackToD1(toOpen, drawn);
 
           boardItems = drawn;
           document.getElementById("pack-idle").classList.add("hidden");
@@ -2647,6 +2668,7 @@
     }
 
     document.getElementById("btn-flip-all").addEventListener("click", () => {
+      trackEvent("flip_all", { count: boardItems.length });
       const scenes = document.querySelectorAll("#hs-spread .flip-scene");
       let delay = 0;
       scenes.forEach((sc, idx) => {
@@ -2845,9 +2867,14 @@
     /* ============================================================
        9. DAILY CHECK-IN, TROPHIES & SUB-VIEWS
        ============================================================ */
-    function getTodayStr() {
-      const d = new Date();
+    function formatLocalDate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function getTodayStr() { return formatLocalDate(new Date()); }
+    function getYesterdayStr() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return formatLocalDate(d);
     }
 
     const DAILY_REWARDS = [
@@ -3015,6 +3042,7 @@
           state.packs[tp] = (state.packs[tp] || 0) + 1;
           state.activePackType = tp;
           saveState(); refreshPackTex(); renderShop(); syncUI();
+          trackEvent("shop_buy_pack", { packType: tp, cost });
           showToast(t.bought(t.packNames[tp]));
         });
       });
@@ -3041,12 +3069,14 @@
           state.packs.basic += canMake;
           state.activePackType = "basic";
           saveState(); refreshPackTex(); renderRecycle(); syncUI();
+          trackEvent("recycle_packs", { crafted: canMake });
           showToast(t.recycleDone(canMake));
         });
       }
     }
 
     function switchView(v) {
+      if (currentView !== v) trackEvent("view_switch", { to: v });
       currentView = v;
       ["pack","dex","shop","recycle"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v));
       document.querySelectorAll("#top-nav [data-view]").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === v));
@@ -3087,6 +3117,11 @@
       const cnt = state.packs[state.activePackType] || 0;
       document.getElementById("pack-name-label").textContent = t.packNames[state.activePackType];
       document.getElementById("pack-count-badge").textContent = cnt > 0 ? t.packsLeft(cnt) : t.noPacks;
+      const pityEl = document.getElementById("pity-badge");
+      const pVal = state.pityCount || 0;
+      pityEl.textContent = t.pityLabel(pVal);
+      pityEl.style.color = pVal >= 8 ? "#FDE047" : "#C6C2B6";
+      pityEl.style.borderColor = pVal >= 8 ? "rgba(253,224,71,0.55)" : "var(--line)";
       document.getElementById("luck-badge").classList.toggle("hidden", !state.luckNext);
       document.getElementById("zip-text").textContent = cnt > 0 ? t.zipText : t.noPacks;
       document.getElementById("zip-track").style.opacity = cnt > 0 ? "1" : "0.4";
@@ -3156,6 +3191,7 @@
         document.getElementById("redeem-modal").classList.remove("open");
         document.getElementById("pack-reveal").classList.add("hidden");
         document.getElementById("pack-idle").classList.remove("hidden");
+        trackEvent("redeem_code_success", { code });
         syncUI(); showToast(t.redeemOk);
       } else showToast(t.redeemBad);
     });
@@ -3163,6 +3199,7 @@
     document.getElementById("inspect-modal").addEventListener("click", (e) => { if (e.target.id === "inspect-modal") e.target.classList.remove("open"); });
     document.getElementById("btn-lang").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
+      trackEvent("lang_toggle", { lang: state.lang });
       saveState(); syncUI();
       if (!document.getElementById("pack-reveal").classList.contains("hidden")) renderHearthstoneBoard();
       if (currentView === "dex") renderDex();
@@ -3199,8 +3236,9 @@
       const idx = state.dailyStreak % 7;
       const rew = DAILY_REWARDS[idx];
       rew.grant();
+      const wasYesterday = state.dailyLastDate === getYesterdayStr();
       state.dailyLastDate = getTodayStr();
-      state.dailyStreak += 1;
+      state.dailyStreak = wasYesterday ? (state.dailyStreak + 1) : 1;
       saveState(); syncUI(); renderDailyModal();
       trackEvent("daily_claim", { streak: state.dailyStreak });
       showToast(I18N[state.lang].dailyToast(state.lang === "zh" ? rew.zh : rew.en));
@@ -3260,14 +3298,8 @@
 
     const _origFinishTear = finishTear;
     finishTear = function(count) {
-      trackEvent("pack_tear_start", { count, packType: state.activePackType });
-      const prevTotal = state.totalOpened;
+      trackEvent("pack_tear_start", { count, packType: state.activePackType, pity: state.pityCount || 0 });
       _origFinishTear(count);
-      setTimeout(() => {
-        if (state.totalOpened > prevTotal && boardItems.length) {
-          reportPackToD1(state.totalOpened - prevTotal, boardItems);
-        }
-      }, 480);
     };
 
     syncUI();

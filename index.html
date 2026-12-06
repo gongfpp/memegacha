@@ -1169,6 +1169,96 @@
       border-color: rgba(245,197,66,0.55) !important;
       background: rgba(245,197,66,0.14) !important;
     }
+
+    /* v2.2 Meme Tower (Offline PvE Endgame) */
+    .tower-boss-card {
+      background: linear-gradient(155deg, #251929 0%, #14141D 100%);
+      border: 1.5px solid rgba(244,114,182,0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .tower-boss-meta { display: flex; flex-direction: column; gap: 6px; }
+    .tower-floor-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #F472B6;
+      letter-spacing: 0.08em;
+    }
+    .tower-boss-name {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tower-req {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tower-power-box {
+      text-align: right;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(244,114,182,0.3);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 132px;
+    }
+    .tower-power-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+    .tower-power-val { font-family: var(--font-serif); font-size: 28px; font-weight: 900; color: #F472B6; }
+    .tower-log {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #E2DFD5;
+    }
+    .tower-roster {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .tower-pick {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tower-pick:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      background: rgba(245,197,66,0.08);
+    }
+    .tower-pick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tower-pick-pwr {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .tower-pick-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -1184,6 +1274,7 @@
       <button class="tab-btn hidden" data-view="dex" id="nav-dex">图鉴</button>
       <button class="tab-btn hidden" data-view="shop" id="nav-shop">商店</button>
       <button class="tab-btn hidden" data-view="recycle" id="nav-recycle">回收站</button>
+      <button class="tab-btn" data-view="tower" id="nav-tower">⚔️ 爬塔</button>
       <button class="tab-btn" id="nav-daily">🎁 签到</button>
       <button class="tab-btn" id="nav-trophies">🏆 成就</button>
       <button class="tab-btn tab-alert hidden" id="nav-redeem">🎁 兑换码</button>
@@ -1270,6 +1361,15 @@
         <span class="badge" id="recycle-ratio">10 空包 → 1 基础包</span>
       </div>
       <div class="dark-box" id="recycle-box"></div>
+    </section>
+
+    <!-- MEME TOWER VIEW (Offline PvE) -->
+    <section id="view-tower" class="panel hidden">
+      <div class="panel-head">
+        <h2 class="panel-title" id="tower-title">模因爬塔</h2>
+        <span class="badge" id="tower-best-badge">最高第 1 层</span>
+      </div>
+      <div id="tower-stage"></div>
     </section>
   </main>
 
@@ -1410,7 +1510,14 @@
     const I18N = {
       zh: {
         navPack: "拆包", navDex: "图鉴", navShop: "商店", navRecycle: "回收站", navRedeem: "🎁 兑换码",
-        navDaily: "🎁 签到", navTrophies: "🏆 成就",
+        navDaily: "🎁 签到", navTrophies: "🏆 成就", navTower: "⚔️ 爬塔",
+        towerTitle: "模因爬塔 · 纯单机挑战",
+        towerBest: (n) => `最高第 ${n} 层`,
+        towerEmpty: "先去拆开你的第 1 个卡包，拿到卡牌后再来挑战模因高塔！",
+        towerAutoBtn: "⚡ 一键派出最强卡出战",
+        towerWin: (f, r) => `挑战成功！突破第 ${f} 层，获得 ${r}`,
+        towerLose: (p, req) => `战力差一点（${p} vs ${req}）！多拆几包凑 EX 破格或镀膜卡再来`,
+        towerPickHint: "点击下方任意已拥有卡牌出战（EX 破格 +25 · 蜡封 +18 · 镀膜倍率生效）",
         globalCounterLbl: "🌍 全网累计拆包数：",
         fastOn: "⚡ 跳过翻牌: 开", fastOff: "⚡ 跳过翻牌: 关",
         flipBack: "🔄 翻转卡背", flipFront: "🔄 返回正面",
@@ -1480,7 +1587,14 @@
       },
       en: {
         navPack: "Packs", navDex: "Dex", navShop: "Shop", navRecycle: "Recycle", navRedeem: "🎁 Redeem",
-        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies",
+        navDaily: "🎁 Daily", navTrophies: "🏆 Trophies", navTower: "⚔️ Tower",
+        towerTitle: "Meme Tower · Offline PvE",
+        towerBest: (n) => `Best Floor ${n}`,
+        towerEmpty: "Tear open your first pack to recruit cards before climbing the Meme Tower!",
+        towerAutoBtn: "⚡ Deploy Strongest Card",
+        towerWin: (f, r) => `Victory! Cleared Floor ${f} · Reward: ${r}`,
+        towerLose: (p, req) => `Close fight (${p} vs ${req})! Rip more packs for EX breaks or Foil coatings`,
+        towerPickHint: "Tap any owned card to battle (EX +25 · Wax Seal +18 · Coating Multiplier)",
         globalCounterLbl: "🌍 Community Packs Opened:",
         fastOn: "⚡ Fast Flip: ON", fastOff: "⚡ Fast Flip: OFF",
         flipBack: "🔄 Flip Back", flipFront: "🔄 View Front",
@@ -1644,6 +1758,38 @@
         flavor: { zh: "“扶手终端似乎仍在安静地演算着黑洞蒸发与下一个热梗的奇点。”", en: "\"Armrest terminal quietly computing Hawking radiation and meme entropy.\"" },
         popVal: 74, popSide: "niche", decVal: 85, decSide: "dec", rmxVal: 91, rmxSide: "rmx",
         rarityReason: { zh: "底框 UR（跨次元历史名物），自带 1988 元老蜡封", en: "UR cross-dimensional legend with 1988 Veteran Seal" }
+      },
+      {
+        id: "winxp_hill", pool: "basic", rarity: "SR", img: null, watermark: "XP", year: 2001,
+        name: { zh: "Windows XP 蓝天草原", en: "Windows XP Bliss Hill" },
+        desc: { zh: "2001 年伴随十亿台电脑开机的加州绿丘实拍照片，全球曝光度最高的数字视觉图腾。", en: "The real 2001 California hillside viewed by billions on every PC boot." },
+        flavor: { zh: "“只要响起那四声开机和弦，瞬间回到放学偷开电脑的下午。”", en: "\"Four startup notes and you are instantly back in 2003.\"" },
+        popVal: 97, popSide: "pop", decVal: 102, decSide: "real", rmxVal: 88, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SR（全球数字时代记忆），写实度破格 102 EX + 破圈蜡封", en: "SR universal digital nostalgia breaking 102 EX in Realism" }
+      },
+      {
+        id: "blue_screen", pool: "basic", rarity: "R", img: null, watermark: ":(", year: 1995,
+        name: { zh: "经典蓝屏死机 BSOD", en: "Classic Blue Screen (BSOD)" },
+        desc: { zh: "1995 年以来令所有打工人与学生瞬间心跳骤停的纯蓝绝望界面，写完三千字忘保存时的终极噩梦。", en: "The stark blue dread screen haunting unsaved essays since 1995." },
+        flavor: { zh: "“你的文档没有保存，但你的血压已经成功保存了。”", en: "\"Your 3,000-word draft is gone, yet the memory remains forever.\"" },
+        popVal: 95, popSide: "pop", decVal: 96, decSide: "real", rmxVal: 85, rmxSide: "rmx",
+        rarityReason: { zh: "底框 R（全人类共通痛点），自带 1995 元老蜡封", en: "R universal tech trauma with 1995 Veteran Seal" }
+      },
+      {
+        id: "ikun_ball", pool: "zh", rarity: "SSR", img: null, watermark: "2.5Y", year: 2019,
+        name: { zh: "练习时长两年半", en: "2.5-Year Trainee Ball" },
+        desc: { zh: "从一段自我介绍与运球视频发酵而成的中文鬼畜区永恒太阳，衍生出成千上万部跨界二创。", en: "Iconic 2019 Chinese remix cornerstone spawning tens of thousands of edits." },
+        flavor: { zh: "“你干嘛——哈哈哎哟！全网鬼畜区的底层操作系统。”", en: "\"The unofficial operating system of Chinese video-remix culture.\"" },
+        popVal: 96, popSide: "pop", decVal: 97, decSide: "dec", rmxVal: 115, rmxSide: "rmx",
+        rarityReason: { zh: "底框 SSR（现象级二创核弹），二创活性破格 115 EX + 棱镜神印", en: "SSR remix juggernaut shattering 115 EX Remixability" }
+      },
+      {
+        id: "doge_shiba", pool: "en", rarity: "UR", img: null, watermark: "WOW", year: 2013,
+        name: { zh: "神烦狗 Doge 原版", en: "Original Doge (Kabosu)" },
+        desc: { zh: "2013 年风靡全球的斜眼柴犬与 Comic Sans 彩色短句，从表情包一路改写加密金融史。", en: "The side-eye Shiba Inu with Comic Sans captions that reshaped internet culture." },
+        flavor: { zh: "“Such Wow. Much Foil. Very Gacha.”", en: "\"Such Wow. Much Foil. Very Gacha.\"" },
+        popVal: 106, popSide: "pop", decVal: 92, decSide: "dec", rmxVal: 103, rmxSide: "rmx",
+        rarityReason: { zh: "底框 UR（互联网神殿级图腾），流行 106 EX + 二创 103 EX 双破格", en: "UR internet pantheon icon with dual EX breaks (106 Pop / 103 Remix)" }
       }
     ];
 
@@ -1698,6 +1844,26 @@
         trait: { zh: "【奇点演算】元老蜡封：每回合无视物理法则，以霍金辐射蒸发对手 1 张普通卡。", en: "[Singularity Calc] Veteran Seal: Ignores physics to evaporate 1 opponent N-card via Hawking radiation." },
         lore: { zh: "致敬 1988 年《时间简史》与跨次元科幻脑洞二创，在严肃物理学与互联网荒诞美学之间架起虫洞。", en: "Bridges 1988's A Brief History of Time with surreal sci-fi internet folklore." },
         synergy: { zh: "最佳拍档：黑洞信息悖论 · 天敌：时间旅行者派对没人来", en: "Partner: Event Horizon · Counter: Empty Time-Traveler Party" }
+      },
+      winxp_hill: {
+        trait: { zh: "【经典开机音】写实 102 EX：登场时净化全屏负能量，为我方全体怀旧卡提供 +15 精神护盾。", en: "[Startup Chime] 102 EX Realism: Cleanses modern burnout and grants +15 nostalgia shield." },
+        lore: { zh: "摄影师 Charles O'Rear 在加州索诺玛县随手拍下的未修图胶片，被微软买断后成为人类史上被凝视次数最多的风景照。", en: "Unedited film photo shot in Sonoma County, California—bought by Microsoft to become the most-viewed photo in history." },
+        synergy: { zh: "最佳拍档：双飞燕鼠标 / 扫雷 · 天敌：系统强制更新", en: "Partner: Minesweeper · Counter: Forced OS Update" }
+      },
+      blue_screen: {
+        trait: { zh: "【未保存暴击】元老蜡封：对任何连续工作超过 3 小时的目标造成 999% 精神真实伤害。", en: "[Unsaved Crit] Veteran Seal: Deals 999% psychic damage to anyone who hasn't hit Ctrl+S in 3 hours." },
+        lore: { zh: "从 Windows 95 延续至今的蓝底白字错误界面，用最冷静的错误代码制造出最崩溃的办公与宿舍名场面。", en: "Kernel panic screen since 1995—delivering maximum heartbreak via cold hexadecimal codes." },
+        synergy: { zh: "最佳拍档：论文截止前 5 分钟 · 天敌：自动云保存", en: "Partner: 5 Min Before Deadline · Counter: Auto-Save" }
+      },
+      ikun_ball: {
+        trait: { zh: "【鬼畜永动机】二创 115 EX：任意视频素材进入剪辑软件后，3 秒内自动匹配运球节拍。", en: "[Remix Engine] 115 EX Remix: Any clip dropped into an editor auto-syncs to its rhythm within 3 seconds." },
+        lore: { zh: "2019 年起在 B 站衍生出跨越音乐、动画、游戏与编程界的海量整活作品，堪称中文互联网二创密度天花板。", en: "Spawned an entire sub-economy of music, animation, and coding remixes across Chinese video platforms since 2019." },
+        synergy: { zh: "最佳拍档：背带裤 / 鬼畜全明星 · 天敌：律师函警告", en: "Partner: Video Editors · Counter: Legal Notice" }
+      },
+      doge_shiba: {
+        trait: { zh: "【双破格神犬】流行 106 EX + 二创 103 EX：无视跨语言屏障，在任意文化卡包挑战中自动触发双倍共鸣。", en: "[Dual EX Shiba] 106 EX Viral + 103 EX Remix: Ignores language barriers for universal cultural resonance." },
+        lore: { zh: "日本柴犬 Kabosu 的一张生活照在 2013 年席卷全球，不仅成为十年表情包霸主，还直接催生了市值百亿美元的文化符号。", en: "A 2010 photo of Japanese Shiba Inu Kabosu went nuclear in 2013, ruling global memes and inspiring a cultural crypto movement." },
+        synergy: { zh: "最佳拍档：Cheems 柴犬 · 天敌：认真讲道理的人", en: "Partner: Cheems · Counter: Overly Serious Debates" }
       }
     };
     CARDS.forEach(c => { if (CARD_LORE_EXTRA[c.id]) Object.assign(c, CARD_LORE_EXTRA[c.id]); });
@@ -1776,6 +1942,8 @@
         packs: { basic: 3, zh: 0, en: 0 },
         totalOpened: 0,
         pityCount: 0,
+        towerFloor: 1,
+        towerBest: 1,
         emptyPacks: 0,
         shards: 0,
         luckNext: false,
@@ -3075,14 +3243,145 @@
       }
     }
 
+    const TOWER_BOSSES = [
+      { zh: "群聊冷场王", en: "Dead Group Chat", dim: "pop", dimZh: "流行/硬核", dimEn: "POP/NICHE" },
+      { zh: "营销号标题党", en: "Clickbait Bot", dim: "dec", dimZh: "写实/解构", dimEn: "REAL/META" },
+      { zh: "版权搬运怪", en: "Reposter Goblin", dim: "rmx", dimZh: "原教旨/二创", dimEn: "PURE/REMIX" },
+      { zh: "电子榨菜精", en: "Doomscroll Leviathan", dim: "era", dimZh: "年代资历", dimEn: "ERA VETERAN" },
+      { zh: "全网算法审核官 (BOSS)", en: "Algorithm Overlord (BOSS)", dim: "total", dimZh: "综合总战力", dimEn: "TOTAL POWER" }
+    ];
+
+    const ED_MULT = { none: 1.0, foil: 1.08, holo: 1.15, poly: 1.25, neg: 1.35 };
+    let lastTowerLog = "";
+
+    function calcTowerCardPower(card, dim) {
+      const ed = state.bestEditions[card.id] || "none";
+      const sealBonus = getPrimarySeal(card) ? 18 : 0;
+      let base = 0;
+      if (dim === "pop") base = card.popVal;
+      else if (dim === "dec") base = card.decVal;
+      else if (dim === "rmx") base = card.rmxVal;
+      else if (dim === "era") base = card.year <= 2000 ? 112 : Math.max(55, 2028 - card.year + 62);
+      else base = Math.round(cardTotalScore(card) * 0.38);
+      const exBonus = (dim !== "total" && dim !== "era" && base >= 100) ? 25 : 0;
+      return Math.round((base + exBonus + sealBonus) * (ED_MULT[ed] || 1));
+    }
+
+    function getTowerFloorSpec(floor) {
+      const b = TOWER_BOSSES[(floor - 1) % TOWER_BOSSES.length];
+      const tier = Math.floor((floor - 1) / 5);
+      const baseReq = b.dim === "total" ? 132 : 98;
+      const req = Math.round(baseReq + (floor - 1) * 7 + tier * 6);
+      return { boss: b, req };
+    }
+
+    function battleTowerWithCard(card) {
+      const t = I18N[state.lang];
+      const floor = state.towerFloor || 1;
+      const spec = getTowerFloorSpec(floor);
+      const pwr = calcTowerCardPower(card, spec.boss.dim);
+      const win = pwr >= spec.req;
+      trackEvent("tower_battle", { floor, win, card: card.id, pwr, req: spec.req });
+
+      if (win) {
+        state.towerFloor = floor + 1;
+        state.towerBest = Math.max(state.towerBest || 1, state.towerFloor);
+        state.shards += 25;
+        let rewParts = [state.lang === "zh" ? "25 碎片" : "25 Shards"];
+        if (floor % 5 === 0) {
+          const langPack = state.lang === "zh" ? "zh" : "en";
+          state.packs[langPack] = (state.packs[langPack] || 0) + 1;
+          rewParts.push(state.lang === "zh" ? "文化主题包 ×1" : "1× Cultural Pack");
+        } else if (floor % 3 === 0) {
+          state.packs.basic += 1;
+          rewParts.push(state.lang === "zh" ? "基础卡包 ×1" : "1× Basic Pack");
+        }
+        saveState();
+        playCardFlip(floor % 5 === 0 ? "UR" : "SSR");
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.36, "#FACC15", 44, true);
+        const rewStr = rewParts.join(" + ");
+        lastTowerLog = `✅ ${card.name[state.lang]} (${pwr}) 击败「${spec.boss[state.lang]}」(${spec.req})！获得 ${rewStr}`;
+        showToast(t.towerWin(floor, rewStr));
+        syncUI();
+      } else {
+        haptic([18, 25, 18]);
+        lastTowerLog = `❌ ${card.name[state.lang]} (${pwr}) 未能突破「${spec.boss[state.lang]}」(${spec.req})。试试克制该维度的 EX 破格或镀膜卡！`;
+        showToast(t.towerLose(pwr, spec.req));
+      }
+      renderTower();
+    }
+
+    function renderTower() {
+      const t = I18N[state.lang];
+      const floor = state.towerFloor || 1;
+      document.getElementById("tower-title").textContent = t.towerTitle;
+      document.getElementById("tower-best-badge").textContent = t.towerBest(state.towerBest || 1);
+
+      const owned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
+      const stage = document.getElementById("tower-stage");
+      if (!owned.length) {
+        stage.innerHTML = `<div class="dark-box"><p style="font-size:14px;color:var(--muted);">${t.towerEmpty}</p></div>`;
+        return;
+      }
+
+      const spec = getTowerFloorSpec(floor);
+      const ranked = owned.map(c => ({ card: c, pwr: calcTowerCardPower(c, spec.boss.dim) }))
+        .sort((a, b) => b.pwr - a.pwr);
+      const dimLabel = state.lang === "zh" ? spec.boss.dimZh : spec.boss.dimEn;
+
+      stage.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="tower-boss-card">
+            <div class="tower-boss-meta">
+              <span class="tower-floor-pill">FLOOR ${floor} · ${dimLabel}</span>
+              <div class="tower-boss-name">${spec.boss[state.lang]}</div>
+              <div class="tower-req">${state.lang === "zh" ? "每层胜出 +25 碎片 · 每 3 层送基础包 · 每 5 层送文化包" : "+25 Shards/floor · +1 Basic Pack every 3F · +1 Cultural Pack every 5F"}</div>
+            </div>
+            <div class="tower-power-box">
+              <div class="tower-power-lbl">TARGET PWR</div>
+              <div class="tower-power-val">${spec.req}</div>
+            </div>
+          </div>
+          ${lastTowerLog ? `<div class="tower-log">${lastTowerLog}</div>` : ""}
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:12px;color:var(--muted);">${t.towerPickHint}</span>
+            <button class="btn btn-gold" id="btn-tower-auto" style="padding:8px 16px;font-size:12.5px;">${t.towerAutoBtn} (${ranked[0].pwr})</button>
+          </div>
+          <div class="tower-roster">
+            ${ranked.map(r => {
+              const ed = state.bestEditions[r.card.id] || "none";
+              const edTag = ed !== "none" ? ` · ${ed.toUpperCase()}` : "";
+              const canWin = r.pwr >= spec.req;
+              return `<div class="tower-pick" data-tcid="${r.card.id}">
+                <div class="tower-pick-top">
+                  <span>${r.card.rarity} ${r.card.name[state.lang]}</span>
+                  <span class="tower-pick-pwr" style="color:${canWin ? "#4ADE80" : "#F5C542"}">${r.pwr}</span>
+                </div>
+                <div class="tower-pick-sub">${dimLabel}${edTag} · ${canWin ? (state.lang === "zh" ? "可稳赢" : "WIN") : (state.lang === "zh" ? "战力不足" : "LOW")}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-tower-auto").addEventListener("click", () => battleTowerWithCard(ranked[0].card));
+      stage.querySelectorAll("[data-tcid]").forEach(el => {
+        el.addEventListener("click", () => {
+          const c = CARDS.find(x => x.id === el.getAttribute("data-tcid"));
+          if (c) battleTowerWithCard(c);
+        });
+      });
+    }
+
     function switchView(v) {
       if (currentView !== v) trackEvent("view_switch", { to: v });
       currentView = v;
-      ["pack","dex","shop","recycle"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v));
+      ["pack","dex","shop","recycle","tower"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v));
       document.querySelectorAll("#top-nav [data-view]").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === v));
       if (v === "dex") renderDex();
       if (v === "shop") renderShop();
       if (v === "recycle") renderRecycle();
+      if (v === "tower") renderTower();
     }
 
     function syncUI() {
@@ -3091,6 +3390,7 @@
       document.getElementById("nav-dex").textContent = t.navDex;
       document.getElementById("nav-shop").textContent = t.navShop;
       document.getElementById("nav-recycle").textContent = t.navRecycle;
+      document.getElementById("nav-tower").textContent = t.navTower;
       document.getElementById("nav-daily").textContent = t.navDaily;
       document.getElementById("nav-trophies").textContent = t.navTrophies;
       document.getElementById("nav-daily").classList.toggle("tab-alert", canClaimDaily());
@@ -3205,6 +3505,7 @@
       if (currentView === "dex") renderDex();
       if (currentView === "shop") renderShop();
       if (currentView === "recycle") renderRecycle();
+      if (currentView === "tower") renderTower();
     });
 
     document.getElementById("btn-fast-toggle").addEventListener("click", () => {

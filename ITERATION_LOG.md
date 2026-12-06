@@ -22,3 +22,13 @@
 - **Funnel Analytics Coverage (PVUV.ai)**:
   - Added 6 missing funnel events: `redeem_code_success`, `shop_buy_pack`, `recycle_packs`, `view_switch`, `flip_all`, `lang_toggle`.
 - **Competitor Gap Note**: Compared against `100bcards.com` & `WikiGacha` — next highest-ROI gaps are expanding the card pool beyond 10 cards (currently 2 cards lack real photos) and adding a lightweight offline Meme Tower / Battle sink for pulled stats.
+
+## v2.2 — 2026-12-06 23:33 (Iteration #2)
+- **Endgame Gameplay Loop — Meme Tower (纯单机模因爬塔)**:
+  - Added infinite offline PvE climbing mode (`⚔️ 爬塔 / ⚔️ Tower`) where pulled cards battle rotating internet Bosses across all 4 cultural dimensions + Boss floors every 5 levels.
+  - Combat power directly integrates every core system: standout dimension stat, **EX Break (+25)**, **3D Wax Seal (+18)**, and **Physical Coating Multipliers** (`Foil ×1.08`, `Holo ×1.15`, `Polychrome ×1.25`, `Negative ×1.35`).
+  - Rewards +25 Shards per floor, +1 Basic Pack every 3 floors, and +1 Cultural Pack every 5 floors, with `tower_battle` PVUV telemetry.
+- **Card Pool Expansion (10 → 14 Cards)**:
+  - Added 4 iconic bilingual cards with full Balatro-style passive traits, origin lore & synergy: `Windows XP 蓝天草原` (SR, 102 EX Realism), `经典蓝屏死机 BSOD` (R, 1995 Veteran), `练习时长两年半` (SSR, 115 EX Remix), and `神烦狗 Doge 原版` (UR, dual EX 106 Pop / 103 Remix).
+- **CI/CD Dual-Environment Auto-Deploy**:
+  - Added `.github/workflows/deploy.yml`: pushes to `main` auto-deploy to Cloudflare Pages `staging` (`.icu`), while `v*` release tags or manual workflow dispatch deploy to `production` (`.com`).

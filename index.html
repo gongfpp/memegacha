@@ -1259,6 +1259,117 @@
       font-size: 11px;
       color: var(--muted);
     }
+
+    /* v2.3 Personal Anchor HUD Strip */
+    .player-hud {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(13,13,16,0.55);
+      position: relative;
+      z-index: 18;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D8D4C8;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hud-pill:hover {
+      border-color: rgba(245,197,66,0.45);
+      background: rgba(245,197,66,0.1);
+      color: #FFF;
+    }
+    .hud-pill strong { color: var(--gold); font-weight: 800; }
+    .hud-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+      display: inline-block;
+    }
+    .hud-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F5C542, #F472B6);
+      transition: width 0.35s ease;
+    }
+
+    /* v2.3 Sticky Reveal Action Bar + Compact 15-Card Multi-Pull Grid */
+    .hs-action-dock {
+      position: sticky;
+      bottom: 14px;
+      z-index: 35;
+      background: rgba(16,16,22,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245,197,66,0.32);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.62);
+      padding: 10px 16px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .hs-spread.multi-grid {
+      gap: 14px 12px;
+      padding-bottom: 24px;
+    }
+    .hs-spread.multi-grid .flip-scene {
+      width: 204px;
+      height: 302px;
+    }
+    .hs-spread.multi-grid .wg-media { height: 110px; }
+    .hs-spread.multi-grid .wg-flavor { display: none; }
+    .hs-spread.multi-grid .wg-stat-val { font-size: 14px; }
+    @media (max-width: 640px) {
+      .hs-spread.multi-grid .flip-scene { width: 152px; height: 228px; }
+      .hs-spread.multi-grid .wg-media { height: 84px; }
+      .player-hud { padding: 6px 10px; gap: 6px; }
+      .hud-pill { font-size: 10px; padding: 3px 8px; }
+    }
+
+    /* v2.3 Collapsible SEO Guide Drawer (Clean Stage + Full Crawler Indexability) */
+    .seo-guide {
+      margin-top: 24px !important;
+      padding: 18px 20px 28px !important;
+    }
+    .seo-accordion {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .seo-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #D8D4C8;
+      user-select: none;
+    }
+    .seo-accordion > summary::-webkit-details-marker { display: none; }
+    .seo-accordion > summary:hover { background: rgba(255,255,255,0.04); color: var(--gold); }
+    .seo-accordion[open] > summary { border-bottom: 1px solid var(--line); color: var(--gold); }
+    .seo-accordion-body { padding: 18px 18px 8px; }
   </style>
 </head>
 <body>
@@ -1282,6 +1393,15 @@
       <button class="tab-btn" id="btn-lang">中文 / EN</button>
     </nav>
   </header>
+
+  <!-- PERSONAL PROGRESS & RETENTION ANCHOR HUD -->
+  <div class="player-hud" id="player-hud">
+    <button class="hud-pill" id="hud-packs" type="button">📦 <span id="hud-packs-txt">已拆 0 包</span></button>
+    <button class="hud-pill" id="hud-dex" type="button">🃏 <span id="hud-dex-txt">图鉴 0/100</span> <span class="hud-bar"><span class="hud-bar-fill" id="hud-dex-fill" style="width:0%"></span></span></button>
+    <button class="hud-pill" id="hud-luck" type="button">✨ <span id="hud-luck-txt">UR+ 0 · EX 0</span></button>
+    <button class="hud-pill" id="hud-tower" type="button">⚔️ <span id="hud-tower-txt">爬塔 F.1</span></button>
+    <button class="hud-pill" id="hud-streak" type="button">🔥 <span id="hud-streak-txt">连签 0 天</span></button>
+  </div>
 
   <main class="stage">
     <!-- PACK VIEW -->
@@ -1320,7 +1440,7 @@
       <div id="pack-reveal" class="hs-board hidden">
         <div class="hs-status" id="hs-status">悬停卡背可预判稀有度光芒 · 点击逐张翻开</div>
         <div class="hs-spread" id="hs-spread"></div>
-        <div class="btn-row">
+        <div class="btn-row hs-action-dock">
           <button class="btn btn-gold" id="btn-flip-all">✦ 一键全部翻开</button>
           <button class="btn btn-white hidden" id="btn-back-packs">继续拆包</button>
           <button class="btn btn-ghost hidden" id="btn-quick-redeem">🎁 兑换 10 包</button>
@@ -1336,11 +1456,14 @@
       </div>
       <div class="dex-controls">
         <div class="dex-filters" id="dex-filters"></div>
-        <select class="dex-sort" id="dex-sort">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="search" id="dex-search" class="dex-sort" placeholder="🔍 搜索梗/卡牌..." style="min-width:150px;cursor:text;" />
+          <select class="dex-sort" id="dex-sort">
           <option value="default">默认排序</option>
           <option value="score">总分从高到低</option>
           <option value="year">年份从早到晚</option>
         </select>
+        </div>
       </div>
       <div class="dex-grid" id="dex-grid"></div>
     </section>
@@ -1375,8 +1498,12 @@
 
   <!-- BELOW-THE-FOLD SEO / AIO / ADSENSE CONTENT & TRUST FOOTER (BILINGUAL) -->
   <section class="seo-guide" aria-label="Game Guide and FAQ">
-    <div class="global-counter-bar" id="global-counter-bar"><span id="global-counter-lbl">🌍 Community Packs Opened:</span> <span id="global-packs-num">—</span></div>
-
+    <details class="seo-accordion" id="seo-accordion">
+      <summary>
+        <span id="seo-summary-title">📖 游戏指南、掉率公示与 FAQ（点击展开）</span>
+        <span class="global-counter-bar" id="global-counter-bar" style="margin:0;padding:3px 10px;font-size:11px;"><span id="global-counter-lbl">🌍 Community Packs Opened:</span> <span id="global-packs-num">—</span></span>
+      </summary>
+      <div class="seo-accordion-body">
     <div id="guide-en">
       <h1>MEMEGACHA: Free 3D Meme &amp; Nostalgic Object Card Pack Opener</h1>
       <p>Rip open tactile 3D metallic foil booster packs directly in your browser. Every pack is rendered in real time with custom WebGL1 heightfield shaders—complete with serrated foil seams, heat-seal crimps, zipper light-leaks that hint at your highest pull, and 3D card-flip ceremonies with synthesized Web Audio and mobile haptics.</p>
@@ -1433,7 +1560,10 @@
       <p><strong>怎么解锁商店、图鉴和 10:1 回收站？</strong>先撕开初始赠送的 3 包基础包，第 3 包必掉兑换码 <code>PACK-10-FREE</code> 免费领 10 包，随后会逐包解锁模因图鉴、文化卡包商店、10:1 空包回收站与 ×5 连拆；也可以点顶部「签到」和「成就」持续领免费卡包。</p>
     </div>
 
-    <footer class="site-footer">
+      </div>
+    </details>
+
+    <footer class="site-footer" style="margin-top:16px;padding-top:12px;">
       <span>© 2026 MEMEGACHA · Built for Desktop &amp; Mobile</span>
       <nav>
         <a href="./about.html">About</a>
@@ -1503,6 +1633,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="./cards_data.js"></script>
   <script>
     /* ============================================================
        1. I18N
@@ -1678,195 +1809,7 @@
       ITEM: { rgb: [1.00, 0.80, 0.20], hex: "#FBBF24", rgba: "rgba(251,191,36,0.9)" }
     };
 
-    const CARDS = [
-      {
-        id: "a4tech", pool: "basic", rarity: "N", img: "assets/a4tech.jpg", contain: true, year: 1998,
-        name: { zh: "双飞燕 OP-620D 鼠标", en: "A4Tech OP-620D Mouse" },
-        desc: { zh: "千禧年以来统治全国网吧与学校机房的经典有线光电鼠标，没有任何多余 RGB，主打一个用不坏。", en: "The wired legend that ruled cybercafes and labs since 1998." },
-        flavor: { zh: "“它扛住了十年烟熏与一百万次狂暴左键，依然比你的情绪更稳定。”", en: "\"Survived a million rage-clicks and still refuses to double-click.\"" },
-        popVal: 92, popSide: "pop", decVal: 105, decSide: "real", rmxVal: 94, rmxSide: "orig",
-        rarityReason: { zh: "底框 N（随处可见的日常实体），但写实度破格 105 EX 并获元老蜡封", en: "Common N frame, yet breaks 105 EX in Realism with a Veteran Seal" }
-      },
-      {
-        id: "nokia", pool: "basic", rarity: "SR", img: "assets/nokia3310.jpg", contain: true, year: 2000,
-        name: { zh: "诺基亚 3310", en: "Nokia 3310" },
-        desc: { zh: "2000 年发布的功能机传奇，因不可思议的机身硬度成为全球跨文化物理防御梗的终极符号。", en: "Released in 2000; universal benchmark for indestructibility." },
-        flavor: { zh: "“掉在地上时，人们首先担心的从来不是屏幕，而是地板砖。”", en: "\"When dropped, you check the floor for cracks, not the phone.\"" },
-        popVal: 94, popSide: "pop", decVal: 72, decSide: "real", rmxVal: 76, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SR（跨国经典神物），兼具 2000 年元老蜡封与破圈流行度", en: "SR cross-cultural icon with 2000 Veteran Seal" }
-      },
-      {
-        id: "panda", pool: "zh", rarity: "R", img: "assets/panda.webp", contain: false, year: 2015,
-        name: { zh: "张学友熊猫头", en: "Panda-Head Reaction" },
-        desc: { zh: "源自《旺角卡门》经典截图与熊猫线条模板的完美结合，中文互联网斗图界不可撼动的基石。", en: "Classic Hong Kong film frame fused with the monochrome panda outline." },
-        flavor: { zh: "“给它配任何一行黑体字，它都能精准替你回怼全场。”", en: "\"Add any bold caption and it instantly wins the group chat.\"" },
-        popVal: 98, popSide: "pop", decVal: 94, decSide: "dec", rmxVal: 112, rmxSide: "rmx",
-        rarityReason: { zh: "底框 R（全民高频常见），但二创活性破格 112 EX，盖有棱镜二创神印", en: "Frequent R card, yet shattered 112 EX Remixability with Prism Seal" }
-      },
-      {
-        id: "cat_know", pool: "zh", rarity: "R", img: "assets/cat_know.jpg", contain: false, year: 2020,
-        name: { zh: "奇怪的知识增加了", en: "Weird Knowledge Cat" },
-        desc: { zh: "在高速放射线背景中瞳孔地震的震惊白猫，常用于接收冷门科普、抽象八卦或离谱真相的瞬间。", en: "Wide-eyed cat zooming through hyperspace whenever useless trivia hits." },
-        flavor: { zh: "“大脑刚刚写入了一段这辈子绝对用不上的冷知识。”", en: "\"Brain successfully archived a fact you will never need.\"" },
-        popVal: 88, popSide: "pop", decVal: 91, decSide: "dec", rmxVal: 95, rmxSide: "rmx",
-        rarityReason: { zh: "底框 R（高频表情包），二创活性达 95 触发棱镜二创蜡封", en: "Common R emote with 95 Remixability Prism Seal" }
-      },
-      {
-        id: "nailong", pool: "zh", rarity: "SR", img: "assets/nailong.png", contain: false, year: 2024,
-        name: { zh: "我是奶龙", en: "Nailong Yellow Dino" },
-        desc: { zh: "原本是合家欢动画里的黄色小恐龙，却在短视频与抽象二创浪潮中被彻底解构成洗脑精神图腾。", en: "Cheerful kids' cartoon dino reconstructed into a viral meme totem." },
-        flavor: { zh: "“今夜星光闪闪，我爱你的心满满——别唱了，脑子里停不下来了。”", en: "\"Once the song starts in your head, containment has failed.\"" },
-        popVal: 93, popSide: "pop", decVal: 89, decSide: "dec", rmxVal: 92, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SR（新一代现象级热梗），流行 93 触发绯红破圈蜡封", en: "SR viral wave icon with 93 Crimson Viral Seal" }
-      },
-      {
-        id: "mrbeast", pool: "en", rarity: "SR", img: "assets/mrbeast.jpg", contain: false, year: 2023,
-        name: { zh: "野兽先生 $1 杂货店", en: "MrBeast Grocery Challenge" },
-        desc: { zh: "YouTube 顶流挑战赛标志性名场面：在货架堆满零食的杂货店里每住一天赢一万美元。", en: "Peak YouTube spectacle—surviving inside a real grocery store for cash." },
-        flavor: { zh: "“只要镜头架好，世界上没有什么是钞能力和大字缩略图解决不了的。”", en: "\"Thumbnail expression set to maximum awe; budget set to yes.\"" },
-        popVal: 95, popSide: "pop", decVal: 58, decSide: "real", rmxVal: 78, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SR（全球顶流挑战道具），流行 95 触发绯红破圈蜡封", en: "SR global YouTube icon with 95 Crimson Viral Seal" }
-      },
-      {
-        id: "david", pool: "en", rarity: "SSR", img: "assets/david.jpg", contain: false, year: 2022,
-        name: { zh: "夜之城大卫 · 斯安威斯坦", en: "David's Sandevistan" },
-        desc: { zh: "《赛博朋克：边缘行者》中大卫装在脊椎上的军用级神经加速义体，圈层内极具共鸣的意难平符号。", en: "Military-grade spinal cyberware from Edgerunners—pure tragic cult lore." },
-        flavor: { zh: "“我以为我是特别的。——听到前奏响起全员自动破防。”", en: "\"One chord of that song and an entire fandom collapses.\"" },
-        popVal: 78, popSide: "niche", decVal: 74, decSide: "dec", rmxVal: 82, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SSR（高圈层共鸣与文化厚度），兼具赛博硬核门槛", en: "SSR cult emotional resonance & cyberpunk lore depth" }
-      },
-      {
-        id: "scp173", pool: "en", rarity: "UR", img: "assets/scp173.jpg", contain: false, year: 2007,
-        name: { zh: "SCP-173 混凝土雕塑", en: "SCP-173 The Sculpture" },
-        desc: { zh: "2007 年诞生于匿名版的整个 SCP 基金会原点条目，必须在至少两人注视下才能安全收容。", en: "The 2007 origin of the entire SCP Foundation collaborative mythos." },
-        flavor: { zh: "“眨眼的 0.1 秒里，背后传来了混凝土摩擦地板的声音。”", en: "\"Do not blink. Not even for a tenth of a second.\"" },
-        popVal: 92, popSide: "niche", decVal: 104, decSide: "dec", rmxVal: 96, rmxSide: "rmx",
-        rarityReason: { zh: "底框 UR（亚文化原点圣遗物），解构破格 104 EX + 暗紫深水蜡封", en: "UR foundational mythos relic with 104 EX Deconstruction" }
-      },
-      {
-        id: "xqc_chips", pool: "en", rarity: "LR", img: null, watermark: "ALL IN", year: 2023,
-        name: { zh: "xQc 的高额筹码", en: "xQc's High-Roller Chips" },
-        desc: { zh: "Twitch 顶流直播圈的深水硬核暗号：伴随着每分钟三百词听不清的解说与拍桌瞬间的传奇道具。", en: "Deep-cut Twitch lore charged with 300-WPM commentary and all-in chaos." },
-        flavor: { zh: "“BOOK BOOK BOOK！圈外人满脸问号，老观众已经笑出声了。”", en: "\"Incomprehensible speed-run speech followed by immediate desk slam.\"" },
-        popVal: 108, popSide: "niche", decVal: 88, decSide: "dec", rmxVal: 86, rmxSide: "rmx",
-        rarityReason: { zh: "底框 LR（极高圈层门槛的深水传说），硬核度破格 108 EX", en: "LR deep-cut Twitch legend breaking 108 EX in Niche Lore" }
-      },
-      {
-        id: "hawking_chair", pool: "en", rarity: "UR", img: null, watermark: "∞", year: 1988,
-        name: { zh: "霍金的星际轮椅", en: "Hawking's Cosmic Chair" },
-        desc: { zh: "兼具《时间简史》物理学厚度与互联网荒诞脑洞二创的跨次元传说级收藏卡。", en: "Merges 1988 cosmological legacy with surreal internet sci-fi folklore." },
-        flavor: { zh: "“扶手终端似乎仍在安静地演算着黑洞蒸发与下一个热梗的奇点。”", en: "\"Armrest terminal quietly computing Hawking radiation and meme entropy.\"" },
-        popVal: 74, popSide: "niche", decVal: 85, decSide: "dec", rmxVal: 91, rmxSide: "rmx",
-        rarityReason: { zh: "底框 UR（跨次元历史名物），自带 1988 元老蜡封", en: "UR cross-dimensional legend with 1988 Veteran Seal" }
-      },
-      {
-        id: "winxp_hill", pool: "basic", rarity: "SR", img: null, watermark: "XP", year: 2001,
-        name: { zh: "Windows XP 蓝天草原", en: "Windows XP Bliss Hill" },
-        desc: { zh: "2001 年伴随十亿台电脑开机的加州绿丘实拍照片，全球曝光度最高的数字视觉图腾。", en: "The real 2001 California hillside viewed by billions on every PC boot." },
-        flavor: { zh: "“只要响起那四声开机和弦，瞬间回到放学偷开电脑的下午。”", en: "\"Four startup notes and you are instantly back in 2003.\"" },
-        popVal: 97, popSide: "pop", decVal: 102, decSide: "real", rmxVal: 88, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SR（全球数字时代记忆），写实度破格 102 EX + 破圈蜡封", en: "SR universal digital nostalgia breaking 102 EX in Realism" }
-      },
-      {
-        id: "blue_screen", pool: "basic", rarity: "R", img: null, watermark: ":(", year: 1995,
-        name: { zh: "经典蓝屏死机 BSOD", en: "Classic Blue Screen (BSOD)" },
-        desc: { zh: "1995 年以来令所有打工人与学生瞬间心跳骤停的纯蓝绝望界面，写完三千字忘保存时的终极噩梦。", en: "The stark blue dread screen haunting unsaved essays since 1995." },
-        flavor: { zh: "“你的文档没有保存，但你的血压已经成功保存了。”", en: "\"Your 3,000-word draft is gone, yet the memory remains forever.\"" },
-        popVal: 95, popSide: "pop", decVal: 96, decSide: "real", rmxVal: 85, rmxSide: "rmx",
-        rarityReason: { zh: "底框 R（全人类共通痛点），自带 1995 元老蜡封", en: "R universal tech trauma with 1995 Veteran Seal" }
-      },
-      {
-        id: "ikun_ball", pool: "zh", rarity: "SSR", img: null, watermark: "2.5Y", year: 2019,
-        name: { zh: "练习时长两年半", en: "2.5-Year Trainee Ball" },
-        desc: { zh: "从一段自我介绍与运球视频发酵而成的中文鬼畜区永恒太阳，衍生出成千上万部跨界二创。", en: "Iconic 2019 Chinese remix cornerstone spawning tens of thousands of edits." },
-        flavor: { zh: "“你干嘛——哈哈哎哟！全网鬼畜区的底层操作系统。”", en: "\"The unofficial operating system of Chinese video-remix culture.\"" },
-        popVal: 96, popSide: "pop", decVal: 97, decSide: "dec", rmxVal: 115, rmxSide: "rmx",
-        rarityReason: { zh: "底框 SSR（现象级二创核弹），二创活性破格 115 EX + 棱镜神印", en: "SSR remix juggernaut shattering 115 EX Remixability" }
-      },
-      {
-        id: "doge_shiba", pool: "en", rarity: "UR", img: null, watermark: "WOW", year: 2013,
-        name: { zh: "神烦狗 Doge 原版", en: "Original Doge (Kabosu)" },
-        desc: { zh: "2013 年风靡全球的斜眼柴犬与 Comic Sans 彩色短句，从表情包一路改写加密金融史。", en: "The side-eye Shiba Inu with Comic Sans captions that reshaped internet culture." },
-        flavor: { zh: "“Such Wow. Much Foil. Very Gacha.”", en: "\"Such Wow. Much Foil. Very Gacha.\"" },
-        popVal: 106, popSide: "pop", decVal: 92, decSide: "dec", rmxVal: 103, rmxSide: "rmx",
-        rarityReason: { zh: "底框 UR（互联网神殿级图腾），流行 106 EX + 二创 103 EX 双破格", en: "UR internet pantheon icon with dual EX breaks (106 Pop / 103 Remix)" }
-      }
-    ];
-
-
-    const CARD_LORE_EXTRA = {
-      a4tech: {
-        trait: { zh: "【千禧耐造】写实 105 EX：承受 100 万次狂暴左键绝不双击；在网吧环境下免疫一切油污与拍桌伤害。", en: "[Millennium Tank] 105 EX Realism: Survives 1M rage-clicks without double-clicking; immune to cybercafe grease." },
-        lore: { zh: "1998 年起统治中国学校微机室与黑网吧的国民光电鼠标，没有 RGB 灯效，却用滚轮和微动陪一代人打完了 CS 1.6 和魔兽争霸。", en: "Ruled Chinese computer labs and cybercafes since 1998—zero RGB, infinite durability across CS 1.6 and Warcraft III." },
-        synergy: { zh: "最佳拍档：网吧烟灰缸 / 蓝色塑料垫 · 天敌：无", en: "Partner: Cybercafe Keyboard · Counter: None" }
-      },
-      nokia: {
-        trait: { zh: "【核桃粉碎机】元老蜡封：从 3 楼摔落时自身掉血 0，对地面瓷砖造成 999 点真实物理伤害。", en: "[Floor Breaker] Veteran Seal: Takes 0 fall damage from 3 stories; deals 999 true damage to ceramic tiles." },
-        lore: { zh: "2000 年上市销量破 1.26 亿台的功能机王者，自带贪吃蛇与一周超长续航，成为全球互联网公认的硬度计量单位。", en: "Sold 126M units since 2000 with Snake II and week-long battery—still the internet's universal unit of indestructibility." },
-        synergy: { zh: "最佳拍档：贪吃蛇 · 天敌：只有另一台诺基亚 3310", en: "Partner: Snake II · Counter: Another Nokia 3310" }
-      },
-      panda: {
-        trait: { zh: "【万能配字】二创 112 EX：任意群聊冷场时打出，配上一行 24 号微软雅黑，说服力立刻 +300%。", en: "[Infinite Caption] 112 EX Remix: Slap any bold caption underneath to immediately win a silent group chat." },
-        lore: { zh: "将 1988 年《旺角卡门》张学友经典挑眉表情嫁接到黑白熊猫轮廓上，2015 年起彻底统治中文斗图生态。", en: "Fused Jacky Cheung's iconic 1988 film frame onto a monochrome panda silhouette, dominating Chinese reaction chats since 2015." },
-        synergy: { zh: "最佳拍档：金馆长 / 教皇 · 天敌：已读不回", en: "Partner: Jin Guanzhang · Counter: Left on Read" }
-      },
-      cat_know: {
-        trait: { zh: "【海马体过载】二创 95：每次听闻毫无用处的冷知识时自动触发，智商无变化但整活欲望 +80%。", en: "[Trivia Overload] 95 Remix: Triggers whenever useless trivia hits; IQ unchanged, shitposting urge +80%." },
-        lore: { zh: "2020 年在 B 站与微博爆火的放射线震惊白猫模板，专门用来精准表达“学到了但完全用不上”的荒诞顿悟。", en: "Exploded across Bilibili and Weibo in 2020 as the go-to reaction for bizarre facts you will never need." },
-        synergy: { zh: "最佳拍档：冷门科普视频 · 天敌：正经教科书", en: "Partner: 3 AM Wikipedia · Counter: Actual Textbooks" }
-      },
-      nailong: {
-        trait: { zh: "【精神污染】流行 93：在短视频流中连续出现 2 次即触发洗脑 BGM，目标 48 小时内无法停止哼唱。", en: "[Earworm Containment Breach] 93 Viral: Appearing twice in a feed loops its theme song in your head for 48 hours." },
-        lore: { zh: "本是少儿动画里的呆萌黄恐龙，2024 年被网友以反差抽象二创彻底解构，成为新一代“又爱又恨”的顶流图腾。", en: "Originally a cheerful kids' cartoon dino, deconstructed by 2024 short-video remixers into an inescapable meme totem." },
-        synergy: { zh: "最佳拍档：抽象鬼畜区 · 天敌：静音键", en: "Partner: Remix Edits · Counter: Mute Button" }
-      },
-      mrbeast: {
-        trait: { zh: "【钞能力缩略图】流行 95：只要镜头张大嘴摆出震惊表情，视频预算上限自动翻倍。", en: "[Thumbnail Shock] 95 Viral: Opening mouth wide in the thumbnail automatically doubles production budget." },
-        lore: { zh: "2023 年 YouTube 顶流挑战赛名场面：把真实超市变成生存擂台，代表了当代流量奇观的极致工业化。", en: "Peak 2023 YouTube spectacle turning a real grocery store into a $10,000/day endurance arena." },
-        synergy: { zh: "最佳拍档：大红箭头缩略图 · 天敌：低调生活", en: "Partner: Red Arrow Thumbnail · Counter: Minimalism" }
-      },
-      david: {
-        trait: { zh: "【军用级义体】高圈层共鸣：开启斯安威斯坦获得 3 秒绝对时停；副作用：听到《I Really Want to Stay at Your House》立即破防。", en: "[Sandevistan Overclock] Grants 3s bullet-time; Side Effect: Instant emotional collapse when THAT song plays." },
-        lore: { zh: "2022 年《赛博朋克：边缘行者》主角大卫的脊椎义体，以极致的悲剧浪漫将无数玩家拉回夜之城。", en: "David Martinez's military spinal cyberware from 2022's Edgerunners—peak tragic cyberpunk cult resonance." },
-        synergy: { zh: "最佳拍档：露西的月球梦 · 天敌：亚当重锤", en: "Partner: Moon Ticket · Counter: Adam Smasher" }
-      },
-      scp173: {
-        trait: { zh: "【禁止眨眼】解构 104 EX：当全场没有玩家注视此卡时，自动瞬间移动至对手卡组首位。", en: "[Do Not Blink] 104 EX Meta: Teleports behind the opponent's deck the instant nobody looks at this card." },
-        lore: { zh: "2007 年诞生于匿名论坛的 SCP 基金会第一份收容档案，凭一段冷峻的公文体开创了全球最大的共创怪谈宇宙。", en: "Posted in 2007 as the very first SCP entry—its clinical tone birthed the world's largest collaborative sci-fi mythos." },
-        synergy: { zh: "最佳拍档：D 级人员 · 天敌：三个人轮流眨眼", en: "Partner: Class-D Personnel · Counter: Taking Turns Blinking" }
-      },
-      xqc_chips: {
-        trait: { zh: "【300 词/分狂暴解说】硬核 108 EX：发言语速提升 400%，圈外人陷入完全眩晕，老观众自动刷屏 BOOK。", en: "[300 WPM All-In] 108 EX Niche: Speech speed +400%; stuns outsiders while veterans spam BOOK BOOK BOOK." },
-        lore: { zh: "Twitch 直播文化中最具混沌气息的深水暗号，浓缩了高能拍桌、听不懂的英语与弹幕狂欢。", en: "Deep-cut Twitch streaming lore encapsulating desk slams, lightning-fast commentary, and chat chaos." },
-        synergy: { zh: "最佳拍档：Twitch 弹幕雨 · 天敌：英语听力考试", en: "Partner: Twitch Chat · Counter: Speech-to-Text" }
-      },
-      hawking_chair: {
-        trait: { zh: "【奇点演算】元老蜡封：每回合无视物理法则，以霍金辐射蒸发对手 1 张普通卡。", en: "[Singularity Calc] Veteran Seal: Ignores physics to evaporate 1 opponent N-card via Hawking radiation." },
-        lore: { zh: "致敬 1988 年《时间简史》与跨次元科幻脑洞二创，在严肃物理学与互联网荒诞美学之间架起虫洞。", en: "Bridges 1988's A Brief History of Time with surreal sci-fi internet folklore." },
-        synergy: { zh: "最佳拍档：黑洞信息悖论 · 天敌：时间旅行者派对没人来", en: "Partner: Event Horizon · Counter: Empty Time-Traveler Party" }
-      },
-      winxp_hill: {
-        trait: { zh: "【经典开机音】写实 102 EX：登场时净化全屏负能量，为我方全体怀旧卡提供 +15 精神护盾。", en: "[Startup Chime] 102 EX Realism: Cleanses modern burnout and grants +15 nostalgia shield." },
-        lore: { zh: "摄影师 Charles O'Rear 在加州索诺玛县随手拍下的未修图胶片，被微软买断后成为人类史上被凝视次数最多的风景照。", en: "Unedited film photo shot in Sonoma County, California—bought by Microsoft to become the most-viewed photo in history." },
-        synergy: { zh: "最佳拍档：双飞燕鼠标 / 扫雷 · 天敌：系统强制更新", en: "Partner: Minesweeper · Counter: Forced OS Update" }
-      },
-      blue_screen: {
-        trait: { zh: "【未保存暴击】元老蜡封：对任何连续工作超过 3 小时的目标造成 999% 精神真实伤害。", en: "[Unsaved Crit] Veteran Seal: Deals 999% psychic damage to anyone who hasn't hit Ctrl+S in 3 hours." },
-        lore: { zh: "从 Windows 95 延续至今的蓝底白字错误界面，用最冷静的错误代码制造出最崩溃的办公与宿舍名场面。", en: "Kernel panic screen since 1995—delivering maximum heartbreak via cold hexadecimal codes." },
-        synergy: { zh: "最佳拍档：论文截止前 5 分钟 · 天敌：自动云保存", en: "Partner: 5 Min Before Deadline · Counter: Auto-Save" }
-      },
-      ikun_ball: {
-        trait: { zh: "【鬼畜永动机】二创 115 EX：任意视频素材进入剪辑软件后，3 秒内自动匹配运球节拍。", en: "[Remix Engine] 115 EX Remix: Any clip dropped into an editor auto-syncs to its rhythm within 3 seconds." },
-        lore: { zh: "2019 年起在 B 站衍生出跨越音乐、动画、游戏与编程界的海量整活作品，堪称中文互联网二创密度天花板。", en: "Spawned an entire sub-economy of music, animation, and coding remixes across Chinese video platforms since 2019." },
-        synergy: { zh: "最佳拍档：背带裤 / 鬼畜全明星 · 天敌：律师函警告", en: "Partner: Video Editors · Counter: Legal Notice" }
-      },
-      doge_shiba: {
-        trait: { zh: "【双破格神犬】流行 106 EX + 二创 103 EX：无视跨语言屏障，在任意文化卡包挑战中自动触发双倍共鸣。", en: "[Dual EX Shiba] 106 EX Viral + 103 EX Remix: Ignores language barriers for universal cultural resonance." },
-        lore: { zh: "日本柴犬 Kabosu 的一张生活照在 2013 年席卷全球，不仅成为十年表情包霸主，还直接催生了市值百亿美元的文化符号。", en: "A 2010 photo of Japanese Shiba Inu Kabosu went nuclear in 2013, ruling global memes and inspiring a cultural crypto movement." },
-        synergy: { zh: "最佳拍档：Cheems 柴犬 · 天敌：认真讲道理的人", en: "Partner: Cheems · Counter: Overly Serious Debates" }
-      }
-    };
-    CARDS.forEach(c => { if (CARD_LORE_EXTRA[c.id]) Object.assign(c, CARD_LORE_EXTRA[c.id]); });
+    // CARDS loaded from ./cards_data.js (100 cards)
 
     const UTILITY_CARDS = {
       redeem_code: {
@@ -2752,6 +2695,7 @@
     function renderHearthstoneBoard() {
       const spread = document.getElementById("hs-spread");
       const n = boardItems.length;
+      spread.classList.toggle("multi-grid", n > 5);
       const mid = (n - 1) / 2;
 
       spread.innerHTML = boardItems.map((it, idx) => {
@@ -3157,6 +3101,19 @@
       let list = allOwned.slice();
       if (state.dexFilter === "fav") list = list.filter(c => state.favorites[c.id]);
       else if (state.dexFilter !== "all") list = list.filter(c => c.rarity === state.dexFilter);
+      const qEl = document.getElementById("dex-search");
+      if (qEl) {
+        qEl.placeholder = state.lang === "zh" ? "🔍 搜索卡牌 / 词条..." : "🔍 Search cards...";
+        const q = qEl.value.trim().toLowerCase();
+        if (q) {
+          list = list.filter(c =>
+            c.name.zh.toLowerCase().includes(q) ||
+            c.name.en.toLowerCase().includes(q) ||
+            c.desc.zh.toLowerCase().includes(q) ||
+            c.desc.en.toLowerCase().includes(q)
+          );
+        }
+      }
 
       if (state.dexSort === "score") list.sort((a, b) => cardTotalScore(b) - cardTotalScore(a));
       else if (state.dexSort === "year") list.sort((a, b) => a.year - b.year);
@@ -3376,6 +3333,7 @@
     function switchView(v) {
       if (currentView !== v) trackEvent("view_switch", { to: v });
       currentView = v;
+      window.scrollTo({ top: 0, behavior: "smooth" });
       ["pack","dex","shop","recycle","tower"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v));
       document.querySelectorAll("#top-nav [data-view]").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === v));
       if (v === "dex") renderDex();
@@ -3400,6 +3358,21 @@
       document.getElementById("guide-en").classList.toggle("hidden", state.lang === "zh");
       document.getElementById("guide-zh").classList.toggle("hidden", state.lang !== "zh");
       document.getElementById("global-counter-lbl").textContent = t.globalCounterLbl;
+      const sumTitle = document.getElementById("seo-summary-title");
+      if (sumTitle) sumTitle.textContent = state.lang === "zh" ? "📖 游戏指南、掉率公示与 FAQ（点击展开）▾" : "📖 Game Guide, Drop Rates & FAQ (Tap to Expand) ▾";
+
+      // Update Personal Anchor HUD
+      const ownedCards = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
+      const dexPct = CARDS.length ? Math.round((ownedCards.length / CARDS.length) * 100) : 0;
+      const highCnt = ownedCards.filter(c => c.rarity === "UR" || c.rarity === "LR").length;
+      const exCnt = ownedCards.filter(c => c.popVal >= 100 || c.decVal >= 100 || c.rmxVal >= 100).length;
+      const zh = state.lang === "zh";
+      document.getElementById("hud-packs-txt").innerHTML = zh ? `已拆 <strong>${state.totalOpened}</strong> 包` : `<strong>${state.totalOpened}</strong> Ripped`;
+      document.getElementById("hud-dex-txt").innerHTML = zh ? `图鉴 <strong>${ownedCards.length}/${CARDS.length}</strong> (${dexPct}%)` : `Dex <strong>${ownedCards.length}/${CARDS.length}</strong> (${dexPct}%)`;
+      document.getElementById("hud-dex-fill").style.width = `${dexPct}%`;
+      document.getElementById("hud-luck-txt").innerHTML = `UR+ <strong>${highCnt}</strong> · EX <strong>${exCnt}</strong>`;
+      document.getElementById("hud-tower-txt").innerHTML = zh ? `爬塔 <strong>F.${state.towerBest || 1}</strong>` : `Tower <strong>F.${state.towerBest || 1}</strong>`;
+      document.getElementById("hud-streak-txt").innerHTML = zh ? `连签 <strong>${state.dailyStreak || 0}</strong> 天` : `Streak <strong>${state.dailyStreak || 0}d</strong>`;
       const ft = document.getElementById("btn-fast-toggle");
       ft.textContent = state.fastReveal ? t.fastOn : t.fastOff;
       ft.classList.toggle("fast-on", state.fastReveal);
@@ -3469,6 +3442,7 @@
       document.getElementById("pack-reveal").classList.add("hidden");
       document.getElementById("pack-idle").classList.remove("hidden");
       syncUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("btn-multi-open").addEventListener("click", () => finishTear(5));
     document.getElementById("btn-go-recycle").addEventListener("click", () => switchView("recycle"));
@@ -3516,6 +3490,7 @@
       state.dexSort = e.target.value;
       renderDex();
     });
+    document.getElementById("dex-search").addEventListener("input", () => renderDex());
     document.getElementById("inspect-scene").addEventListener("click", toggleInspectFlip);
     document.getElementById("btn-inspect-flip").addEventListener("click", toggleInspectFlip);
     document.getElementById("btn-inspect-fav").addEventListener("click", () => {
@@ -3551,6 +3526,21 @@
     });
     document.getElementById("trophies-close").addEventListener("click", () => document.getElementById("trophies-modal").classList.remove("open"));
     document.getElementById("trophies-modal").addEventListener("click", (e) => { if (e.target.id === "trophies-modal") e.target.classList.remove("open"); });
+
+    document.getElementById("hud-packs").addEventListener("click", () => switchView("pack"));
+    document.getElementById("hud-dex").addEventListener("click", () => {
+      if (state.unlocks.dex) switchView("dex");
+      else showToast(state.lang === "zh" ? "拆到第 4 包解锁完整图鉴！" : "Open Pack #4 to unlock the Meme Dex!");
+    });
+    document.getElementById("hud-luck").addEventListener("click", () => {
+      renderTrophiesModal();
+      document.getElementById("trophies-modal").classList.add("open");
+    });
+    document.getElementById("hud-tower").addEventListener("click", () => switchView("tower"));
+    document.getElementById("hud-streak").addEventListener("click", () => {
+      renderDailyModal();
+      document.getElementById("daily-modal").classList.add("open");
+    });
 
     /* ============================================================
        10. CLOUDFLARE D1 GLOBAL STATS & PVUV CUSTOM EVENT HOOKS

@@ -32,3 +32,16 @@
   - Added 4 iconic bilingual cards with full Balatro-style passive traits, origin lore & synergy: `Windows XP 蓝天草原` (SR, 102 EX Realism), `经典蓝屏死机 BSOD` (R, 1995 Veteran), `练习时长两年半` (SSR, 115 EX Remix), and `神烦狗 Doge 原版` (UR, dual EX 106 Pop / 103 Remix).
 - **CI/CD Dual-Environment Auto-Deploy**:
   - Added `.github/workflows/deploy.yml`: pushes to `main` auto-deploy to Cloudflare Pages `staging` (`.icu`), while `v*` release tags or manual workflow dispatch deploy to `production` (`.com`).
+
+## v2.3 — 2026-12-06 23:45 (100-Card Milestone & Major UX Overhaul)
+- **Card Pool Modularization & Mega Expansion (14 → 100 Cards)**:
+  - Extracted card database into external static file `cards_data.js` (100% offline compatible, zero duplicate IDs: `10 N / 28 R / 38 SR / 13 SSR / 9 UR / 2 LR`), adding 86 curated bilingual cards across Y2K hardware, Chinese internet classics, global meme pantheon, and gaming icons—all with Balatro-style passive traits, origin lore & synergy.
+  - Added live keyword search box (`#dex-search`) inside Meme Dex for fast browsing across 100–300+ cards.
+- **Multi-Pull & Scroll UX Fix**:
+  - Upgraded `#pack-reveal` controls into a sticky bottom glassmorphic dock (`.hs-action-dock`) so "Reveal All / Next Pack" buttons stay accessible during 15-card ×5 rips without scrolling to the bottom.
+  - Added compact `.multi-grid` card sizing for 5+ card spreads and automatic smooth `window.scrollTo({ top: 0 })` on "Next Pack" and tab switches.
+- **Personal Progress Anchor HUD (`.player-hud`)**:
+  - Added compact clickable status strip below the top bar showing personal Packs Ripped, Dex completion (`X/100` + progress bar), `UR+ / EX` highlights, Meme Tower Best Floor, and Daily Check-in Streak.
+- **Clean Stage + SEO Preservation**:
+  - Collapsed below-the-fold `.seo-guide` into a native HTML `<details class="seo-accordion">` drawer (closed by default for a clean game viewport while remaining 100% indexable by Google & AI crawlers).
+- **Roadmap**: Next iterations target 300+ total cards in +50-card curated batches via `cards_data.js`.

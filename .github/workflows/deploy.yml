@@ -1,5 +1,7 @@
 name: Deploy MEMEGACHA to Cloudflare Pages
 
+# main pushes and v* tags publish straight to the production branch
+# (meme1b.gongfpp.com); dispatch with environment=staging for a preview build.
 on:
   push:
     branches:
@@ -9,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: "Target environment (staging = .icu, production = .com)"
+        description: "Target environment (production = meme1b.gongfpp.com, staging = staging.meme1b.pages.dev)"
         required: true
-        default: "staging"
+        default: "production"
         type: choice
         options:
           - staging
@@ -19,7 +21,7 @@ on:
 
 # Never let two deploys race for the same Pages environment.
 concurrency:
-  group: pages-deploy-${{ github.ref }}
+  group: pages-deploy-${{ inputs.environment || 'production' }}
   cancel-in-progress: false
 
 jobs:
@@ -53,10 +55,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "branch=${{ github.event.inputs.environment }}" >> "$GITHUB_OUTPUT"
-          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            echo "branch=production" >> "$GITHUB_OUTPUT"
           else
-            echo "branch=staging" >> "$GITHUB_OUTPUT"
+            echo "branch=production" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Deploy to Cloudflare Pages

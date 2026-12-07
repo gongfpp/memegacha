@@ -1829,13 +1829,11 @@
       <button class="tab-btn active" data-view="pack" id="nav-pack">拆包</button>
       <button class="tab-btn hidden" data-view="dex" id="nav-dex">图鉴</button>
       <button class="tab-btn hidden" data-view="shop" id="nav-shop">商店</button>
-      <button class="tab-btn hidden" data-view="recycle" id="nav-recycle">回收站</button>
       <button class="tab-btn hidden" data-view="tower" id="nav-tower">🃏 救场擂台</button>
       <button class="tab-btn hidden" id="nav-daily">🎁 签到</button>
       <button class="tab-btn hidden" id="nav-trophies">🏆 成就</button>
       <button class="tab-btn tab-alert hidden" id="nav-redeem">🎁 兑换码</button>
-      <button class="tab-btn" id="btn-skin" title="Theme / Skin">🎨</button>
-      <button class="tab-btn" id="btn-sound" title="Sound">🔊</button>
+      <button class="tab-btn" id="btn-skin" title="Settings">⚙️ 设置</button>
       <button class="tab-btn" id="btn-lang">中文 / EN</button>
     </nav>
   </header>
@@ -1846,7 +1844,8 @@
     <button class="hud-pill" id="hud-dex" type="button">🃏 <span id="hud-dex-txt">图鉴 0/100</span> <span class="hud-bar"><span class="hud-bar-fill" id="hud-dex-fill" style="width:0%"></span></span></button>
     <button class="hud-pill" id="hud-luck" type="button">✨ <span id="hud-luck-txt">UR+ 0 · EX 0</span></button>
     <button class="hud-pill" id="hud-tower" type="button">⚔️ <span id="hud-tower-txt">爬塔 F.1</span></button>
-    <button class="hud-pill" id="hud-streak" type="button">🔥 <span id="hud-streak-txt">连签 0 天</span></button>
+    <button class="hud-pill" id="hud-streak" type="button">⏱️ <span id="hud-streak-txt">额度 3/3 · 周 5/5</span></button>
+    <button class="hud-pill hidden" id="hud-recycle" type="button">♻️ <span id="hud-recycle-txt">回收 0/10</span></button>
   </div>
 
   <main class="stage">
@@ -2103,12 +2102,17 @@
     </div>
   </div>
 
-  <!-- THEME / SKIN SWITCHER MODAL (Extensible Skin Platform Foundation) -->
+  <!-- SETTINGS MODAL (Theme/Skins, Sound, Language, Fast Flip) -->
   <div class="modal-bg" id="skin-modal">
-    <div class="modal-box" style="max-width:440px;">
+    <div class="modal-box" style="max-width:460px;">
       <button class="modal-close" id="skin-close">✕</button>
-      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:4px;" id="skin-title">主题与卡牌皮肤</h3>
-      <p style="font-size:12px;color:var(--muted);" id="skin-desc">一键切换整站美术风格、3D 铝箔包装质感与卡牌装裱效果（已预留皮肤扩展架构）。</p>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:4px;" id="skin-title">⚙️ 设置与皮肤</h3>
+      <p style="font-size:12px;color:var(--muted);" id="skin-desc">切换视觉皮肤（联动界面、3D 铝箔包与卡牌装裱）、音效与偏好设置。</p>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:12px;gap:8px;">
+        <button class="btn btn-ghost" id="btn-sound" style="padding:7px 14px;font-size:12px;">🔊 音效: 开</button>
+        <button class="btn btn-ghost" id="btn-settings-lang" style="padding:7px 14px;font-size:12px;">🌐 中文 / EN</button>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:14px;letter-spacing:0.06em;" id="skin-section-lbl">VISUAL SKINS · 主题皮肤</div>
       <div class="skin-grid" id="skin-grid"></div>
     </div>
   </div>
@@ -2386,7 +2390,7 @@
       "rose-gallery": {
         id: "rose-gallery",
         swatches: ["#FAF3F4", "#D98A9C", "#2B1E22"],
-        name: { zh: "玫瑰金美术馆（默认）", en: "Rose-Milk Gallery (Default)" },
+        name: { zh: "玫瑰金美术馆", en: "Rose-Milk Gallery" },
         desc: { zh: "暖粉灰画纸 + 浮雕发丝藏品卡 + 香槟玫瑰金 3D 铝箔包", en: "Warm rose-milk paper, gallery relief cards & champagne rose foil" },
         packs: {
           basic: { bg1: "#F6E7EA", bg2: "#D8B3BC", ink: "#2B1E22", ring: "#C26D82", vol: "ARCHIVE · VOL.01", title: "MEMEGACHA", sub: "03 EXHIBITION CARDS" },
@@ -2398,7 +2402,7 @@
       "swiss-tech": {
         id: "swiss-tech",
         swatches: ["#F3F2EE", "#FF4D00", "#141416"],
-        name: { zh: "瑞士工业精密风", en: "Swiss Industrial Precision" },
+        name: { zh: "瑞士工业精密风（默认）", en: "Swiss Industrial Precision (Default)" },
         desc: { zh: "建筑网格桌面 + 国际信号橙 + 原色拉丝钛铝箔包", en: "Drafting grid desk, signal orange & raw brushed titanium foil" },
         packs: {
           basic: { bg1: "#EAEAE6", bg2: "#B8B8B2", ink: "#141416", ring: "#FF4D00", vol: "SPEC · 01 / BASIC", title: "MEMEGACHA", sub: "03 SPECIMEN UNITS" },
@@ -2422,7 +2426,7 @@
     };
 
     function applyTheme(themeId) {
-      const id = THEMES[themeId] ? themeId : "rose-gallery";
+      const id = THEMES[themeId] ? themeId : "swiss-tech";
       state.theme = id;
       document.documentElement.setAttribute("data-theme", id);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -2431,6 +2435,7 @@
     }
 
     const SAVE_KEY = "memegacha_hs_v2";
+    const DEFAULT_THEME_ID = "swiss-tech";
     function detectLang() {
       try { return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"; }
       catch (e) { return "zh"; }
@@ -2438,7 +2443,8 @@
     function initialState() {
       return {
         lang: detectLang(),
-        theme: "rose-gallery",
+        theme: "swiss-tech",
+        themePicked: false,
         activePackType: "basic",
         packs: { basic: 3, retro: 0, zh: 0, en: 0 },
         totalOpened: 0,
@@ -2462,6 +2468,7 @@
         q5ResetAt: 0,
         q5Left: 3,
         qwKey: "",
+        qwResetAt: 0,
         qwLeft: 5,
         quotaClaims: 0,
         claimedTrophies: {},
@@ -2928,12 +2935,24 @@
       refreshPackTex();
 
       function resize() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (w < 20 || h < 20) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(Math.max(100, stage.clientWidth) * dpr);
-        canvas.height = Math.round(Math.max(100, stage.clientHeight) * dpr);
+        const nw = Math.round(w * dpr);
+        const nh = Math.round(h * dpr);
+        if (canvas.width !== nw || canvas.height !== nh) {
+          canvas.width = nw;
+          canvas.height = nh;
+        }
         gl.viewport(0, 0, canvas.width, canvas.height);
       }
-      resize(); window.addEventListener("resize", resize);
+      glPack.resize = resize;
+      resize();
+      window.addEventListener("resize", resize);
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => resize()).observe(stage);
+      }
 
       let mode = null, sx = 0, sy = 0, lastStep = 0;
       canvas.addEventListener("pointerdown", (e) => {
@@ -3194,6 +3213,7 @@
       grid.querySelectorAll("[data-tid]").forEach(btn => {
         btn.addEventListener("click", () => {
           const tid = btn.getAttribute("data-tid");
+          state.themePicked = true;
           applyTheme(tid);
           saveState();
           renderSkinModal();
@@ -3208,8 +3228,10 @@
       document.getElementById("skin-modal").classList.add("open");
     });
     document.getElementById("skin-close").addEventListener("click", () => document.getElementById("skin-modal").classList.remove("open"));
+    document.getElementById("btn-settings-lang").addEventListener("click", () => { document.getElementById("btn-lang").click(); renderSkinModal(); });
     document.getElementById("skin-modal").addEventListener("click", (e) => { if (e.target.id === "skin-modal") e.target.classList.remove("open"); });
 
+    if (!state.themePicked) state.theme = "swiss-tech";
     applyTheme(state.theme);
     syncUI();
         }
@@ -3614,6 +3636,7 @@
     }
 
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
     const Q5_MAX = 3;
     const QW_MAX = 5;
 
@@ -3636,10 +3659,9 @@
           changed = true;
         }
       }
-      const wk = getWeekKey();
-      if (state.qwKey !== wk) {
-        state.qwKey = wk;
+      if (state.qwResetAt && now >= state.qwResetAt) {
         state.qwLeft = QW_MAX;
+        state.qwResetAt = 0;
         changed = true;
       }
       if (changed) saveState();
@@ -3647,10 +3669,11 @@
 
     function fmtCountdown(ms) {
       const sec = Math.max(0, Math.floor(ms / 1000));
-      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const d = Math.floor(sec / 86400);
+      const h = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
       const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
+      return d > 0 ? `${d}d ${h}:${m}:${s}` : `${h}:${m}:${s}`;
     }
 
     function canClaimDaily() {
@@ -3666,8 +3689,8 @@
 
       document.getElementById("daily-title").textContent = zh ? "卡包补给额度（5 小时 / 周）" : "Pack Recharge Quotas (5h / Weekly)";
       document.getElementById("daily-desc").textContent = zh
-        ? "仿照 Codex 滚动额度——零断签焦虑：每 5 小时刷新 3 包基础包，每周一刷新 5 包自选文化主题包。"
-        : "Zero streak anxiety: 3 Basic Packs refresh every 5 hours, plus 5 Weekly Cultural Packs every Monday.";
+        ? "仿照 Codex 滚动额度——每 5 小时刷新 3 包基础包，周额度在领取后 7×24 小时自动重置。"
+        : "Codex-style rolling quotas: 3 Basic Packs every 5h, plus 5 Cultural Packs resetting 7×24h after claim.";
 
       document.getElementById("q5-title").textContent = zh ? "⏱️ 5 小时滚动额度" : "⏱️ 5-Hour Rolling Quota";
       document.getElementById("q5-badge").textContent = `${q5} / ${Q5_MAX}`;
@@ -3687,9 +3710,10 @@
       document.getElementById("qw-title").textContent = zh ? "📅 本周主题包额度" : "📅 Weekly Cultural Quota";
       document.getElementById("qw-badge").textContent = `${qw} / ${QW_MAX}`;
       document.getElementById("qw-fill").style.width = `${Math.round((qw / QW_MAX) * 100)}%`;
-      document.getElementById("qw-timer").textContent = zh
-        ? `当前周期 ${state.qwKey} · 每周一重置`
-        : `Week ${state.qwKey} · Resets every Monday`;
+      const qwRem = state.qwResetAt ? Math.max(0, state.qwResetAt - Date.now()) : 0;
+      document.getElementById("qw-timer").textContent = qwRem > 0
+        ? (zh ? `7×24h 重置倒计时：${fmtCountdown(qwRem)}` : `Resets in ${fmtCountdown(qwRem)}`)
+        : (zh ? "额度已满 · 领取后开始 7×24 小时倒计时" : "Full · 7×24h timer starts on claim");
 
       document.querySelectorAll(".qw-pick").forEach(btn => {
         const pk = btn.getAttribute("data-qpack");
@@ -4164,6 +4188,7 @@
       if (v === "shop") renderShop();
       if (v === "recycle") renderRecycle();
       if (v === "tower") renderTower();
+      if (v === "pack" && glPack.resize) requestAnimationFrame(() => glPack.resize());
     }
 
     function syncUI() {
@@ -4171,14 +4196,16 @@
       document.getElementById("nav-pack").textContent = t.navPack;
       document.getElementById("nav-dex").textContent = t.navDex;
       document.getElementById("nav-shop").textContent = t.navShop;
-      document.getElementById("nav-recycle").textContent = t.navRecycle;
+      /* recycle moved to top HUD */
       document.getElementById("nav-tower").textContent = t.navTower;
       document.getElementById("nav-daily").textContent = t.navDaily;
       document.getElementById("nav-trophies").textContent = t.navTrophies;
       document.getElementById("nav-daily").classList.toggle("tab-alert", canClaimDaily());
       document.getElementById("nav-trophies").classList.toggle("tab-alert", hasClaimableTrophy());
       document.getElementById("nav-redeem").textContent = t.navRedeem;
-      document.getElementById("btn-sound").textContent = state.soundOn ? "🔊" : "🔇";
+      document.getElementById("btn-sound").textContent = state.lang === "zh" ? (state.soundOn ? "🔊 音效: 开" : "🔇 音效: 关") : (state.soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF");
+      const skBtn = document.getElementById("btn-skin");
+      if (skBtn) skBtn.textContent = state.lang === "zh" ? "⚙️ 设置" : "⚙️ Settings";
       document.getElementById("guide-en").classList.toggle("hidden", state.lang === "zh");
       document.getElementById("guide-zh").classList.toggle("hidden", state.lang !== "zh");
       document.getElementById("global-counter-lbl").textContent = t.globalCounterLbl;
@@ -4198,6 +4225,12 @@
       document.getElementById("hud-tower-txt").innerHTML = zh ? `爬塔 <strong>F.${state.towerBest || 1}</strong>` : `Tower <strong>F.${state.towerBest || 1}</strong>`;
       refreshQuotas();
       document.getElementById("hud-streak-txt").innerHTML = zh ? `额度 <strong>${state.q5Left}/${Q5_MAX}</strong> · 周 <strong>${state.qwLeft}/${QW_MAX}</strong>` : `5h <strong>${state.q5Left}/${Q5_MAX}</strong> · Wk <strong>${state.qwLeft}/${QW_MAX}</strong>`;
+      const canRec = Math.floor((state.emptyPacks || 0) / 10);
+      const recPill = document.getElementById("hud-recycle");
+      document.getElementById("hud-recycle-txt").innerHTML = canRec > 0
+        ? (zh ? `可回收 <strong>+${canRec} 包</strong> (${state.emptyPacks}/10)` : `Recycle <strong>+${canRec}</strong> (${state.emptyPacks}/10)`)
+        : (zh ? `回收 <strong>${state.emptyPacks}/10</strong>` : `Recycle <strong>${state.emptyPacks}/10</strong>`);
+      recPill.style.borderColor = canRec > 0 ? "var(--gold)" : "var(--line)";
       const ft = document.getElementById("btn-fast-toggle");
       ft.textContent = state.fastReveal ? t.fastOn : t.fastOff;
       ft.classList.toggle("fast-on", state.fastReveal);
@@ -4206,7 +4239,7 @@
       document.getElementById("nav-shop").classList.toggle("hidden", !state.unlocks.shop);
       document.getElementById("nav-daily").classList.toggle("hidden", !state.unlocks.daily);
       document.getElementById("nav-trophies").classList.toggle("hidden", !state.unlocks.daily);
-      document.getElementById("nav-recycle").classList.toggle("hidden", !state.unlocks.recycle);
+      document.getElementById("hud-recycle").classList.toggle("hidden", !state.unlocks.recycle);
       document.getElementById("nav-tower").classList.add("hidden");
       document.getElementById("btn-fast-toggle").classList.toggle("hidden", !state.unlocks.multi);
       document.getElementById("player-hud").classList.toggle("hidden", state.totalOpened < 1);
@@ -4277,10 +4310,28 @@
       document.getElementById("pack-reveal").classList.add("hidden");
       document.getElementById("pack-idle").classList.remove("hidden");
       syncUI();
+      if (glPack.resize) requestAnimationFrame(() => glPack.resize());
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("btn-multi-open").addEventListener("click", () => finishTear(5));
-    document.getElementById("btn-go-recycle").addEventListener("click", () => switchView("recycle"));
+    function doInstantRecycle() {
+      const t = I18N[state.lang];
+      const canMake = Math.floor((state.emptyPacks || 0) / 10);
+      if (canMake <= 0) {
+        const need = 10 - ((state.emptyPacks || 0) % 10);
+        showToast(state.lang === "zh" ? `再拆 ${need} 个空包即可 10:1 合成 1 个基础包` : `Open ${need} more pack(s) to recycle into +1 Basic Pack`);
+        return;
+      }
+      state.emptyPacks -= canMake * 10;
+      state.packs.basic += canMake;
+      state.activePackType = "basic";
+      saveState(); refreshPackTex(); syncUI();
+      playCardFlip("SR");
+      trackEvent("recycle_packs", { crafted: canMake });
+      showToast(t.recycleDone(canMake));
+    }
+    document.getElementById("btn-go-recycle").addEventListener("click", doInstantRecycle);
+    document.getElementById("hud-recycle").addEventListener("click", doInstantRecycle);
     document.getElementById("btn-sound").addEventListener("click", () => {
       state.soundOn = !state.soundOn; saveState(); syncUI();
     });
@@ -4424,6 +4475,7 @@
         if ((state.qwLeft || 0) <= 0) return;
         const pk = btn.getAttribute("data-qpack");
         state.packs[pk] = (state.packs[pk] || 0) + 1;
+        if (!state.qwResetAt) state.qwResetAt = Date.now() + SEVEN_DAYS_MS;
         state.qwLeft -= 1;
         state.quotaClaims = (state.quotaClaims || 0) + 1;
         state.activePackType = pk;

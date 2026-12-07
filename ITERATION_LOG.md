@@ -99,3 +99,20 @@
   - Preloaded 3 live switchable award-grade themes via top-bar `🎨` button (`theme_switch` telemetry): **玫瑰金美术馆 (Default)**, **瑞士工业精密风 (`swiss-tech`)**, and **暗夜液态铬金 (`obsidian-chrome`)** — ready to add unlimited unlockable UI/card/foil skins later.
 - **Next Iteration Plan (v2.9)**:
   - Complete remaining 61 Basic Pack cards (`59 → 120/120`, 281 total) + finish fetching missing card photos into `assets/` + add **Themed Mini-Collections (主题收集册)** that reward exclusive unlockable Skins & Card Backs!
+
+## v2.9 — 2026-12-07 16:31 (281-Card Full Set + Swiss Default & Settings + 7×24h Quota + WebGL Resize Fix + Visual Asset QA)
+- **WebGL 3D Pack Display Bug Fixed**:
+  - Root cause: resizing window while on a hidden tab shrank `#pack-gl` to `100×100` (`stage.clientWidth === 0`) and stretched it blurry/squished upon returning to `拆包`.
+  - Fixed with `stage.clientWidth < 20` guard, `ResizeObserver` on `#gl-stage`, and forced `glPack.resize()` on returning to Pack view.
+- **Default Skin Switched to 「瑞士工业精密风 (`swiss-tech`)」 + Unified 「⚙️ 设置」 Modal**:
+  - Moved Theme/Skin switcher, Sound toggle, and Language toggle into a clean `⚙️ 设置` modal, keeping the top nav minimal.
+- **Weekly Quota Upgraded to 7×24h Rolling Countdown**:
+  - Starts a 7×24h (`SEVEN_DAYS_MS`) rolling timer upon claiming weekly packs with live `Dd HH:MM:SS` countdown instead of Monday ISO week reset.
+- **Inline Top-HUD Recycler (Removed Standalone Recycle Tab)**:
+  - Removed standalone `回收站` page; placed clickable `♻️ 回收 X/10` progress pill directly next to `⏱️ 额度 0/3 · 周 0/5` in the top HUD (one-click instant recycle when ≥ 10 empty packs).
+- **281-Card Full Base Set Complete (`basic: 120/120 · retro: 50/50 · zh: 54/50 · en: 57/50`)**:
+  - Added 61 curated bilingual Basic Pack cards, all automatically balanced by `rebalanceCardStatsV27`.
+- **Visual Asset QA Audit**:
+  - Visually inspected all 79 Wikimedia-fetched images via contact sheet; purged 50 mismatched/unrelated images (e.g., bronze wombat for Keyboard Cat, crayon drawing for Cheems, anime fanart for This Is Fine, JetBlue plane for Rickroll) and retained **37 100%-verified real photos** (`0` broken paths).
+- **Next Iteration Plan (v3.0)**:
+  - Launch **「主题收集册 (Set Collections)」** + **「9 格镇馆展柜 (Showcase Binder)」** where completing meme sets unlocks exclusive themes & card backs, plus precision-curated real meme photo sourcing for top UR/SSR/SR icons (Pepe, Doge, This Is Fine, Cheems, Rickroll, 金馆长, 姚明, 葛优躺).

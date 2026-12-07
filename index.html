@@ -1815,6 +1815,120 @@
     .skin-opt.active { border-color: var(--gold); background: var(--accent-soft); }
     .skin-swatches { display: flex; gap: 4px; flex-shrink: 0; }
     .skin-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
+
+    /* v3.0 Strictly Moderated Feedback & Suggestion Board */
+    .fb-rules {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin: 10px 0 12px;
+    }
+    .fb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .fb-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fb-input, .fb-textarea, .fb-select {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .fb-input:focus, .fb-textarea:focus, .fb-select:focus { border-color: var(--gold); }
+    .fb-textarea { resize: vertical; min-height: 62px; width: 100%; }
+    .fb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding-right: 2px;
+    }
+    .fb-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .fb-item-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+    .fb-item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fb-cat-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--gold);
+      border: 1px solid var(--line);
+    }
+    .fb-item-title { font-size: 13px; font-weight: 700; color: var(--ink); word-break: break-word; }
+    .fb-item-body { font-size: 12px; line-height: 1.48; color: var(--muted); word-break: break-word; }
+    .fb-item-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted); opacity: 0.78; }
+    .fb-up-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fb-up-btn:hover, .fb-up-btn.voted { border-color: var(--gold); color: var(--gold); background: var(--accent-soft); }
+
+    .back-rate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .rate-btn {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--card-ink);
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .rate-btn:hover, .rate-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--accent-soft);
+    }
+    .rate-avg {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold);
+      min-width: 38px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -2015,6 +2129,7 @@
         <a href="./about.html">About</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Use</a>
+        <a href="#" id="footer-feedback-link">Feedback</a>
         <a href="./contact.html">Contact</a>
         <a href="./llms.txt">llms.txt</a>
       </nav>
@@ -2111,9 +2226,45 @@
       <div class="btn-row" style="justify-content:flex-start;margin-top:12px;gap:8px;">
         <button class="btn btn-ghost" id="btn-sound" style="padding:7px 14px;font-size:12px;">🔊 音效: 开</button>
         <button class="btn btn-ghost" id="btn-settings-lang" style="padding:7px 14px;font-size:12px;">🌐 中文 / EN</button>
+        <button class="btn btn-gold" id="btn-open-feedback" style="padding:7px 14px;font-size:12px;">💬 建议与投稿</button>
       </div>
       <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:14px;letter-spacing:0.06em;" id="skin-section-lbl">VISUAL SKINS · 主题皮肤</div>
       <div class="skin-grid" id="skin-grid"></div>
+    </div>
+  </div>
+
+  <!-- STRICTLY MODERATED FEEDBACK & SUGGESTION BOARD MODAL -->
+  <div class="modal-bg" id="feedback-modal">
+    <div class="modal-box" style="max-width:540px;">
+      <button class="modal-close" id="fb-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:19px;" id="fb-modal-title">💬 建议箱 · 新卡与功能投稿</h3>
+      <div class="fb-rules" id="fb-rules-box">
+        🛡️ <strong>严格内容审查：</strong>仅接受「新卡牌投稿」「新功能建议」「Bug/错图反馈」。严禁闲聊灌水、广告外链、NSFW、暴力血腥、恐怖主义及政治相关内容，违规将被系统自动拦截。
+      </div>
+
+      <form class="fb-form" id="fb-form">
+        <div class="fb-row">
+          <select class="fb-select" id="fb-cat" style="flex:1;min-width:130px;">
+            <option value="card">🃏 新卡牌建议</option>
+            <option value="feature">✨ 新功能建议</option>
+            <option value="bug">🐛 Bug / 错图反馈</option>
+          </select>
+          <input class="fb-input" id="fb-author" maxlength="20" placeholder="昵称（可选）" style="width:130px;" />
+        </div>
+        <input class="fb-input" id="fb-title" maxlength="40" required placeholder="简短标题 / 推荐的卡牌名称（2–40 字）" />
+        <textarea class="fb-textarea" id="fb-content" maxlength="260" required placeholder="请写明具体建议、梗源说明或复现步骤（8–260 字，禁止闲聊与外链）"></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div class="dex-filters" id="fb-filter-bar" style="gap:5px;">
+            <button type="button" class="filter-pill active" data-fbcat="all">全部</button>
+            <button type="button" class="filter-pill" data-fbcat="card">新卡牌</button>
+            <button type="button" class="filter-pill" data-fbcat="feature">新功能</button>
+            <button type="button" class="filter-pill" data-fbcat="bug">Bug</button>
+          </div>
+          <button type="submit" class="btn btn-gold" id="fb-submit-btn" style="padding:7px 16px;font-size:12px;">提交审查并发布</button>
+        </div>
+      </form>
+
+      <div class="fb-list" id="fb-list"></div>
     </div>
   </div>
 
@@ -3231,6 +3382,145 @@
     document.getElementById("btn-settings-lang").addEventListener("click", () => { document.getElementById("btn-lang").click(); renderSkinModal(); });
     document.getElementById("skin-modal").addEventListener("click", (e) => { if (e.target.id === "skin-modal") e.target.classList.remove("open"); });
 
+    /* ============================================================
+       STRICTLY MODERATED FEEDBACK & SUGGESTION BOARD (D1 /api/feedback)
+       ============================================================ */
+    let fbActiveCat = "all";
+    const fbVotedKey = "memegacha_fb_voted_v1";
+    function getFbVoted() { try { return JSON.parse(localStorage.getItem(fbVotedKey) || "{}"); } catch (e) { return {}; } }
+    function saveFbVoted(v) { try { localStorage.setItem(fbVotedKey, JSON.stringify(v)); } catch (e) {} }
+    function escHTML(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function syncFeedbackLabels() {
+      const zh = state.lang === "zh";
+      document.getElementById("fb-modal-title").textContent = zh ? "💬 建议箱 · 新卡与功能投稿" : "💬 Suggestions · New Cards & Features";
+      document.getElementById("fb-rules-box").innerHTML = zh
+        ? "🛡️ <strong>严格内容审查：</strong>仅接受「新卡牌投稿」「新功能建议」「Bug/错图反馈」。严禁闲聊灌水、广告外链、NSFW、暴力血腥、恐怖主义及政治相关内容，违规将被系统自动拦截。"
+        : "🛡️ <strong>Strict Moderation:</strong> Only New Card ideas, Feature suggestions, and Bug/Art reports are accepted. Casual chat, links, NSFW, violence/gore, terrorism, and politics are strictly blocked.";
+      const sel = document.getElementById("fb-cat");
+      sel.options[0].textContent = zh ? "🃏 新卡牌建议" : "🃏 New Card Idea";
+      sel.options[1].textContent = zh ? "✨ 新功能建议" : "✨ Feature Suggestion";
+      sel.options[2].textContent = zh ? "🐛 Bug / 错图反馈" : "🐛 Bug / Art Fix";
+      document.getElementById("fb-author").placeholder = zh ? "昵称（可选）" : "Nickname (optional)";
+      document.getElementById("fb-title").placeholder = zh ? "简短标题 / 推荐的卡牌名称（2–40 字）" : "Short title / Card name (2–40 chars)";
+      document.getElementById("fb-content").placeholder = zh ? "请写明具体建议、梗源说明或复现步骤（8–260 字，禁止闲聊与外链）" : "Describe your card idea, feature, or bug clearly (8–260 chars, no chat/links)";
+      document.getElementById("fb-submit-btn").textContent = zh ? "提交审查并发布" : "Submit Suggestion";
+      const openBtn = document.getElementById("btn-open-feedback");
+      if (openBtn) openBtn.textContent = zh ? "💬 建议与投稿" : "💬 Suggestions";
+    }
+
+    async function loadFeedbackList() {
+      const zh = state.lang === "zh";
+      const box = document.getElementById("fb-list");
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "加载建议列表中..." : "Loading suggestions..."}</div>`;
+      try {
+        const res = await fetch(`/api/feedback?cat=${encodeURIComponent(fbActiveCat)}`);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板与点赞。" : "Suggestion board is available in online mode."}</div>`;
+          return;
+        }
+        const items = data.items || [];
+        if (!items.length) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:16px 0;text-align:center;">${zh ? "暂无该分类建议，来提交第一条新卡牌或功能建议吧！" : "No suggestions here yet—be the first!"}</div>`;
+          return;
+        }
+        const voted = getFbVoted();
+        const catMap = zh ? { card: "新卡牌", feature: "新功能", bug: "Bug/错图" } : { card: "CARD", feature: "FEATURE", bug: "BUG" };
+        box.innerHTML = items.map(it => {
+          const dt = new Date(it.created_at).toLocaleDateString();
+          const isV = !!voted[it.id];
+          return `<div class="fb-item">
+            <div class="fb-item-main">
+              <div class="fb-item-head">
+                <span class="fb-cat-tag">${escHTML(catMap[it.category] || it.category)}</span>
+                <span class="fb-item-title">${escHTML(it.title)}</span>
+              </div>
+              <div class="fb-item-body">${escHTML(it.content)}</div>
+              <div class="fb-item-meta">${escHTML(it.author)} · ${dt}</div>
+            </div>
+            <button type="button" class="fb-up-btn ${isV ? "voted" : ""}" data-fbup="${it.id}">▲ ${it.upvotes}</button>
+          </div>`;
+        }).join("");
+
+        box.querySelectorAll("[data-fbup]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = Number(btn.getAttribute("data-fbup"));
+            const v = getFbVoted();
+            if (v[id]) { showToast(zh ? "你已经支持过这条建议了" : "Already upvoted"); return; }
+            try {
+              const r = await fetch("/api/feedback", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+              const d = await r.json();
+              if (r.ok && d.ok) {
+                v[id] = true; saveFbVoted(v);
+                btn.classList.add("voted");
+                btn.textContent = `▲ ${d.upvotes}`;
+                trackEvent("feedback_upvote", { id });
+              }
+            } catch (e) {}
+          });
+        });
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板。" : "Suggestion board requires online mode."}</div>`;
+      }
+    }
+
+    function openFeedbackModal() {
+      document.getElementById("skin-modal").classList.remove("open");
+      syncFeedbackLabels();
+      document.getElementById("feedback-modal").classList.add("open");
+      loadFeedbackList();
+    }
+
+    document.getElementById("btn-open-feedback").addEventListener("click", openFeedbackModal);
+    document.getElementById("footer-feedback-link").addEventListener("click", (e) => { e.preventDefault(); openFeedbackModal(); });
+    document.getElementById("fb-close").addEventListener("click", () => document.getElementById("feedback-modal").classList.remove("open"));
+    document.getElementById("feedback-modal").addEventListener("click", (e) => { if (e.target.id === "feedback-modal") e.target.classList.remove("open"); });
+
+    document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fbActiveCat = btn.getAttribute("data-fbcat");
+        document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(b => b.classList.toggle("active", b === btn));
+        loadFeedbackList();
+      });
+    });
+
+    document.getElementById("fb-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const zh = state.lang === "zh";
+      const submitBtn = document.getElementById("fb-submit-btn");
+      const payload = {
+        category: document.getElementById("fb-cat").value,
+        author: document.getElementById("fb-author").value.trim(),
+        title: document.getElementById("fb-title").value.trim(),
+        content: document.getElementById("fb-content").value.trim()
+      };
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast((zh ? data.msgZh : data.msgEn) || data.msgZh || (zh ? "未通过内容审查，请修改后重试" : "Blocked by moderation filter"));
+          return;
+        }
+        document.getElementById("fb-title").value = "";
+        document.getElementById("fb-content").value = "";
+        trackEvent("feedback_submit", { category: payload.category });
+        showToast(zh ? "✅ 审查通过！感谢你的建议" : "✅ Approved & published! Thank you");
+        loadFeedbackList();
+      } catch (err) {
+        showToast(zh ? "当前为离线模式或网络异常，提交失败" : "Offline or network error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
     if (!state.themePicked) state.theme = "swiss-tech";
     applyTheme(state.theme);
     syncUI();
@@ -3462,11 +3752,10 @@
       const traitTxt = card.trait ? card.trait[state.lang] : card.desc[state.lang];
       const loreTxt = card.lore ? card.lore[state.lang] : card.flavor[state.lang];
       const synTxt = card.synergy ? card.synergy[state.lang] : (state.lang === "zh" ? "系统核心组件" : "Core System Relic");
-      const appraisal = [
-        card.rarityReason ? card.rarityReason[state.lang] : "",
-        sealKey ? t.seals[sealKey][1] : "",
-        t.editions[inspectedEdition]
-      ].filter(Boolean).join(" · ");
+      const baseAvg = card.isUtility ? "9.5" : (Math.min(9.9, Math.max(5.2, ((card.popVal + card.decVal + card.rmxVal) / 30) + 1.8))).toFixed(1);
+      const myVotes = (() => { try { return JSON.parse(localStorage.getItem("memegacha_card_votes_v1") || "{}"); } catch (e) { return {}; } })();
+      const myV = myVotes[card.id] || "";
+      const zh = state.lang === "zh";
 
       back.innerHTML = `
         <div>
@@ -3485,8 +3774,52 @@
           <div class="back-lbl">${t.backSynLbl}</div>
           <div class="back-txt">${synTxt}</div>
         </div>
-        <div class="back-foot">${appraisal}</div>
+        ${card.isUtility ? "" : `
+        <div class="back-rate-bar" id="back-rate-bar">
+          <button type="button" class="rate-btn ${myV === "up" ? "active" : ""}" data-rvote="up">${zh ? "🔺 顶级" : "🔺 PEAK"}</button>
+          <span class="rate-avg" id="back-rate-avg">${baseAvg}</span>
+          <button type="button" class="rate-btn ${myV === "down" ? "active" : ""}" data-rvote="down">${zh ? "🔻 拉完了" : "🔻 MID"}</button>
+        </div>`}
       `;
+
+      if (!card.isUtility) {
+        // Fetch live D1 average score silently
+        fetch(`/api/rate?id=${encodeURIComponent(card.id)}`).then(r => r.json()).then(d => {
+          const avgEl = document.getElementById("back-rate-avg");
+          if (avgEl && d && d.ok && typeof d.score === "number") avgEl.textContent = d.score.toFixed(1);
+        }).catch(() => {});
+
+        back.querySelectorAll("[data-rvote]").forEach(btn => {
+          btn.addEventListener("click", async (ev) => {
+            ev.stopPropagation();
+            const v = btn.getAttribute("data-rvote");
+            const votes = (() => { try { return JSON.parse(localStorage.getItem("memegacha_card_votes_v1") || "{}"); } catch (e) { return {}; } })();
+            if (votes[card.id]) {
+              showToast(zh ? "这张卡你已经评过了" : "Already rated this card");
+              return;
+            }
+            votes[card.id] = v;
+            try { localStorage.setItem("memegacha_card_votes_v1", JSON.stringify(votes)); } catch (e) {}
+            btn.classList.add("active");
+            const avgEl = document.getElementById("back-rate-avg");
+            trackEvent("card_rate", { card: card.id, vote: v });
+            try {
+              const r = await fetch("/api/rate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ cardId: card.id, vote: v })
+              });
+              const d = await r.json();
+              if (avgEl && r.ok && d.ok && typeof d.score === "number") avgEl.textContent = d.score.toFixed(1);
+            } catch (e) {
+              if (avgEl) {
+                const cur = parseFloat(avgEl.textContent) || 7.5;
+                avgEl.textContent = Math.min(9.9, Math.max(2.0, cur + (v === "up" ? 0.2 : -0.3))).toFixed(1);
+              }
+            }
+          });
+        });
+      }
 
       updateInspectButtons();
       document.getElementById("inspect-modal").classList.add("open");

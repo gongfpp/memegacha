@@ -116,3 +116,14 @@
   - Visually inspected all 79 Wikimedia-fetched images via contact sheet; purged 50 mismatched/unrelated images (e.g., bronze wombat for Keyboard Cat, crayon drawing for Cheems, anime fanart for This Is Fine, JetBlue plane for Rickroll) and retained **37 100%-verified real photos** (`0` broken paths).
 - **Next Iteration Plan (v3.0)**:
   - Launch **「主题收集册 (Set Collections)」** + **「9 格镇馆展柜 (Showcase Binder)」** where completing meme sets unlocks exclusive themes & card backs, plus precision-curated real meme photo sourcing for top UR/SSR/SR icons (Pepe, Doge, This Is Fine, Cheems, Rickroll, 金馆长, 姚明, 葛优躺).
+
+## v3.0 — 2026-12-07 16:52 (Strictly Moderated Feedback & Suggestion Board — D1 Backed)
+- **Server-Side Strict Content Moderation (`functions/api/feedback.js`)**:
+  - Built D1-backed suggestion board (`feedback_posts` table) restricted strictly to 3 structured categories: **🃏 新卡牌建议 (`card`)**, **✨ 新功能建议 (`feature`)**, and **🐛 Bug/错图反馈 (`bug`)**.
+  - Multi-layer zero-tolerance moderation engine (with zero-width/punctuation/spacing normalization to prevent obfuscation bypasses) blocking: **NSFW / Adult**, **Terrorism & Extremism**, **Violence / Gore / Self-Harm**, **Politics & Political Figures**, **URLs / Ad Spam**, and **Casual Small Talk / Flooding**.
+  - Added privacy-safe SHA-256 IP rate limiting (max 3 submissions / 10 min) + exact duplicate prevention + community upvotes (`PUT /api/feedback`).
+  - Verified with 9/9 automated unit tests (approved real card/feature ideas; blocked small talk, links, NSFW, violence, terrorism, politics, and spaced bypass attempts).
+- **Clean UI Integration (`index.html`)**:
+  - Accessible via `⚙️ 设置 → 💬 建议与投稿` and footer `Feedback` link (preserving clean Pack #0 stage), with strict XSS-escaped rendering (`escHTML`) and graceful offline fallback.
+- **Next Iteration Plan (v3.1)**:
+  - Launch **「主题收集册 (Set Collections)」** + **「9 格镇馆展柜」** (unlocking new themes/card backs) + **D1 虎扑式卡牌玩家打分** so players can vote on card stats!

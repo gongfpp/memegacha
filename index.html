@@ -1537,6 +1537,284 @@
     .quota-bar-fill.weekly {
       background: linear-gradient(90deg, #60A5FA, #C084FC);
     }
+
+    /* ============================================================
+       v2.8 EXTENSIBLE MULTI-SKIN ENGINE (data-theme contract)
+       Default: rose-gallery (玫瑰金美术馆 + 浮雕画廊藏品卡)
+       Extensible: swiss-tech (瑞士工业钛铝橙), obsidian-chrome (暗夜液态铬金)
+       ============================================================ */
+    :root,
+    :root[data-theme="rose-gallery"] {
+      --bg: #FAF3F4;
+      --bg-grad: radial-gradient(circle at 50% 14%, #FFFDFD 0%, #F7EAEB 58%, #EFE0E2 100%);
+      --surface: rgba(255, 253, 252, 0.92);
+      --surface-2: #F4E7E9;
+      --ink: #2B1E22;
+      --muted: #7C666C;
+      --line: rgba(181, 106, 124, 0.22);
+      --gold: #C26D82;
+      --accent-soft: rgba(194, 109, 130, 0.12);
+      --card-paper: linear-gradient(180deg, #FFFFFF 0%, #FDF8F8 100%);
+      --card-ink: #2B1E22;
+      --card-muted: #7C666C;
+      --card-shadow: 0 18px 38px rgba(105, 58, 70, 0.14), 0 2px 6px rgba(105, 58, 70, 0.08);
+      --card-border-line: rgba(194, 109, 130, 0.34);
+      --card-radius: 14px;
+      --btn-primary-bg: #2B1E22;
+      --btn-primary-ink: #FFFDFC;
+      --btn-accent-bg: linear-gradient(135deg, #D98A9C, #B55E73);
+      --btn-accent-ink: #FFFFFF;
+      --hud-bg: rgba(255, 252, 252, 0.78);
+      --dock-bg: rgba(255, 252, 252, 0.92);
+    }
+
+    :root[data-theme="swiss-tech"] {
+      --bg: #F3F2EE;
+      --bg-grad: linear-gradient(rgba(20,20,22,0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+                 linear-gradient(90deg, rgba(20,20,22,0.045) 1px, transparent 1px) 0 0 / 32px 32px,
+                 #F3F2EE;
+      --surface: #FFFFFF;
+      --surface-2: #EAE8E1;
+      --ink: #141416;
+      --muted: #68665E;
+      --line: rgba(20, 20, 22, 0.15);
+      --gold: #FF4D00;
+      --accent-soft: rgba(255, 77, 0, 0.1);
+      --card-paper: linear-gradient(180deg, #FFFFFF 0%, #F7F6F2 100%);
+      --card-ink: #141416;
+      --card-muted: #66645C;
+      --card-shadow: 0 14px 28px rgba(20, 20, 22, 0.1), 0 1px 3px rgba(20, 20, 22, 0.08);
+      --card-border-line: rgba(20, 20, 22, 0.24);
+      --card-radius: 8px;
+      --btn-primary-bg: #141416;
+      --btn-primary-ink: #FFFFFF;
+      --btn-accent-bg: #FF4D00;
+      --btn-accent-ink: #FFFFFF;
+      --hud-bg: rgba(243, 242, 238, 0.88);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    :root[data-theme="obsidian-chrome"] {
+      --bg: #09090B;
+      --bg-grad: radial-gradient(circle at 50% 16%, #18181F 0%, #09090B 78%);
+      --surface: #14141A;
+      --surface-2: #1E1E27;
+      --ink: #F4F4F5;
+      --muted: #9898A3;
+      --line: rgba(228, 228, 231, 0.14);
+      --gold: #E4E4E7;
+      --accent-soft: rgba(228, 228, 231, 0.1);
+      --card-paper: linear-gradient(180deg, #17171E 0%, #0F0F14 100%);
+      --card-ink: #F4F4F5;
+      --card-muted: #9898A3;
+      --card-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+      --card-border-line: rgba(228, 228, 231, 0.28);
+      --card-radius: 14px;
+      --btn-primary-bg: #F4F4F5;
+      --btn-primary-ink: #09090B;
+      --btn-accent-bg: linear-gradient(135deg, #F4F4F5, #A1A1AA);
+      --btn-accent-ink: #09090B;
+      --hud-bg: rgba(14, 14, 18, 0.72);
+      --dock-bg: rgba(18, 18, 24, 0.9);
+    }
+
+    html, body {
+      background: var(--bg-grad) !important;
+      color: var(--ink) !important;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    /* Theme-aware Buttons, HUD, Modals & Dock */
+    .btn-white { background: var(--btn-primary-bg) !important; color: var(--btn-primary-ink) !important; border-color: var(--btn-primary-bg) !important; }
+    .btn-gold  { background: var(--btn-accent-bg) !important; color: var(--btn-accent-ink) !important; border-color: transparent !important; }
+    .btn-ghost { background: var(--accent-soft) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+    .tab-btn.active { color: var(--gold) !important; border-color: var(--gold) !important; background: var(--accent-soft) !important; }
+    .badge { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+    .zip-track { background: var(--surface) !important; border-color: var(--line) !important; }
+    .zip-knob { background: var(--gold) !important; color: #FFFFFF !important; box-shadow: 0 2px 12px var(--accent-soft) !important; }
+    .zip-fill { background: linear-gradient(90deg, transparent, var(--accent-soft)) !important; }
+    .player-hud { background: var(--hud-bg) !important; border-bottom-color: var(--line) !important; }
+    .hud-pill { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+    .hs-action-dock { background: var(--dock-bg) !important; border-color: var(--line) !important; box-shadow: var(--card-shadow) !important; }
+    .modal-box { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; box-shadow: var(--card-shadow) !important; }
+    .text-input { background: var(--surface-2) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+    .toast { background: var(--ink) !important; color: var(--bg) !important; }
+    .seo-guide, .seo-guide p { color: var(--muted) !important; }
+    .seo-accordion { background: var(--surface) !important; border-color: var(--line) !important; }
+    .seo-accordion > summary { color: var(--ink) !important; }
+    .seo-card { background: var(--surface-2) !important; }
+    .seo-table { background: var(--surface-2) !important; color: var(--ink) !important; }
+    .dark-box, .quota-card, .trophy-item { background: var(--surface) !important; border-color: var(--line) !important; }
+    .filter-pill { background: var(--surface) !important; color: var(--muted) !important; border-color: var(--line) !important; }
+    .filter-pill.active { background: var(--gold) !important; color: #FFFFFF !important; border-color: var(--gold) !important; }
+    :root[data-theme="obsidian-chrome"] .filter-pill.active,
+    :root[data-theme="obsidian-chrome"] .zip-knob { color: #09090B !important; }
+
+    /* ============================================================
+       ORIGINAL GALLERY RELIEF CARD (Zero WikiGacha Thick Gaming Frame!)
+       Clean museum paper/anodized plate + fine double-hairline mat + jewel rarity pill
+       ============================================================ */
+    .card-back {
+      background: var(--card-paper) !important;
+      border: 1.5px solid var(--card-border-line) !important;
+      box-shadow: var(--card-shadow) !important;
+      border-radius: var(--card-radius) !important;
+    }
+    .card-back::before {
+      border-color: var(--line) !important;
+      border-radius: calc(var(--card-radius) - 4px) !important;
+    }
+    .back-emblem {
+      background: var(--accent-soft) !important;
+      border-color: var(--gold) !important;
+      color: var(--gold) !important;
+    }
+    .back-tap-hint { color: var(--muted) !important; }
+
+    .wg-card {
+      padding: 6px !important;
+      border-radius: var(--card-radius) !important;
+      background: var(--card-paper) !important;
+      border: 1px solid var(--card-border-line) !important;
+      box-shadow: var(--card-shadow) !important;
+    }
+    /* Restrained gallery edge accents instead of loud WikiGacha thick plastic borders */
+    .wg-card.r-N    { border-color: rgba(148, 163, 184, 0.45) !important; }
+    .wg-card.r-R    { border-color: rgba(52, 168, 118, 0.55) !important; }
+    .wg-card.r-SR   { border-color: rgba(59, 130, 246, 0.58) !important; }
+    .wg-card.r-SSR  { border-color: rgba(168, 85, 247, 0.65) !important; box-shadow: var(--card-shadow), 0 0 0 1px rgba(168,85,247,0.22) !important; }
+    .wg-card.r-UR   { border-color: rgba(212, 163, 62, 0.85) !important; box-shadow: var(--card-shadow), 0 0 22px rgba(212,163,62,0.24) !important; }
+    .wg-card.r-LR   { border-color: rgba(217, 108, 146, 0.9) !important; box-shadow: var(--card-shadow), 0 0 28px rgba(217,108,146,0.32) !important; }
+    .wg-card.r-ITEM { border-color: var(--gold) !important; }
+
+    /* Top museum foil ribbon accent */
+    .wg-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 14px; right: 14px; height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--gold);
+      opacity: 0.7;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .wg-card.r-N::before   { background: #94A3B8; opacity: 0.45; }
+    .wg-card.r-R::before   { background: #2EA876; opacity: 0.8; }
+    .wg-card.r-SR::before  { background: #3B82F6; opacity: 0.85; }
+    .wg-card.r-SSR::before { background: linear-gradient(90deg, #C084FC, #EC4899); opacity: 0.95; }
+    .wg-card.r-UR::before  { background: linear-gradient(90deg, #EAB308, #F59E0B, #FEF08A); opacity: 1; }
+    .wg-card.r-LR::before  { background: linear-gradient(90deg, #F472B6, #F59E0B, #38BDF8, #A855F7); opacity: 1; height: 4px; }
+
+    .wg-inner {
+      background: transparent !important;
+      border: 1px solid var(--line) !important;
+      border-radius: calc(var(--card-radius) - 4px) !important;
+    }
+    .wg-head {
+      background: transparent !important;
+      border-bottom: 1px solid var(--line) !important;
+      padding: 8px 10px 6px !important;
+    }
+    .wg-rar {
+      font-family: var(--font-mono) !important;
+      font-size: 10px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--gold) !important;
+      border: 1px solid var(--line);
+    }
+    .wg-card.r-N .wg-rar   { color: #64748B !important; background: rgba(148,163,184,0.14); }
+    .wg-card.r-R .wg-rar   { color: #15803D !important; background: rgba(34,197,94,0.14); }
+    .wg-card.r-SR .wg-rar  { color: #1D4ED8 !important; background: rgba(59,130,246,0.14); }
+    .wg-card.r-SSR .wg-rar { color: #7E22CE !important; background: rgba(168,85,247,0.14); }
+    .wg-card.r-UR .wg-rar  { color: #A16207 !important; background: rgba(234,179,8,0.18); }
+    .wg-card.r-LR .wg-rar  { color: #BE185D !important; background: linear-gradient(135deg, rgba(244,114,182,0.22), rgba(168,85,247,0.22)); }
+    :root[data-theme="obsidian-chrome"] .wg-card.r-R .wg-rar   { color: #86EFAC !important; }
+    :root[data-theme="obsidian-chrome"] .wg-card.r-SR .wg-rar  { color: #93C5FD !important; }
+    :root[data-theme="obsidian-chrome"] .wg-card.r-SSR .wg-rar { color: #E9D5FF !important; }
+    :root[data-theme="obsidian-chrome"] .wg-card.r-UR .wg-rar  { color: #FEF08A !important; }
+    :root[data-theme="obsidian-chrome"] .wg-card.r-LR .wg-rar  { color: #F9A8D4 !important; }
+
+    .wg-title { color: var(--card-ink) !important; font-weight: 700 !important; }
+    .wg-media {
+      margin: 7px 8px 0;
+      width: calc(100% - 16px) !important;
+      height: 142px !important;
+      border-radius: 8px;
+      border: 1px solid var(--line) !important;
+      background: var(--surface-2) !important;
+    }
+    .wg-desc { color: var(--card-ink) !important; opacity: 0.86; }
+    .wg-flavor { color: var(--gold) !important; border-top-color: var(--line) !important; }
+    .wg-stats {
+      background: var(--accent-soft) !important;
+      border-top-color: var(--line) !important;
+    }
+    .wg-stat-cell { border-right-color: var(--line) !important; }
+    .wg-stat-lbl { color: var(--card-muted) !important; }
+
+    /* Crisp Stat Contrast on Light Gallery Paper */
+    .val-t1 { color: var(--card-muted) !important; }
+    .val-t2 { color: #2563EB !important; text-shadow: none !important; }
+    .val-t3 {
+      background: linear-gradient(180deg, #B45309 0%, #D97706 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 1px 4px rgba(217,119,6,0.28)) !important;
+    }
+    :root[data-theme="obsidian-chrome"] .val-t2 { color: #93C5FD !important; }
+    :root[data-theme="obsidian-chrome"] .val-t3 {
+      background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+
+    /* Archival Plate for unphotographed cards adapted to theme */
+    .wg-plate {
+      background: radial-gradient(circle at 50% 38%, var(--accent-soft), var(--surface-2) 78%) !important;
+    }
+    .wg-plate-wm { color: var(--card-ink) !important; text-shadow: none !important; opacity: 0.88; }
+    .wg-plate-sub { color: var(--card-muted) !important; }
+    .wg-plate-era { color: var(--gold) !important; }
+
+    /* Archival Inspect Back adapted to theme */
+    .inspect-back {
+      background: var(--card-paper) !important;
+      border-color: var(--gold) !important;
+      box-shadow: var(--card-shadow) !important;
+    }
+    .back-title, .back-txt { color: var(--card-ink) !important; }
+    .back-block { background: var(--surface-2) !important; border-color: var(--line) !important; }
+    .back-trait { background: var(--accent-soft) !important; border-color: var(--gold) !important; }
+    .back-foot { color: var(--card-muted) !important; border-top-color: var(--line) !important; }
+
+    /* Skin Selector Modal Cards */
+    .skin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .skin-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .skin-opt:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .skin-opt.active { border-color: var(--gold); background: var(--accent-soft); }
+    .skin-swatches { display: flex; gap: 4px; flex-shrink: 0; }
+    .skin-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
   </style>
 </head>
 <body>
@@ -1556,6 +1834,7 @@
       <button class="tab-btn hidden" id="nav-daily">🎁 签到</button>
       <button class="tab-btn hidden" id="nav-trophies">🏆 成就</button>
       <button class="tab-btn tab-alert hidden" id="nav-redeem">🎁 兑换码</button>
+      <button class="tab-btn" id="btn-skin" title="Theme / Skin">🎨</button>
       <button class="tab-btn" id="btn-sound" title="Sound">🔊</button>
       <button class="tab-btn" id="btn-lang">中文 / EN</button>
     </nav>
@@ -1824,6 +2103,16 @@
     </div>
   </div>
 
+  <!-- THEME / SKIN SWITCHER MODAL (Extensible Skin Platform Foundation) -->
+  <div class="modal-bg" id="skin-modal">
+    <div class="modal-box" style="max-width:440px;">
+      <button class="modal-close" id="skin-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:4px;" id="skin-title">主题与卡牌皮肤</h3>
+      <p style="font-size:12px;color:var(--muted);" id="skin-desc">一键切换整站美术风格、3D 铝箔包装质感与卡牌装裱效果（已预留皮肤扩展架构）。</p>
+      <div class="skin-grid" id="skin-grid"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script src="./cards_data.js"></script>
@@ -2089,6 +2378,58 @@
     /* ============================================================
        3. STATE & STORAGE
        ============================================================ */
+    /* ============================================================
+       EXTENSIBLE SKIN & THEME REGISTRY (UI + Card Style + 3D Foil)
+       Add any future skin object here to extend the skin platform!
+       ============================================================ */
+    const THEMES = {
+      "rose-gallery": {
+        id: "rose-gallery",
+        swatches: ["#FAF3F4", "#D98A9C", "#2B1E22"],
+        name: { zh: "玫瑰金美术馆（默认）", en: "Rose-Milk Gallery (Default)" },
+        desc: { zh: "暖粉灰画纸 + 浮雕发丝藏品卡 + 香槟玫瑰金 3D 铝箔包", en: "Warm rose-milk paper, gallery relief cards & champagne rose foil" },
+        packs: {
+          basic: { bg1: "#F6E7EA", bg2: "#D8B3BC", ink: "#2B1E22", ring: "#C26D82", vol: "ARCHIVE · VOL.01", title: "MEMEGACHA", sub: "03 EXHIBITION CARDS" },
+          retro: { bg1: "#ECE6E2", bg2: "#C2B5AD", ink: "#292220", ring: "#B08968", vol: "RETRO · VOL.02", title: "怀旧典藏", sub: "50-CARD ARCHIVE · FOIL+" },
+          zh:    { bg1: "#FCE8EC", bg2: "#E2A9B7", ink: "#3A1A24", ring: "#C95B77", vol: "MANDARIN · VOL.03", title: "华语模因", sub: "GALLERY EDITION" },
+          en:    { bg1: "#EAEAF5", bg2: "#BFC2DC", ink: "#1F2238", ring: "#6E74A8", vol: "GLOBAL · VOL.04", title: "GLOBAL LORE", sub: "GALLERY EDITION" }
+        }
+      },
+      "swiss-tech": {
+        id: "swiss-tech",
+        swatches: ["#F3F2EE", "#FF4D00", "#141416"],
+        name: { zh: "瑞士工业精密风", en: "Swiss Industrial Precision" },
+        desc: { zh: "建筑网格桌面 + 国际信号橙 + 原色拉丝钛铝箔包", en: "Drafting grid desk, signal orange & raw brushed titanium foil" },
+        packs: {
+          basic: { bg1: "#EAEAE6", bg2: "#B8B8B2", ink: "#141416", ring: "#FF4D00", vol: "SPEC · 01 / BASIC", title: "MEMEGACHA", sub: "03 SPECIMEN UNITS" },
+          retro: { bg1: "#E4E1DA", bg2: "#A8A298", ink: "#1C1917", ring: "#FF4D00", vol: "SPEC · 02 / RETRO", title: "Y2K RETRO", sub: "50 UNITS · FOIL+" },
+          zh:    { bg1: "#F4ECE4", bg2: "#D4B59E", ink: "#1C1410", ring: "#FF4D00", vol: "SPEC · 03 / CN", title: "CN MEME", sub: "LIMITED ARCHIVE" },
+          en:    { bg1: "#E6EBF0", bg2: "#AEB9C7", ink: "#111827", ring: "#FF4D00", vol: "SPEC · 04 / EN", title: "GLOBAL", sub: "LIMITED ARCHIVE" }
+        }
+      },
+      "obsidian-chrome": {
+        id: "obsidian-chrome",
+        swatches: ["#09090B", "#E4E4E7", "#A1A1AA"],
+        name: { zh: "暗夜液态铬金", en: "Obsidian Liquid Chrome" },
+        desc: { zh: "火山哑光黑 + 1px 铬银发丝线 + 东京设计馆暗黑质感", en: "Architectural matte obsidian, liquid chrome & museum spotlight" },
+        packs: {
+          basic: { bg1: "#2A2A32", bg2: "#101014", ink: "#F4F4F5", ring: "#E4E4E7", vol: "EDITION · 01", title: "MEMEGACHA", sub: "03 ARCHIVAL PLATES" },
+          retro: { bg1: "#302D2A", bg2: "#161412", ink: "#F5F5F4", ring: "#D6D3D1", vol: "EDITION · 02", title: "RETRO Y2K", sub: "50 PLATES · FOIL+" },
+          zh:    { bg1: "#33222A", bg2: "#140D11", ink: "#FDF2F8", ring: "#F472B6", vol: "EDITION · 03", title: "华语典藏", sub: "CURATED SET" },
+          en:    { bg1: "#1E2538", bg2: "#0D111C", ink: "#EFF6FF", ring: "#93C5FD", vol: "EDITION · 04", title: "GLOBAL", sub: "CURATED SET" }
+        }
+      }
+    };
+
+    function applyTheme(themeId) {
+      const id = THEMES[themeId] ? themeId : "rose-gallery";
+      state.theme = id;
+      document.documentElement.setAttribute("data-theme", id);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", THEMES[id].swatches[0]);
+      if (glPack && glPack.ok) refreshPackTex();
+    }
+
     const SAVE_KEY = "memegacha_hs_v2";
     function detectLang() {
       try { return (navigator.language || "zh").toLowerCase().startsWith("zh") ? "zh" : "en"; }
@@ -2097,6 +2438,7 @@
     function initialState() {
       return {
         lang: detectLang(),
+        theme: "rose-gallery",
         activePackType: "basic",
         packs: { basic: 3, retro: 0, zh: 0, en: 0 },
         totalOpened: 0,
@@ -2473,19 +2815,15 @@
     };
 
     function paintPackFaces(packType) {
-      const themes = {
-        basic: { bg1: "#F4F2EC", bg2: "#D8D3C7", ink: "#141417", vol: "VOL.01 · BASIC", title: "MEME", sub: "3 SEALED CARDS" },
-        retro: { bg1: "#E5E7EB", bg2: "#A8A29E", ink: "#292524", vol: "VOL.04 · RETRO Y2K", title: "怀旧复古", sub: "50-CARD ARCHIVE · FOIL+" },
-        zh:    { bg1: "#FEF3C7", bg2: "#E6C174", ink: "#451A03", vol: "VOL.02 · MANDARIN", title: "华语模因", sub: "3 SEALED CARDS" },
-        en:    { bg1: "#DBEAFE", bg2: "#93C5FD", ink: "#1E3A8A", vol: "VOL.03 · WESTERN", title: "WESTERN", sub: "3 SEALED CARDS" }
-      };
-      const cfg = themes[packType] || themes.basic;
+      const curTheme = THEMES[state.theme] || THEMES["rose-gallery"];
+      const cfg = curTheme.packs[packType] || curTheme.packs.basic;
 
       const cf = document.createElement("canvas");
       cf.width = 768; cf.height = 1080;
       const ctx = cf.getContext("2d");
       const grad = ctx.createLinearGradient(0, 0, 768, 1080);
-      grad.addColorStop(0, cfg.bg1); grad.addColorStop(0.5, "#FFFFFF"); grad.addColorStop(1, cfg.bg2);
+      const isDarkPack = state.theme === "obsidian-chrome";
+      grad.addColorStop(0, cfg.bg1); grad.addColorStop(0.5, isDarkPack ? "#3A3A44" : "#FFFDFD"); grad.addColorStop(1, cfg.bg2);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, 768, 1080);
 
       ctx.fillStyle = "rgba(20,20,23,0.08)";
@@ -2500,13 +2838,13 @@
 
       const cx = 384, cy = 476;
       ctx.beginPath(); ctx.arc(cx, cy, 146, 0, Math.PI * 2); ctx.fillStyle = "#141417"; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy, 130, 0, Math.PI * 2); ctx.strokeStyle = "#F5C542"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 130, 0, Math.PI * 2); ctx.strokeStyle = cfg.ring || "#C26D82"; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = "#FFFFFF"; ctx.font = "800 96px Georgia, serif"; ctx.fillText("M", cx, cy + 34);
 
       ctx.fillStyle = cfg.ink; ctx.font = "800 68px Georgia, serif"; ctx.fillText(cfg.title, 384, 742);
-      ctx.font = "700 22px monospace"; ctx.fillStyle = "rgba(20,20,23,0.62)"; ctx.fillText(cfg.sub, 384, 792);
+      ctx.font = "700 22px monospace"; ctx.fillStyle = isDarkPack ? "rgba(244,244,245,0.65)" : "rgba(43,30,34,0.62)"; ctx.fillText(cfg.sub, 384, 792);
       ctx.fillStyle = cfg.ink; ctx.fillRect(244, 834, 280, 44);
-      ctx.fillStyle = "#FFFFFF"; ctx.font = "700 18px monospace"; ctx.fillText("SWIPE TO OPEN", 384, 862);
+      ctx.fillStyle = isDarkPack ? "#09090B" : "#FFFFFF"; ctx.font = "700 18px monospace"; ctx.fillText("SWIPE TO OPEN", 384, 862);
 
       const cb = document.createElement("canvas");
       cb.width = 768; cb.height = 1080;
@@ -2835,7 +3173,45 @@
 
           glPack.opening = false; glPack.fly = 0; glPack.glow = 0; glPack.scale = 1; glPack.alpha = 1;
           setTearAmount(0);
-          syncUI();
+          function renderSkinModal() {
+      const zh = state.lang === "zh";
+      document.getElementById("skin-title").textContent = zh ? "主题与卡牌皮肤" : "Themes & Card Skins";
+      document.getElementById("skin-desc").textContent = zh
+        ? "一键切换整站界面、3D 铝箔包装材质与卡牌装裱风格（后续可扩展更多限定皮肤）。"
+        : "Switch UI palette, 3D WebGL foil material & card framing instantly.";
+      const grid = document.getElementById("skin-grid");
+      grid.innerHTML = Object.values(THEMES).map(th => `
+        <button class="skin-opt ${state.theme === th.id ? "active" : ""}" data-tid="${th.id}" type="button">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:var(--ink);">${th.name[state.lang]} ${state.theme === th.id ? "✓" : ""}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${th.desc[state.lang]}</div>
+          </div>
+          <div class="skin-swatches">
+            ${th.swatches.map(c => `<span class="skin-dot" style="background:${c};"></span>`).join("")}
+          </div>
+        </button>
+      `).join("");
+      grid.querySelectorAll("[data-tid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-tid");
+          applyTheme(tid);
+          saveState();
+          renderSkinModal();
+          trackEvent("theme_switch", { theme: tid });
+          showToast(zh ? `已切换皮肤：${THEMES[tid].name.zh}` : `Theme switched: ${THEMES[tid].name.en}`);
+        });
+      });
+    }
+
+    document.getElementById("btn-skin").addEventListener("click", () => {
+      renderSkinModal();
+      document.getElementById("skin-modal").classList.add("open");
+    });
+    document.getElementById("skin-close").addEventListener("click", () => document.getElementById("skin-modal").classList.remove("open"));
+    document.getElementById("skin-modal").addEventListener("click", (e) => { if (e.target.id === "skin-modal") e.target.classList.remove("open"); });
+
+    applyTheme(state.theme);
+    syncUI();
         }
       }
       requestAnimationFrame(stepAnim);

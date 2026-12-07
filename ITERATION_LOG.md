@@ -89,3 +89,13 @@
   - Verified distribution: Avg stat by rarity **`N: 46 · R: 54 · SR: 62 · SSR: 70 · UR: 77 · LR: 86`**; **`54 / 220` (24.5%)** reach Gold 90+; only **`14 / 220` (6.4%)** true legends break **`100+ EX`**.
 - **Next Iteration Plan (v2.8 — ~02:00 Scheduled Run)**:
   - Finish batch-fetching remaining missing card photos + complete Basic Pack (`59 → 120/120`, 281 total) + launch **Themed Mini-Collections (主题收集册)** & **9-Slot Showcase Binder**.
+
+## v2.8 — 2026-12-07 10:57 (Rose-Milk Gallery Redesign + Extensible Multi-Skin Platform Engine)
+- **Original Award-Grade Visual Direction — 「玫瑰金美术馆 (Rose-Milk Gallery)」(Default)**:
+  - Completely replaced the WikiGacha-like thick metallic gaming borders + dark inner well with an original **Gallery Relief Plate** aesthetic: warm rose-milk gallery paper (`#FAF3F4`), deep plum-charcoal typography (`#2B1E22`), 1px rose-gold hairlines (`#C26D82`), crisp top rarity foil ribbon, pastel rarity pill badges, framed recessed artwork window, and light-paper optimized stat contrast.
+  - Upgraded WebGL1 3D foil pack textures dynamically to champagne rose-gold matte foil (plus theme-matched Retro / Mandarin / Global palettes).
+- **Extensible Multi-Skin Architecture (`data-theme` CSS Contract + `THEMES` Registry)**:
+  - Decoupled all UI surfaces, card framing, button tokens, HUD, modals, and WebGL 3D foil pack palettes into a plugin-ready `THEMES` registry + `[data-theme="..."]` CSS variables.
+  - Preloaded 3 live switchable award-grade themes via top-bar `🎨` button (`theme_switch` telemetry): **玫瑰金美术馆 (Default)**, **瑞士工业精密风 (`swiss-tech`)**, and **暗夜液态铬金 (`obsidian-chrome`)** — ready to add unlimited unlockable UI/card/foil skins later.
+- **Next Iteration Plan (v2.9)**:
+  - Complete remaining 61 Basic Pack cards (`59 → 120/120`, 281 total) + finish fetching missing card photos into `assets/` + add **Themed Mini-Collections (主题收集册)** that reward exclusive unlockable Skins & Card Backs!

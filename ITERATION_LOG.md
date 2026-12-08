@@ -127,3 +127,25 @@
   - Accessible via `⚙️ 设置 → 💬 建议与投稿` and footer `Feedback` link (preserving clean Pack #0 stage), with strict XSS-escaped rendering (`escHTML`) and graceful offline fallback.
 - **Next Iteration Plan (v3.1)**:
   - Launch **「主题收集册 (Set Collections)」** + **「9 格镇馆展柜」** (unlocking new themes/card backs) + **D1 虎扑式卡牌玩家打分** so players can vote on card stats!
+
+## v3.1 — 2026-12-07 18:05 (9-Point Playtest Overhaul: Settings Fix, Open Board, 4-Pack Art, Multi-Seals, Dex Sets & Level System)
+- **Settings & Open Feedback Board**: Fixed boot-scope bug that prevented `⚙️ 设置` from opening before ripping a pack; switched `functions/api/feedback.js` to open mode (removed keyword censorship, retained 10s anti-flood & XSS escape).
+- **Cancelable Card-Back Rating**: Upgraded `functions/api/rate.js` and card-back `🔺 顶级 / 🔻 拉完了` buttons to support cancelling and switching votes cleanly.
+- **Wax Seal UX & Multi-Seal Stack (Up to 4)**: Cards can now wear up to 4 simultaneous wax seals (`pop/niche`, `era`, `dec/real`, `rmx`) stacked cleanly on the right edge; clicking a seal shows its tooltip toast without flipping the card.
+- **4 Distinct 3D Pack Designs**: Upgraded `paintPackFaces` so Basic (Swiss precision crosshair), Retro (VHS dual-reel + SMPTE color bars), Mandarin (vermilion chop seal), and Western (pop-art halftone comic banner) each have completely different 3D foil artwork.
+- **Inspect Modal Button Contrast**: Styled `#inspect-modal .btn-ghost` as crisp high-contrast frosted pills so buttons remain 100% legible over dark backdrops.
+- **Dex Themed Set Collections Sub-Tab**: Added 8 themed sets inside `#view-dex` (`🃏 卡牌图鉴` | `📚 主题收集册`) with pack + XP claim rewards.
+- **Level / XP / Quests / Trophies Hub**: Replaced HUD `UR+ / EX` with `⭐ Lv.X` + XP bar opening the unified progression modal (added 2 Set Collection achievements).
+- **Next Iteration Plan (v3.2)**: Curated visual-QA batch image sourcing (20–30 top UR/SSR/SR meme icons per batch, 100% high-res inspected before binding) + objective popularity anchoring via Wikipedia/encyclopedia traffic.
+
+## v3.2 + v3.3 — 2026-12-08 18:40 (Award-Grade Visual Craft + Objective Popularity Anchoring)
+- **v3.3 Visual & Tactile Craft Overhaul (`index.html`)**:
+  - **Matte Paper Grain × Spot Foil Specular**: Added fine micro-grain cotton/anodized texture on `.wg-inner::after` paired with moving `.wg-spot-glint` specular highlight driven by tilt (`--mx / --my`).
+  - **Recessed Gallery Aperture**: Added subtle inner bevel shadows & unified film color polish (`contrast(1.03) saturate(1.05)`) across all `.wg-media` windows.
+  - **EX 100+ 3-Layer 3D Pop-Out Parallax + Mobile Gyroscope**: EX legend cards (`.is-ex-card`) elevate artwork (`translateZ(16px)`) and seals/badges (`translateZ(28px)`) with real 3D depth, driven by mouse on desktop and `DeviceOrientation` gyroscope on mobile.
+  - **UR / LR / EX Laser Scan Ceremony**: Added signal-orange/gold horizontal `.laser-scan-beam` sweep + precision scanner synth (`playLaserScan`) before high-rarity pack bursts.
+  - **Theme-Aware Procedural Audio**: Differentiated `playZipTick` acoustics per skin (`swiss-tech` mechanical click, `rose-gallery` warm chime, `obsidian-chrome` metallic watch tick).
+- **v3.2 Objective Popularity Anchoring (`cards_data.js`)**:
+  - Anchored 23 globally verifiable icon cards to real cultural-reach tiers while preserving the v2.7 rarity spread.
+- **Next Iteration Plan (v3.4)**:
+  - Promote next visually-audited Wikipedia PageImages batch into `assets/` + launch **PSA 1–10 Grading Slab & 0.3% Misprint Easter Egg** + **9-Slot Shareable Museum Showcase**.

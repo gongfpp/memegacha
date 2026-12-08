@@ -1929,6 +1929,219 @@
       min-width: 38px;
       text-align: center;
     }
+
+    /* v3.1 High-Contrast Inspect Modal Buttons (Fixes dark text on dark modal overlay) */
+    #inspect-modal .btn-ghost {
+      background: rgba(255, 255, 255, 0.92) !important;
+      color: #141416 !important;
+      border-color: rgba(255, 255, 255, 0.96) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    #inspect-modal .btn-ghost:hover {
+      background: #FFFFFF !important;
+      transform: translateY(-1px);
+    }
+
+    /* v3.1 Multi-Seal Stack (Up to 4 Simultaneous Wax Seals per Card) */
+    .wax-seal-stack {
+      position: absolute;
+      top: 38px;
+      right: 10px;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .wax-seal-stack .wax-seal {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      width: 31px;
+      height: 31px;
+      font-size: 9.5px;
+      cursor: pointer !important;
+      transition: transform 0.14s ease;
+    }
+    .wax-seal-stack .wax-seal:hover { transform: scale(1.16) rotate(0deg); }
+    .wax-seal.seal-real { background: radial-gradient(circle at 32% 30%, #34D399, #047857); }
+    @media (max-width: 640px) {
+      .wax-seal-stack { top: 28px; right: 6px; gap: 3px; }
+      .wax-seal-stack .wax-seal { width: 24px; height: 24px; font-size: 8px; }
+    }
+
+    /* v3.1 Dex Sub-Tabs & Themed Set Collections */
+    .dex-subtabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .set-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .set-card.complete {
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px var(--accent-soft);
+    }
+    .set-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .set-chip {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .set-chip.owned {
+      color: var(--ink);
+      border-color: var(--gold);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* v3.1 Level & XP Banner inside Unified Progression Modal */
+    .lv-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lv-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lv-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       v3.3 AWARD-GRADE CRAFT: MATTE PAPER GRAIN × SPOT FOIL × EX 3D PARALLAX
+       ============================================================ */
+    .wg-card {
+      overflow: visible;
+    }
+    /* Fine tactile matte cotton paper / sandblasted anodized micro-grain */
+    .wg-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(0,0,0,0.65) 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+      z-index: 6;
+    }
+    /* Spot Foil moving specular highlight (strictly refined, never cheap neon wash) */
+    .wg-spot-glint {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 10;
+      opacity: calc(var(--holo, 0) * 0.55);
+      background: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.12) 38%,
+        transparent 72%);
+      mix-blend-mode: soft-light;
+      transition: opacity 0.2s ease;
+    }
+    /* Unified Recessed Gallery Aperture for all card artwork */
+    .wg-media {
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .wg-media img {
+      filter: contrast(1.03) saturate(1.05);
+    }
+
+    /* EX 100+ Legend Cards: 3-Layer 3D Pop-Out Parallax */
+    .wg-card.is-ex-card {
+      transform-style: preserve-3d;
+    }
+    .wg-card.is-ex-card .wg-inner {
+      transform-style: preserve-3d;
+    }
+    .wg-card.is-ex-card .wg-media {
+      transform: translateZ(16px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22), inset 0 1px 4px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease;
+    }
+    .wg-card.is-ex-card .wax-seal-stack,
+    .wg-card.is-ex-card .ed-chip,
+    .wg-card.is-ex-card .wg-star {
+      transform: translateZ(28px);
+    }
+    .wg-card.is-ex-card::after {
+      content: "EX · PARALLAX";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(24px);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #141416;
+      color: #FDE047;
+      border: 1px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    /* UR / LR / EX Laser Scan Ceremony Beam across #gl-stage */
+    .laser-scan-beam {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      top: 12%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 25%, #FFFFFF 50%, var(--gold) 75%, transparent 100%);
+      box-shadow: 0 0 18px var(--gold), 0 0 38px var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .laser-scan-beam.scanning {
+      animation: laserSweep 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes laserSweep {
+      0%   { top: 10%; opacity: 0; transform: scaleX(0.4); }
+      15%  { opacity: 1; transform: scaleX(1); }
+      85%  { opacity: 1; transform: scaleX(1.04); }
+      100% { top: 88%; opacity: 0; transform: scaleX(0.6); }
+    }
   </style>
 </head>
 <body>
@@ -1956,7 +2169,7 @@
   <div class="player-hud hidden" id="player-hud">
     <button class="hud-pill" id="hud-packs" type="button">📦 <span id="hud-packs-txt">已拆 0 包</span></button>
     <button class="hud-pill" id="hud-dex" type="button">🃏 <span id="hud-dex-txt">图鉴 0/100</span> <span class="hud-bar"><span class="hud-bar-fill" id="hud-dex-fill" style="width:0%"></span></span></button>
-    <button class="hud-pill" id="hud-luck" type="button">✨ <span id="hud-luck-txt">UR+ 0 · EX 0</span></button>
+    <button class="hud-pill" id="hud-luck" type="button">⭐ <span id="hud-luck-txt">Lv.1</span> <span class="hud-bar"><span class="hud-bar-fill" id="hud-xp-fill" style="width:0%"></span></span></button>
     <button class="hud-pill" id="hud-tower" type="button">⚔️ <span id="hud-tower-txt">爬塔 F.1</span></button>
     <button class="hud-pill" id="hud-streak" type="button">⏱️ <span id="hud-streak-txt">额度 3/3 · 周 5/5</span></button>
     <button class="hud-pill hidden" id="hud-recycle" type="button">♻️ <span id="hud-recycle-txt">回收 0/10</span></button>
@@ -1977,6 +2190,7 @@
 
         <div class="gl-stage" id="gl-stage">
           <div class="rarity-aura" id="rarity-aura"></div>
+          <div class="laser-scan-beam" id="laser-scan-beam"></div>
           <canvas id="pack-gl"></canvas>
         </div>
 
@@ -2007,12 +2221,20 @@
       </div>
     </section>
 
-    <!-- DEX VIEW -->
+    <!-- DEX VIEW (Cards + Themed Set Collections Sub-Tab) -->
     <section id="view-dex" class="panel hidden">
       <div class="panel-head">
-        <h2 class="panel-title" id="dex-title">模因图鉴</h2>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h2 class="panel-title" id="dex-title">模因图鉴</h2>
+          <div class="dex-subtabs">
+            <button type="button" class="filter-pill active" id="dex-sub-cards">🃏 卡牌图鉴</button>
+            <button type="button" class="filter-pill" id="dex-sub-sets">📚 主题收集册</button>
+          </div>
+        </div>
         <span class="badge" id="dex-stats">0 / 0</span>
       </div>
+      <div id="dex-sets-wrap" class="sets-grid hidden"></div>
+      <div id="dex-cards-wrap" style="display:flex;flex-direction:column;gap:14px;">
       <div class="dex-controls">
         <div class="dex-filters" id="dex-filters"></div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2026,6 +2248,7 @@
       </div>
       <div id="dex-pool-bars" style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11px;color:var(--muted);"></div>
       <div class="dex-grid" id="dex-grid"></div>
+      </div>
     </section>
 
     <!-- SHOP VIEW -->
@@ -2210,9 +2433,10 @@
     <div class="modal-box" style="max-width:480px;">
       <button class="modal-close" id="trophies-close">✕</button>
       <div style="display:flex;align-items:baseline;justify-content:space-between;padding-right:34px;">
-        <h3 style="font-family:var(--font-serif);font-size:19px;" id="trophies-title">成就奖杯</h3>
-        <span class="badge" id="trophies-progress">0 / 8</span>
+        <h3 style="font-family:var(--font-serif);font-size:19px;" id="trophies-title">等级 · 任务 · 成就</h3>
+        <span class="badge" id="trophies-progress">0 / 10</span>
       </div>
+      <div class="lv-banner" id="lv-banner"></div>
       <div class="trophy-list" id="trophy-list"></div>
     </div>
   </div>
@@ -2239,7 +2463,7 @@
       <button class="modal-close" id="fb-close">✕</button>
       <h3 style="font-family:var(--font-serif);font-size:19px;" id="fb-modal-title">💬 建议箱 · 新卡与功能投稿</h3>
       <div class="fb-rules" id="fb-rules-box">
-        🛡️ <strong>严格内容审查：</strong>仅接受「新卡牌投稿」「新功能建议」「Bug/错图反馈」。严禁闲聊灌水、广告外链、NSFW、暴力血腥、恐怖主义及政治相关内容，违规将被系统自动拦截。
+        💬 <strong>自由建议与投稿：</strong>欢迎提交新卡牌创意、新功能建议或 Bug / 错图反馈，支持给喜欢的建议点赞。
       </div>
 
       <form class="fb-form" id="fb-form">
@@ -2347,7 +2571,8 @@
           pop: ["破圈", "绯红破圈蜡封：全网普及度 ≥ 90，极具大众穿透力"],
           niche: ["深水", "暗紫深水蜡封：硬核圈层门槛 ≥ 90，碎片回收价值更高"],
           era: ["元老", "鎏金元老蜡封：2000 年及以前的古早互联网/实体活化石"],
-          dec: ["解构", "靛蓝解构蜡封：被互联网彻底玩坏的荒诞解构神物"],
+          dec: ["解构", "靛蓝解构蜡封：解构指数 ≥ 90，被互联网彻底玩坏的荒诞神物"],
+          real: ["写实", "翠绿写实蜡封：写实指数 ≥ 90，历经岁月检验的硬核实体"],
           rmx: ["二创", "棱镜二创神印：二创活性 ≥ 95 或破格 EX，万物皆可改"]
         },
         editions: {
@@ -2430,6 +2655,7 @@
           niche: ["DEEP", "Violet Deep-Lore Seal: Cult threshold ≥ 90"],
           era: ["OG", "Gold Veteran Seal: Classic relic from 2000 or earlier"],
           dec: ["META", "Indigo Meta Seal: Deconstruction index ≥ 90"],
+          real: ["REAL", "Emerald Real Seal: Realism index ≥ 90"],
           rmx: ["REMIX", "Prism Remix Seal: Remixability ≥ 95 or EX break"]
         },
         editions: {
@@ -2510,14 +2736,20 @@
       }
     };
 
+    function getCardSeals(card) {
+      if (!card || card.isUtility) return [];
+      const seals = [];
+      if (card.popSide === "pop" && card.popVal >= 90) seals.push("pop");
+      else if (card.popSide === "niche" && card.popVal >= 90) seals.push("niche");
+      if (card.year && card.year <= 2000) seals.push("era");
+      if (card.decSide === "dec" && card.decVal >= 90) seals.push("dec");
+      else if (card.decSide === "real" && card.decVal >= 90) seals.push("real");
+      if (card.rmxSide === "rmx" && card.rmxVal >= 90) seals.push("rmx");
+      return seals.slice(0, 4);
+    }
     function getPrimarySeal(card) {
-      if (card.isUtility) return null;
-      if (card.rmxSide === "rmx" && card.rmxVal >= 95) return "rmx";
-      if (card.popSide === "niche" && card.popVal >= 90) return "niche";
-      if (card.decSide === "dec" && card.decVal >= 90) return "dec";
-      if (card.year <= 2000) return "era";
-      if (card.popSide === "pop" && card.popVal >= 90) return "pop";
-      return null;
+      const s = getCardSeals(card);
+      return s.length ? s[0] : null;
     }
 
     function rollEdition(packType = "basic") {
@@ -2623,6 +2855,8 @@
         qwLeft: 5,
         quotaClaims: 0,
         claimedTrophies: {},
+        claimedSets: {},
+        bonusXp: 0,
         claimedGifts: {},
         fastReveal: false,
         dexFilter: "all",
@@ -2649,6 +2883,7 @@
           favorites: p.favorites || {},
           serials: p.serials || {},
           claimedTrophies: p.claimedTrophies || {},
+          claimedSets: p.claimedSets || {},
           claimedGifts: p.claimedGifts || {}
         });
       } catch (e) { return initialState(); }
@@ -2678,12 +2913,31 @@
     function playZipTick(p) {
       haptic(8);
       const ctx = getAudio(); if (!ctx) return;
+      const th = state.theme || "swiss-tech";
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "triangle"; o.frequency.value = 500 + p * 980;
-      g.gain.setValueAtTime(0.035, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.028);
+      o.type = th === "swiss-tech" ? "square" : th === "obsidian-chrome" ? "sine" : "triangle";
+      const baseF = th === "swiss-tech" ? 720 : th === "obsidian-chrome" ? 960 : 480;
+      o.frequency.value = baseF + p * 920;
+      g.gain.setValueAtTime(th === "swiss-tech" ? 0.022 : 0.034, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.024);
       o.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime + 0.03);
+      o.start(); o.stop(ctx.currentTime + 0.026);
+    }
+
+    function playLaserScan() {
+      haptic([18, 28, 45]);
+      const ctx = getAudio(); if (!ctx) return;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(220, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.36);
+      const flt = ctx.createBiquadFilter();
+      flt.type = "bandpass"; flt.frequency.value = 1100; flt.Q.value = 3.2;
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
+      o.connect(flt); flt.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.44);
     }
 
     function playPackBurst(rar) {
@@ -2992,12 +3246,68 @@
 
       ctx.strokeStyle = cfg.ink; ctx.lineWidth = 4; ctx.strokeRect(48, 174, 672, 764);
       ctx.fillStyle = cfg.ink; ctx.textAlign = "center";
-      ctx.font = "700 22px monospace"; ctx.fillText(cfg.vol, 384, 240);
+      ctx.font = "700 22px monospace"; ctx.fillText(cfg.vol, 384, 232);
 
-      const cx = 384, cy = 476;
-      ctx.beginPath(); ctx.arc(cx, cy, 146, 0, Math.PI * 2); ctx.fillStyle = "#141417"; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy, 130, 0, Math.PI * 2); ctx.strokeStyle = cfg.ring || "#C26D82"; ctx.lineWidth = 4; ctx.stroke();
-      ctx.fillStyle = "#FFFFFF"; ctx.font = "800 96px Georgia, serif"; ctx.fillText("M", cx, cy + 34);
+      const cx = 384, cy = 474;
+      if (packType === "retro") {
+        // RETRO VHS CASSETTE + SMPTE COLOR BARS ARTWORK
+        const bars = ["#E5E7EB", "#FACC15", "#22D3EE", "#4ADE80", "#E879F9", "#F43F5E", "#3B82F6"];
+        bars.forEach((bcol, bi) => {
+          ctx.fillStyle = bcol;
+          ctx.fillRect(68 + bi * 90, 266, 90, 32);
+        });
+        ctx.fillStyle = "#1C1917";
+        ctx.fillRect(114, 336, 540, 250);
+        ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 5; ctx.strokeRect(126, 348, 516, 226);
+        // Dual VHS tape reels
+        [244, 524].forEach(rx => {
+          ctx.beginPath(); ctx.arc(rx, 460, 62, 0, Math.PI * 2); ctx.fillStyle = "#E7E5E4"; ctx.fill();
+          ctx.beginPath(); ctx.arc(rx, 460, 24, 0, Math.PI * 2); ctx.fillStyle = "#1C1917"; ctx.fill();
+        });
+        ctx.fillStyle = "#44403C"; ctx.fillRect(324, 424, 120, 72);
+        ctx.fillStyle = "#FDE047"; ctx.font = "800 22px monospace"; ctx.fillText("VHS · 90s", 384, 468);
+      } else if (packType === "zh") {
+        // MANDARIN VERMILION SEAL STAMP + CORNER MOTIFS ARTWORK
+        ctx.strokeStyle = "#B91C1C"; ctx.lineWidth = 6; ctx.strokeRect(72, 256, 624, 410);
+        ctx.lineWidth = 2; ctx.strokeRect(86, 270, 596, 382);
+        // Traditional square vermilion chop seal
+        ctx.fillStyle = "#B91C1C";
+        ctx.fillRect(cx - 122, cy - 122, 244, 244);
+        ctx.strokeStyle = "#FEF3C7"; ctx.lineWidth = 6;
+        ctx.strokeRect(cx - 108, cy - 108, 216, 216);
+        ctx.fillStyle = "#FEF3C7"; ctx.font = "900 88px Georgia, serif";
+        ctx.fillText("梗", cx, cy + 32);
+        ctx.fillStyle = "#B91C1C"; ctx.font = "700 20px monospace";
+        ctx.fillText("华 语 互 联 网 典 藏", 384, 636);
+      } else if (packType === "en") {
+        // GLOBAL POP-ART HALFTONE + DIAGONAL COMIC BANNER ARTWORK
+        ctx.fillStyle = "rgba(30,58,138,0.12)";
+        for (let gy = 264; gy < 650; gy += 28) {
+          for (let gx = 78; gx < 690; gx += 28) {
+            ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.12);
+        ctx.fillStyle = "#1D4ED8"; ctx.fillRect(-260, -86, 520, 172);
+        ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 8; ctx.strokeRect(-260, -86, 520, 172);
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 72px Georgia, serif";
+        ctx.fillText("MEME!", 0, 24);
+        ctx.restore();
+      } else {
+        // BASIC SWISS PRECISION CROSSHAIR + SIGNAL ORANGE STRIPE ARTWORK
+        ctx.strokeStyle = "rgba(20,20,23,0.12)"; ctx.lineWidth = 1.5;
+        for (let gx = 96; gx < 680; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 250); ctx.lineTo(gx, 660); ctx.stroke(); }
+        for (let gy = 250; gy < 660; gy += 48) { ctx.beginPath(); ctx.moveTo(68, gy); ctx.lineTo(700, gy); ctx.stroke(); }
+        ctx.fillStyle = cfg.ring || "#FF4D00";
+        ctx.fillRect(48, 174, 672, 18);
+        ctx.beginPath(); ctx.arc(cx, cy, 142, 0, Math.PI * 2); ctx.fillStyle = "#141417"; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 124, 0, Math.PI * 2); ctx.strokeStyle = cfg.ring || "#FF4D00"; ctx.lineWidth = 5; ctx.stroke();
+        ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - 165, cy); ctx.lineTo(cx + 165, cy); ctx.moveTo(cx, cy - 165); ctx.lineTo(cx, cy + 165); ctx.stroke();
+        ctx.fillStyle = "#FFFFFF"; ctx.font = "900 92px Georgia, serif"; ctx.fillText("M", cx, cy + 32);
+      }
 
       ctx.fillStyle = cfg.ink; ctx.font = "800 68px Georgia, serif"; ctx.fillText(cfg.title, 384, 742);
       ctx.font = "700 22px monospace"; ctx.fillStyle = isDarkPack ? "rgba(244,244,245,0.65)" : "rgba(43,30,34,0.62)"; ctx.fillText(cfg.sub, 384, 792);
@@ -3305,6 +3615,16 @@
 
       glPack.opening = true;
       glPack.tear = 1.0;
+      const hasExPull = pendingPackRoll.items.some(it => !it.card.isUtility && (it.card.popVal >= 100 || it.card.decVal >= 100 || it.card.rmxVal >= 100));
+      if (bestRar === "UR" || bestRar === "LR" || hasExPull) {
+        const beam = document.getElementById("laser-scan-beam");
+        if (beam) {
+          beam.classList.remove("scanning");
+          void beam.offsetWidth;
+          beam.classList.add("scanning");
+        }
+        playLaserScan();
+      }
       playPackBurst(bestRar);
 
       // Center burst coordinates
@@ -3343,187 +3663,7 @@
 
           glPack.opening = false; glPack.fly = 0; glPack.glow = 0; glPack.scale = 1; glPack.alpha = 1;
           setTearAmount(0);
-          function renderSkinModal() {
-      const zh = state.lang === "zh";
-      document.getElementById("skin-title").textContent = zh ? "主题与卡牌皮肤" : "Themes & Card Skins";
-      document.getElementById("skin-desc").textContent = zh
-        ? "一键切换整站界面、3D 铝箔包装材质与卡牌装裱风格（后续可扩展更多限定皮肤）。"
-        : "Switch UI palette, 3D WebGL foil material & card framing instantly.";
-      const grid = document.getElementById("skin-grid");
-      grid.innerHTML = Object.values(THEMES).map(th => `
-        <button class="skin-opt ${state.theme === th.id ? "active" : ""}" data-tid="${th.id}" type="button">
-          <div>
-            <div style="font-weight:700;font-size:13.5px;color:var(--ink);">${th.name[state.lang]} ${state.theme === th.id ? "✓" : ""}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${th.desc[state.lang]}</div>
-          </div>
-          <div class="skin-swatches">
-            ${th.swatches.map(c => `<span class="skin-dot" style="background:${c};"></span>`).join("")}
-          </div>
-        </button>
-      `).join("");
-      grid.querySelectorAll("[data-tid]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const tid = btn.getAttribute("data-tid");
-          state.themePicked = true;
-          applyTheme(tid);
-          saveState();
-          renderSkinModal();
-          trackEvent("theme_switch", { theme: tid });
-          showToast(zh ? `已切换皮肤：${THEMES[tid].name.zh}` : `Theme switched: ${THEMES[tid].name.en}`);
-        });
-      });
-    }
-
-    document.getElementById("btn-skin").addEventListener("click", () => {
-      renderSkinModal();
-      document.getElementById("skin-modal").classList.add("open");
-    });
-    document.getElementById("skin-close").addEventListener("click", () => document.getElementById("skin-modal").classList.remove("open"));
-    document.getElementById("btn-settings-lang").addEventListener("click", () => { document.getElementById("btn-lang").click(); renderSkinModal(); });
-    document.getElementById("skin-modal").addEventListener("click", (e) => { if (e.target.id === "skin-modal") e.target.classList.remove("open"); });
-
-    /* ============================================================
-       STRICTLY MODERATED FEEDBACK & SUGGESTION BOARD (D1 /api/feedback)
-       ============================================================ */
-    let fbActiveCat = "all";
-    const fbVotedKey = "memegacha_fb_voted_v1";
-    function getFbVoted() { try { return JSON.parse(localStorage.getItem(fbVotedKey) || "{}"); } catch (e) { return {}; } }
-    function saveFbVoted(v) { try { localStorage.setItem(fbVotedKey, JSON.stringify(v)); } catch (e) {} }
-    function escHTML(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function syncFeedbackLabels() {
-      const zh = state.lang === "zh";
-      document.getElementById("fb-modal-title").textContent = zh ? "💬 建议箱 · 新卡与功能投稿" : "💬 Suggestions · New Cards & Features";
-      document.getElementById("fb-rules-box").innerHTML = zh
-        ? "🛡️ <strong>严格内容审查：</strong>仅接受「新卡牌投稿」「新功能建议」「Bug/错图反馈」。严禁闲聊灌水、广告外链、NSFW、暴力血腥、恐怖主义及政治相关内容，违规将被系统自动拦截。"
-        : "🛡️ <strong>Strict Moderation:</strong> Only New Card ideas, Feature suggestions, and Bug/Art reports are accepted. Casual chat, links, NSFW, violence/gore, terrorism, and politics are strictly blocked.";
-      const sel = document.getElementById("fb-cat");
-      sel.options[0].textContent = zh ? "🃏 新卡牌建议" : "🃏 New Card Idea";
-      sel.options[1].textContent = zh ? "✨ 新功能建议" : "✨ Feature Suggestion";
-      sel.options[2].textContent = zh ? "🐛 Bug / 错图反馈" : "🐛 Bug / Art Fix";
-      document.getElementById("fb-author").placeholder = zh ? "昵称（可选）" : "Nickname (optional)";
-      document.getElementById("fb-title").placeholder = zh ? "简短标题 / 推荐的卡牌名称（2–40 字）" : "Short title / Card name (2–40 chars)";
-      document.getElementById("fb-content").placeholder = zh ? "请写明具体建议、梗源说明或复现步骤（8–260 字，禁止闲聊与外链）" : "Describe your card idea, feature, or bug clearly (8–260 chars, no chat/links)";
-      document.getElementById("fb-submit-btn").textContent = zh ? "提交审查并发布" : "Submit Suggestion";
-      const openBtn = document.getElementById("btn-open-feedback");
-      if (openBtn) openBtn.textContent = zh ? "💬 建议与投稿" : "💬 Suggestions";
-    }
-
-    async function loadFeedbackList() {
-      const zh = state.lang === "zh";
-      const box = document.getElementById("fb-list");
-      box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "加载建议列表中..." : "Loading suggestions..."}</div>`;
-      try {
-        const res = await fetch(`/api/feedback?cat=${encodeURIComponent(fbActiveCat)}`);
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板与点赞。" : "Suggestion board is available in online mode."}</div>`;
-          return;
-        }
-        const items = data.items || [];
-        if (!items.length) {
-          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:16px 0;text-align:center;">${zh ? "暂无该分类建议，来提交第一条新卡牌或功能建议吧！" : "No suggestions here yet—be the first!"}</div>`;
-          return;
-        }
-        const voted = getFbVoted();
-        const catMap = zh ? { card: "新卡牌", feature: "新功能", bug: "Bug/错图" } : { card: "CARD", feature: "FEATURE", bug: "BUG" };
-        box.innerHTML = items.map(it => {
-          const dt = new Date(it.created_at).toLocaleDateString();
-          const isV = !!voted[it.id];
-          return `<div class="fb-item">
-            <div class="fb-item-main">
-              <div class="fb-item-head">
-                <span class="fb-cat-tag">${escHTML(catMap[it.category] || it.category)}</span>
-                <span class="fb-item-title">${escHTML(it.title)}</span>
-              </div>
-              <div class="fb-item-body">${escHTML(it.content)}</div>
-              <div class="fb-item-meta">${escHTML(it.author)} · ${dt}</div>
-            </div>
-            <button type="button" class="fb-up-btn ${isV ? "voted" : ""}" data-fbup="${it.id}">▲ ${it.upvotes}</button>
-          </div>`;
-        }).join("");
-
-        box.querySelectorAll("[data-fbup]").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const id = Number(btn.getAttribute("data-fbup"));
-            const v = getFbVoted();
-            if (v[id]) { showToast(zh ? "你已经支持过这条建议了" : "Already upvoted"); return; }
-            try {
-              const r = await fetch("/api/feedback", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
-              const d = await r.json();
-              if (r.ok && d.ok) {
-                v[id] = true; saveFbVoted(v);
-                btn.classList.add("voted");
-                btn.textContent = `▲ ${d.upvotes}`;
-                trackEvent("feedback_upvote", { id });
-              }
-            } catch (e) {}
-          });
-        });
-      } catch (e) {
-        box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板。" : "Suggestion board requires online mode."}</div>`;
-      }
-    }
-
-    function openFeedbackModal() {
-      document.getElementById("skin-modal").classList.remove("open");
-      syncFeedbackLabels();
-      document.getElementById("feedback-modal").classList.add("open");
-      loadFeedbackList();
-    }
-
-    document.getElementById("btn-open-feedback").addEventListener("click", openFeedbackModal);
-    document.getElementById("footer-feedback-link").addEventListener("click", (e) => { e.preventDefault(); openFeedbackModal(); });
-    document.getElementById("fb-close").addEventListener("click", () => document.getElementById("feedback-modal").classList.remove("open"));
-    document.getElementById("feedback-modal").addEventListener("click", (e) => { if (e.target.id === "feedback-modal") e.target.classList.remove("open"); });
-
-    document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        fbActiveCat = btn.getAttribute("data-fbcat");
-        document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(b => b.classList.toggle("active", b === btn));
-        loadFeedbackList();
-      });
-    });
-
-    document.getElementById("fb-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const zh = state.lang === "zh";
-      const submitBtn = document.getElementById("fb-submit-btn");
-      const payload = {
-        category: document.getElementById("fb-cat").value,
-        author: document.getElementById("fb-author").value.trim(),
-        title: document.getElementById("fb-title").value.trim(),
-        content: document.getElementById("fb-content").value.trim()
-      };
-      submitBtn.disabled = true;
-      try {
-        const res = await fetch("/api/feedback", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          showToast((zh ? data.msgZh : data.msgEn) || data.msgZh || (zh ? "未通过内容审查，请修改后重试" : "Blocked by moderation filter"));
-          return;
-        }
-        document.getElementById("fb-title").value = "";
-        document.getElementById("fb-content").value = "";
-        trackEvent("feedback_submit", { category: payload.category });
-        showToast(zh ? "✅ 审查通过！感谢你的建议" : "✅ Approved & published! Thank you");
-        loadFeedbackList();
-      } catch (err) {
-        showToast(zh ? "当前为离线模式或网络异常，提交失败" : "Offline or network error");
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    if (!state.themePicked) state.theme = "swiss-tech";
-    applyTheme(state.theme);
-    syncUI();
+          syncUI();
         }
       }
       requestAnimationFrame(stepAnim);
@@ -3553,9 +3693,9 @@
       const t = I18N[state.lang];
       const sl = t.statLabels;
       const showStar = ["R","SR","SSR","UR","LR","ITEM"].includes(card.rarity);
-      const sealKey = getPrimarySeal(card);
-      const sealHTML = sealKey
-        ? `<div class="wax-seal seal-${sealKey}" title="${t.seals[sealKey][1]}">${t.seals[sealKey][0]}</div>`
+      const sealKeys = getCardSeals(card);
+      const sealHTML = sealKeys.length
+        ? `<div class="wax-seal-stack">${sealKeys.map(sk => `<div class="wax-seal seal-${sk}" data-seal-tip="${t.seals[sk][1]}" title="${t.seals[sk][1]}">${t.seals[sk][0]}</div>`).join("")}</div>`
         : "";
       const edLabels = { foil: "FOIL", holo: "HOLO", poly: "POLY", neg: "NEG" };
       const edChip = edition && edition !== "none" ? `<span class="ed-chip">${edLabels[edition]}</span>` : "";
@@ -3584,11 +3724,13 @@
         `;
       }
 
+      const isExCard = !card.isUtility && (card.popVal >= 100 || card.decVal >= 100 || card.rmxVal >= 100);
       return `
-        <div class="wg-card r-${card.rarity} ${edition !== "none" ? "ed-" + edition : ""}">
+        <div class="wg-card r-${card.rarity} ${edition !== "none" ? "ed-" + edition : ""} ${isExCard ? "is-ex-card" : ""}">
           ${showStar ? `<span class="wg-star">★</span>` : ""}
           ${edChip}
           ${sealHTML}
+          <div class="wg-spot-glint"></div>
           <div class="wg-ed-layer"></div>
           <div class="wg-inner">
             <div class="wg-head">
@@ -3794,27 +3936,31 @@
             ev.stopPropagation();
             const v = btn.getAttribute("data-rvote");
             const votes = (() => { try { return JSON.parse(localStorage.getItem("memegacha_card_votes_v1") || "{}"); } catch (e) { return {}; } })();
-            if (votes[card.id]) {
-              showToast(zh ? "这张卡你已经评过了" : "Already rated this card");
-              return;
-            }
-            votes[card.id] = v;
+            const prevV = votes[card.id] || "";
+            const nextV = prevV === v ? "" : v;
+            if (nextV) votes[card.id] = nextV;
+            else delete votes[card.id];
             try { localStorage.setItem("memegacha_card_votes_v1", JSON.stringify(votes)); } catch (e) {}
-            btn.classList.add("active");
+            back.querySelectorAll("[data-rvote]").forEach(b => {
+              b.classList.toggle("active", b.getAttribute("data-rvote") === nextV);
+            });
             const avgEl = document.getElementById("back-rate-avg");
-            trackEvent("card_rate", { card: card.id, vote: v });
+            trackEvent("card_rate", { card: card.id, vote: nextV || "cancel" });
             try {
               const r = await fetch("/api/rate", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ cardId: card.id, vote: v })
+                body: JSON.stringify({ cardId: card.id, vote: nextV, prevVote: prevV })
               });
               const d = await r.json();
-              if (avgEl && r.ok && d.ok && typeof d.score === "number") avgEl.textContent = d.score.toFixed(1);
+              if (avgEl && r.ok && d.ok) {
+                avgEl.textContent = typeof d.score === "number" ? d.score.toFixed(1) : baseAvg;
+              }
             } catch (e) {
               if (avgEl) {
-                const cur = parseFloat(avgEl.textContent) || 7.5;
-                avgEl.textContent = Math.min(9.9, Math.max(2.0, cur + (v === "up" ? 0.2 : -0.3))).toFixed(1);
+                const cur = parseFloat(avgEl.textContent) || parseFloat(baseAvg);
+                const delta = (nextV === "up" ? 0.2 : nextV === "down" ? -0.3 : 0) - (prevV === "up" ? 0.2 : prevV === "down" ? -0.3 : 0);
+                avgEl.textContent = Math.min(9.9, Math.max(2.0, cur + delta)).toFixed(1);
               }
             }
           });
@@ -4064,17 +4210,110 @@
       { id: "coating_rare", zh: ["镀膜收藏家", "获得全息/多色/反色镀膜卡"], en: ["Foil Hunter", "Own a Holo, Polychrome, or Negative card"], rewardZh: "碎片 +80", rewardEn: "+80 Shards", check: () => Object.values(state.bestEditions).some(e => ["holo","poly","neg"].includes(e)), grant: () => { state.shards += 80; } },
       { id: "seal_3", zh: ["蜡封大师", "集齐 3 种不同的 3D 蜡封"], en: ["Wax Master", "Collect 3 distinct 3D Wax Seals"], rewardZh: "基础包 +2", rewardEn: "+2 Basic Packs", check: () => new Set(CARDS.filter(c => state.owned[c.id]).map(c => getPrimarySeal(c)).filter(Boolean)).size >= 3, grant: () => { state.packs.basic += 2; } },
       { id: "dex_5", zh: ["图鉴半壁", "收集 5 张不同的模因卡"], en: ["Halfway Archivist", "Collect 5 unique meme cards"], rewardZh: "碎片 +100", rewardEn: "+100 Shards", check: () => Object.keys(state.owned).length >= 5, grant: () => { state.shards += 100; } },
-      { id: "daily_3", zh: ["补给达人", "累计领取 3 次滚动/周额度"], en: ["Quota Pro", "Claim recharge quota 3 times"], rewardZh: "怀旧包 +1", rewardEn: "+1 Retro Pack", check: () => (state.quotaClaims || 0) >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 1; } }
+      { id: "daily_3", zh: ["补给达人", "累计领取 3 次滚动/周额度"], en: ["Quota Pro", "Claim recharge quota 3 times"], rewardZh: "怀旧包 +1", rewardEn: "+1 Retro Pack", check: () => (state.quotaClaims || 0) >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 1; } },
+      { id: "set_1", zh: ["策展新人", "完成任意 1 套主题收集册"], en: ["Curator I", "Complete 1 Themed Collection Set"], rewardZh: "基础包 +2 · 100 XP", rewardEn: "+2 Basic · 100 XP", check: () => countCompletedSets() >= 1, grant: () => { state.packs.basic += 2; state.bonusXp = (state.bonusXp || 0) + 100; } },
+      { id: "set_3", zh: ["博物馆馆长", "完成 3 套主题收集册"], en: ["Museum Director", "Complete 3 Themed Collection Sets"], rewardZh: "怀旧包 +2 · 200 XP", rewardEn: "+2 Retro · 200 XP", check: () => countCompletedSets() >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 200; } }
     ];
 
     function hasClaimableTrophy() {
       return TROPHIES.some(tr => tr.check() && !state.claimedTrophies[tr.id]);
     }
 
+    const THEMED_SETS = [
+      { id: "s_cafe", zh: "千禧网吧三件套", en: "Y2K Cybercafe Trio", cards: ["a4tech", "crt_monitor", "cafe_ashtray"], rewZh: "怀旧包 +1 · 120 XP", rewEn: "+1 Retro · 120 XP", grant: () => { state.packs.retro = (state.packs.retro || 0) + 1; state.bonusXp = (state.bonusXp || 0) + 120; } },
+      { id: "s_big3", zh: "亚洲表情三巨头", en: "Big Three Reactions", cards: ["panda", "jgz_laugh", "yaoming_face"], rewZh: "中文包 +1 · 120 XP", rewEn: "+1 Mandarin · 120 XP", grant: () => { state.packs.zh = (state.packs.zh || 0) + 1; state.bonusXp = (state.bonusXp || 0) + 120; } },
+      { id: "s_office", zh: "打工人精神支柱", en: "Office Survival Kit", cards: ["blue_screen", "final_v8", "coffee_life"], rewZh: "基础包 +2 · 120 XP", rewEn: "+2 Basic · 120 XP", grant: () => { state.packs.basic += 2; state.bonusXp = (state.bonusXp || 0) + 120; } },
+      { id: "s_handheld", zh: "掌机黄金年代", en: "Handheld Golden Age", cards: ["gameboy", "gba_sp", "psp_1000"], rewZh: "怀旧包 +2 · 150 XP", rewEn: "+2 Retro · 150 XP", grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 150; } },
+      { id: "s_global", zh: "全球神殿顶流", en: "Global Meme Pantheon", cards: ["rickroll", "pepe_frog", "doge_shiba", "this_is_fine"], rewZh: "欧美包 +2 · 180 XP", rewEn: "+2 Western · 180 XP", grant: () => { state.packs.en = (state.packs.en || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 180; } },
+      { id: "s_desktop", zh: "Windows 桌面四君子", en: "Classic Desktop Icons", cards: ["winxp_hill", "minesweeper", "pinball_3d", "clippy"], rewZh: "怀旧包 +2 · 150 XP", rewEn: "+2 Retro · 150 XP", grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 150; } },
+      { id: "s_pets", zh: "互联网神宠联盟", en: "Internet Pet Legends", cards: ["cat_know", "cheems", "grumpy_cat", "capybara_zen"], rewZh: "基础包 +2 · 150 XP", rewEn: "+2 Basic · 150 XP", grant: () => { state.packs.basic += 2; state.bonusXp = (state.bonusXp || 0) + 150; } },
+      { id: "s_gaming", zh: "游戏史永恒名场面", en: "Gaming Hall of Fame", cards: ["master_sword", "dark_bonfire", "portal_cake", "konami_code"], rewZh: "欧美包 +2 · 200 XP", rewEn: "+2 Western · 200 XP", grant: () => { state.packs.en = (state.packs.en || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 200; } }
+    ];
+
+    function countCompletedSets() {
+      return THEMED_SETS.filter(st => st.cards.every(cid => (state.owned[cid] || 0) > 0)).length;
+    }
+
+    function calcPlayerLevelInfo() {
+      const uniqueCnt = Object.keys(state.owned || {}).length;
+      const trophyCnt = Object.keys(state.claimedTrophies || {}).length;
+      const totalXp = (state.totalOpened || 0) * 15 + uniqueCnt * 25 + trophyCnt * 80 + (state.quotaClaims || 0) * 20 + (state.bonusXp || 0);
+      let lv = 1, rem = totalXp, need = 100;
+      while (rem >= need) {
+        rem -= need;
+        lv += 1;
+        need = 100 + (lv - 1) * 50;
+      }
+      return { lv, curXp: rem, needXp: need, pct: Math.min(100, Math.round((rem / need) * 100)), totalXp };
+    }
+
+    let dexSubTab = "cards";
+    function renderDexSets() {
+      const zh = state.lang === "zh";
+      const wrap = document.getElementById("dex-sets-wrap");
+      wrap.innerHTML = THEMED_SETS.map(st => {
+        const have = st.cards.filter(cid => (state.owned[cid] || 0) > 0).length;
+        const done = have === st.cards.length;
+        const claimed = !!state.claimedSets[st.id];
+        const rew = zh ? st.rewZh : st.rewEn;
+        return `<div class="set-card ${done ? "complete" : ""}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:14.5px;color:var(--ink);">${zh ? st.zh : st.en}</strong>
+            <span class="badge">${have} / ${st.cards.length}</span>
+          </div>
+          <div class="set-chips">
+            ${st.cards.map(cid => {
+              const card = CARDS.find(x => x.id === cid);
+              const own = (state.owned[cid] || 0) > 0;
+              return `<span class="set-chip ${own ? "owned" : ""}">${own ? "✓ " : "🔒 "}${card ? card.name[state.lang] : cid}</span>`;
+            }).join("")}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;">
+            <span style="font-size:11.5px;color:var(--muted);">${rew}</span>
+            ${claimed
+              ? `<span class="badge" style="color:#15803D;">✓ ${zh ? "已领取" : "Claimed"}</span>`
+              : done
+                ? `<button type="button" class="btn btn-gold claim-set-btn" data-sid="${st.id}" style="padding:6px 12px;font-size:11.5px;">${zh ? "领取套装奖励" : "Claim Set"}</button>`
+                : `<span style="font-size:11px;color:var(--muted);">${zh ? "收集中" : "In Progress"}</span>`
+            }
+          </div>
+        </div>`;
+      }).join("");
+
+      wrap.querySelectorAll(".claim-set-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-sid");
+          const st = THEMED_SETS.find(x => x.id === sid);
+          if (!st || state.claimedSets[sid]) return;
+          state.claimedSets[sid] = true;
+          st.grant();
+          saveState(); syncUI(); renderDexSets();
+          playCardFlip("UR");
+          trackEvent("set_claim", { set: sid });
+          showToast(`📚 ${zh ? st.zh + " · " + st.rewZh : st.en + " · " + st.rewEn}`);
+        });
+      });
+    }
+
     function renderTrophiesModal() {
       const t = I18N[state.lang];
       const doneCnt = TROPHIES.filter(tr => state.claimedTrophies[tr.id]).length;
-      document.getElementById("trophies-title").textContent = t.trophiesTitle;
+      const lvInfo = calcPlayerLevelInfo();
+      const zh = state.lang === "zh";
+      document.getElementById("trophies-title").textContent = zh ? "⭐ 等级 · 任务 · 成就" : "⭐ Level · Quests · Trophies";
+      const banner = document.getElementById("lv-banner");
+      if (banner) {
+        banner.innerHTML = `
+          <div class="lv-row">
+            <span class="lv-num">Lv.${lvInfo.lv}</span>
+            <span class="badge">${lvInfo.curXp} / ${lvInfo.needXp} XP</span>
+          </div>
+          <div class="quota-bar"><div class="quota-bar-fill" style="width:${lvInfo.pct}%"></div></div>
+          <div style="font-size:11.5px;color:var(--muted);">
+            ${zh ? `拆包 +15 XP · 新卡 +25 XP · 成就 +80 XP · 收集册 +120 XP（累计 ${lvInfo.totalXp} XP）` : `Pack +15 XP · New Card +25 XP · Trophy +80 XP · Set +120 XP (${lvInfo.totalXp} total)`}
+          </div>
+        `;
+      }
       document.getElementById("trophies-progress").textContent = `${doneCnt} / ${TROPHIES.length}`;
       const list = document.getElementById("trophy-list");
       list.innerHTML = TROPHIES.map(tr => {
@@ -4111,6 +4350,14 @@
 
     function renderDex() {
       const t = I18N[state.lang];
+      const zhD = state.lang === "zh";
+      document.getElementById("dex-sub-cards").textContent = zhD ? "🃏 卡牌图鉴" : "🃏 Cards";
+      document.getElementById("dex-sub-sets").textContent = zhD ? `📚 主题收集册 (${countCompletedSets()}/${THEMED_SETS.length})` : `📚 Sets (${countCompletedSets()}/${THEMED_SETS.length})`;
+      document.getElementById("dex-sub-cards").classList.toggle("active", dexSubTab === "cards");
+      document.getElementById("dex-sub-sets").classList.toggle("active", dexSubTab === "sets");
+      document.getElementById("dex-cards-wrap").classList.toggle("hidden", dexSubTab !== "cards");
+      document.getElementById("dex-sets-wrap").classList.toggle("hidden", dexSubTab !== "sets");
+      if (dexSubTab === "sets") renderDexSets();
       const allOwned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
       document.getElementById("dex-stats").textContent = `${allOwned.length} / ${CARDS.length}`;
       const pBars = document.getElementById("dex-pool-bars");
@@ -4554,7 +4801,10 @@
       document.getElementById("hud-packs-txt").innerHTML = zh ? `已拆 <strong>${state.totalOpened}</strong> 包` : `<strong>${state.totalOpened}</strong> Ripped`;
       document.getElementById("hud-dex-txt").innerHTML = zh ? `图鉴 <strong>${ownedCards.length}/${CARDS.length}</strong> (${dexPct}%)` : `Dex <strong>${ownedCards.length}/${CARDS.length}</strong> (${dexPct}%)`;
       document.getElementById("hud-dex-fill").style.width = `${dexPct}%`;
-      document.getElementById("hud-luck-txt").innerHTML = `UR+ <strong>${highCnt}</strong> · EX <strong>${exCnt}</strong>`;
+      const lvI = calcPlayerLevelInfo();
+      document.getElementById("hud-luck-txt").innerHTML = `<strong>Lv.${lvI.lv}</strong> (${lvI.curXp}/${lvI.needXp})`;
+      const xpFill = document.getElementById("hud-xp-fill");
+      if (xpFill) xpFill.style.width = `${lvI.pct}%`;
       document.getElementById("hud-tower-txt").innerHTML = zh ? `爬塔 <strong>F.${state.towerBest || 1}</strong>` : `Tower <strong>F.${state.towerBest || 1}</strong>`;
       refreshQuotas();
       document.getElementById("hud-streak-txt").innerHTML = zh ? `额度 <strong>${state.q5Left}/${Q5_MAX}</strong> · 周 <strong>${state.qwLeft}/${QW_MAX}</strong>` : `5h <strong>${state.q5Left}/${Q5_MAX}</strong> · Wk <strong>${state.qwLeft}/${QW_MAX}</strong>`;
@@ -4743,6 +4993,17 @@
       renderDex();
     });
     document.getElementById("dex-search").addEventListener("input", () => renderDex());
+    document.getElementById("dex-sub-cards").addEventListener("click", () => { dexSubTab = "cards"; renderDex(); });
+    document.getElementById("dex-sub-sets").addEventListener("click", () => { dexSubTab = "sets"; renderDex(); });
+    document.addEventListener("click", (e) => {
+      const sealEl = e.target.closest && e.target.closest(".wax-seal");
+      if (sealEl) {
+        e.stopPropagation();
+        e.preventDefault();
+        const tip = sealEl.getAttribute("data-seal-tip") || sealEl.getAttribute("title");
+        if (tip) showToast("🔴 " + tip);
+      }
+    }, true);
     document.getElementById("inspect-scene").addEventListener("click", toggleInspectFlip);
     document.getElementById("btn-inspect-flip").addEventListener("click", toggleInspectFlip);
     document.getElementById("btn-inspect-fav").addEventListener("click", () => {
@@ -4896,6 +5157,203 @@
       trackEvent("pack_tear_start", { count, packType: state.activePackType, pity: state.pityCount || 0 });
       _origFinishTear(count);
     };
+
+    function renderSkinModal() {
+      const zh = state.lang === "zh";
+      document.getElementById("skin-title").textContent = zh ? "主题与卡牌皮肤" : "Themes & Card Skins";
+      document.getElementById("skin-desc").textContent = zh
+        ? "一键切换整站界面、3D 铝箔包装材质与卡牌装裱风格（后续可扩展更多限定皮肤）。"
+        : "Switch UI palette, 3D WebGL foil material & card framing instantly.";
+      const grid = document.getElementById("skin-grid");
+      grid.innerHTML = Object.values(THEMES).map(th => `
+        <button class="skin-opt ${state.theme === th.id ? "active" : ""}" data-tid="${th.id}" type="button">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:var(--ink);">${th.name[state.lang]} ${state.theme === th.id ? "✓" : ""}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${th.desc[state.lang]}</div>
+          </div>
+          <div class="skin-swatches">
+            ${th.swatches.map(c => `<span class="skin-dot" style="background:${c};"></span>`).join("")}
+          </div>
+        </button>
+      `).join("");
+      grid.querySelectorAll("[data-tid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-tid");
+          state.themePicked = true;
+          applyTheme(tid);
+          saveState();
+          renderSkinModal();
+          trackEvent("theme_switch", { theme: tid });
+          showToast(zh ? `已切换皮肤：${THEMES[tid].name.zh}` : `Theme switched: ${THEMES[tid].name.en}`);
+        });
+      });
+    }
+
+    document.getElementById("btn-skin").addEventListener("click", () => {
+      renderSkinModal();
+      document.getElementById("skin-modal").classList.add("open");
+    });
+    document.getElementById("skin-close").addEventListener("click", () => document.getElementById("skin-modal").classList.remove("open"));
+    document.getElementById("btn-settings-lang").addEventListener("click", () => { document.getElementById("btn-lang").click(); renderSkinModal(); });
+    document.getElementById("skin-modal").addEventListener("click", (e) => { if (e.target.id === "skin-modal") e.target.classList.remove("open"); });
+
+    /* ============================================================
+       STRICTLY MODERATED FEEDBACK & SUGGESTION BOARD (D1 /api/feedback)
+       ============================================================ */
+    let fbActiveCat = "all";
+    const fbVotedKey = "memegacha_fb_voted_v1";
+    function getFbVoted() { try { return JSON.parse(localStorage.getItem(fbVotedKey) || "{}"); } catch (e) { return {}; } }
+    function saveFbVoted(v) { try { localStorage.setItem(fbVotedKey, JSON.stringify(v)); } catch (e) {} }
+    function escHTML(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function syncFeedbackLabels() {
+      const zh = state.lang === "zh";
+      document.getElementById("fb-modal-title").textContent = zh ? "💬 建议箱 · 新卡与功能投稿" : "💬 Suggestions · New Cards & Features";
+      document.getElementById("fb-rules-box").innerHTML = zh
+        ? "💬 <strong>自由建议与投稿：</strong>欢迎提交新卡牌创意、新功能建议或 Bug / 错图反馈，支持给喜欢的建议点赞。"
+        : "💬 <strong>Open Suggestion Board:</strong> Share new card ideas, feature suggestions, or bug/art reports and upvote favorites.";
+      const sel = document.getElementById("fb-cat");
+      sel.options[0].textContent = zh ? "🃏 新卡牌建议" : "🃏 New Card Idea";
+      sel.options[1].textContent = zh ? "✨ 新功能建议" : "✨ Feature Suggestion";
+      sel.options[2].textContent = zh ? "🐛 Bug / 错图反馈" : "🐛 Bug / Art Fix";
+      document.getElementById("fb-author").placeholder = zh ? "昵称（可选）" : "Nickname (optional)";
+      document.getElementById("fb-title").placeholder = zh ? "简短标题 / 推荐的卡牌名称（2–40 字）" : "Short title / Card name (2–40 chars)";
+      document.getElementById("fb-content").placeholder = zh ? "请写明具体建议、梗源说明或复现步骤（8–260 字，禁止闲聊与外链）" : "Describe your card idea, feature, or bug clearly (8–260 chars, no chat/links)";
+      document.getElementById("fb-submit-btn").textContent = zh ? "提交审查并发布" : "Submit Suggestion";
+      const openBtn = document.getElementById("btn-open-feedback");
+      if (openBtn) openBtn.textContent = zh ? "💬 建议与投稿" : "💬 Suggestions";
+    }
+
+    async function loadFeedbackList() {
+      const zh = state.lang === "zh";
+      const box = document.getElementById("fb-list");
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "加载建议列表中..." : "Loading suggestions..."}</div>`;
+      try {
+        const res = await fetch(`/api/feedback?cat=${encodeURIComponent(fbActiveCat)}`);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板与点赞。" : "Suggestion board is available in online mode."}</div>`;
+          return;
+        }
+        const items = data.items || [];
+        if (!items.length) {
+          box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:16px 0;text-align:center;">${zh ? "暂无该分类建议，来提交第一条新卡牌或功能建议吧！" : "No suggestions here yet—be the first!"}</div>`;
+          return;
+        }
+        const voted = getFbVoted();
+        const catMap = zh ? { card: "新卡牌", feature: "新功能", bug: "Bug/错图" } : { card: "CARD", feature: "FEATURE", bug: "BUG" };
+        box.innerHTML = items.map(it => {
+          const dt = new Date(it.created_at).toLocaleDateString();
+          const isV = !!voted[it.id];
+          return `<div class="fb-item">
+            <div class="fb-item-main">
+              <div class="fb-item-head">
+                <span class="fb-cat-tag">${escHTML(catMap[it.category] || it.category)}</span>
+                <span class="fb-item-title">${escHTML(it.title)}</span>
+              </div>
+              <div class="fb-item-body">${escHTML(it.content)}</div>
+              <div class="fb-item-meta">${escHTML(it.author)} · ${dt}</div>
+            </div>
+            <button type="button" class="fb-up-btn ${isV ? "voted" : ""}" data-fbup="${it.id}">▲ ${it.upvotes}</button>
+          </div>`;
+        }).join("");
+
+        box.querySelectorAll("[data-fbup]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = Number(btn.getAttribute("data-fbup"));
+            const v = getFbVoted();
+            if (v[id]) { showToast(zh ? "你已经支持过这条建议了" : "Already upvoted"); return; }
+            try {
+              const r = await fetch("/api/feedback", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+              const d = await r.json();
+              if (r.ok && d.ok) {
+                v[id] = true; saveFbVoted(v);
+                btn.classList.add("voted");
+                btn.textContent = `▲ ${d.upvotes}`;
+                trackEvent("feedback_upvote", { id });
+              }
+            } catch (e) {}
+          });
+        });
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">${zh ? "当前为离线单机模式，在线版支持公开建议板。" : "Suggestion board requires online mode."}</div>`;
+      }
+    }
+
+    function openFeedbackModal() {
+      document.getElementById("skin-modal").classList.remove("open");
+      syncFeedbackLabels();
+      document.getElementById("feedback-modal").classList.add("open");
+      loadFeedbackList();
+    }
+
+    document.getElementById("btn-open-feedback").addEventListener("click", openFeedbackModal);
+    document.getElementById("footer-feedback-link").addEventListener("click", (e) => { e.preventDefault(); openFeedbackModal(); });
+    document.getElementById("fb-close").addEventListener("click", () => document.getElementById("feedback-modal").classList.remove("open"));
+    document.getElementById("feedback-modal").addEventListener("click", (e) => { if (e.target.id === "feedback-modal") e.target.classList.remove("open"); });
+
+    document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fbActiveCat = btn.getAttribute("data-fbcat");
+        document.querySelectorAll("#fb-filter-bar [data-fbcat]").forEach(b => b.classList.toggle("active", b === btn));
+        loadFeedbackList();
+      });
+    });
+
+    document.getElementById("fb-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const zh = state.lang === "zh";
+      const submitBtn = document.getElementById("fb-submit-btn");
+      const payload = {
+        category: document.getElementById("fb-cat").value,
+        author: document.getElementById("fb-author").value.trim(),
+        title: document.getElementById("fb-title").value.trim(),
+        content: document.getElementById("fb-content").value.trim()
+      };
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast((zh ? data.msgZh : data.msgEn) || data.msgZh || (zh ? "未通过内容审查，请修改后重试" : "Blocked by moderation filter"));
+          return;
+        }
+        document.getElementById("fb-title").value = "";
+        document.getElementById("fb-content").value = "";
+        trackEvent("feedback_submit", { category: payload.category });
+        showToast(zh ? "✅ 审查通过！感谢你的建议" : "✅ Approved & published! Thank you");
+        loadFeedbackList();
+      } catch (err) {
+        showToast(zh ? "当前为离线模式或网络异常，提交失败" : "Offline or network error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    if (!state.themePicked) state.theme = "swiss-tech";
+    applyTheme(state.theme);
+
+    // v3.3 Mobile Gyroscope 3D Tilt & Parallax for Inspect Modal
+    window.addEventListener("deviceorientation", (e) => {
+      const modal = document.getElementById("inspect-modal");
+      if (!modal || !modal.classList.contains("open")) return;
+      const scene = document.getElementById("inspect-scene");
+      if (scene && scene.classList.contains("show-back")) return;
+      const cardEl = document.querySelector("#inspect-card-slot .wg-card");
+      if (!cardEl || e.gamma == null || e.beta == null) return;
+      const gx = Math.max(-25, Math.min(25, e.gamma));
+      const gy = Math.max(-25, Math.min(25, e.beta - 45));
+      cardEl.style.transform = `rotateX(${(-gy * 0.55).toFixed(1)}deg) rotateY(${(gx * 0.65).toFixed(1)}deg)`;
+      cardEl.style.setProperty("--mx", `${Math.round(50 + gx * 1.6)}%`);
+      cardEl.style.setProperty("--my", `${Math.round(50 + gy * 1.6)}%`);
+      cardEl.style.setProperty("--holo", "1");
+    });
 
     syncUI();
     initWebGLPack();

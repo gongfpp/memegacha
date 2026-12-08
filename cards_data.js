@@ -11493,3 +11493,20 @@ const CARDS = [
 
 
 const VERIFIED_LOCAL_IMGS={"brick_9999": "assets/brick_9999.jpg", "chrome_dino": "assets/chrome_dino.png", "fidget_spinner": "assets/fidget_spinner.jpg", "floppy_disk": "assets/floppy_disk.jpg", "gameboy": "assets/gameboy.jpg", "gba_sp": "assets/gba_sp.jpg", "minesweeper": "assets/minesweeper.png", "mini4wd": "assets/mini4wd.jpg", "plastic_stool": "assets/plastic_stool.jpg", "portal_cake": "assets/portal_cake.jpg", "ps2_red": "assets/ps2_red.png", "shrek_swamp": "assets/shrek_swamp.jpg", "snake_game": "assets/snake_game.jpg", "tamagotchi": "assets/tamagotchi.jpg", "uno_plus4": "assets/uno_plus4.jpg", "uno_reverse": "assets/uno_reverse.jpg"};CARDS.forEach(c=>{if(!c.img&&VERIFIED_LOCAL_IMGS[c.id])c.img=VERIFIED_LOCAL_IMGS[c.id];});
+
+// v3.2: Objective Cultural Reach Anchoring (Wikipedia / Encyclopedia Reach Tiers for Iconic Classics)
+(function anchorObjectivePopularityV32() {
+  const REACH_ANCHORS = {
+    rickroll: 109, doge_shiba: 106, konami_code: 105,
+    nokia: 94, gameboy: 96, tetris_line: 98, winxp_hill: 95,
+    diamond_pick: 97, master_ball: 95, lego_brick: 96, uno_reverse: 97,
+    pepe_frog: 96, trollface: 94, this_is_fine: 95, woman_yelling_cat: 94,
+    panda: 96, zhenxiang: 95, ge_you_slouch: 94, huaqiang_melon: 93,
+    ikun_ball: 95, crazy_thursday: 94, capybara_zen: 92, chrome_dino: 93
+  };
+  CARDS.forEach(c => {
+    if (REACH_ANCHORS[c.id] && c.popSide === "pop") {
+      c.popVal = REACH_ANCHORS[c.id];
+    }
+  });
+})();

@@ -65,7 +65,7 @@ const CARDS = [
         rarityReason: { zh: "底框 UR（亚文化原点圣遗物），解构破格 104 EX + 暗紫深水蜡封", en: "UR foundational mythos relic with 104 EX Deconstruction" }
       },
       {
-        id: "xqc_chips", pool: "en", rarity: "LR", img: null, watermark: "ALL IN", year: 2023,
+        id: "xqc_chips", pool: "en", rarity: "LR", img: "assets/xqc_chips.jpg", watermark: "ALL IN", year: 2023,
         name: { zh: "xQc 的高额筹码", en: "xQc's High-Roller Chips" },
         desc: { zh: "Twitch 顶流直播圈的深水硬核暗号：伴随着每分钟三百词听不清的解说与拍桌瞬间的传奇道具。", en: "Deep-cut Twitch lore charged with 300-WPM commentary and all-in chaos." },
         flavor: { zh: "“BOOK BOOK BOOK！圈外人满脸问号，老观众已经笑出声了。”", en: "\"Incomprehensible speed-run speech followed by immediate desk slam.\"" },
@@ -73,7 +73,7 @@ const CARDS = [
         rarityReason: { zh: "底框 LR（极高圈层门槛的深水传说），硬核度破格 108 EX", en: "LR deep-cut Twitch legend breaking 108 EX in Niche Lore" }
       },
       {
-        id: "hawking_chair", pool: "en", rarity: "UR", img: null, watermark: "∞", year: 1988,
+        id: "hawking_chair", pool: "en", rarity: "UR", img: "assets/hawking_chair.jpg", watermark: "∞", year: 1988,
         name: { zh: "霍金的星际轮椅", en: "Hawking's Cosmic Chair" },
         desc: { zh: "兼具《时间简史》物理学厚度与互联网荒诞脑洞二创的跨次元传说级收藏卡。", en: "Merges 1988 cosmological legacy with surreal internet sci-fi folklore." },
         flavor: { zh: "“扶手终端似乎仍在安静地演算着黑洞蒸发与下一个热梗的奇点。”", en: "\"Armrest terminal quietly computing Hawking radiation and meme entropy.\"" },
@@ -81,7 +81,7 @@ const CARDS = [
         rarityReason: { zh: "底框 UR（跨次元历史名物），自带 1988 元老蜡封", en: "UR cross-dimensional legend with 1988 Veteran Seal" }
       },
       {
-        id: "winxp_hill", pool: "basic", rarity: "SR", img: null, watermark: "XP", year: 2001,
+        id: "winxp_hill", pool: "basic", rarity: "SR", img: "assets/winxp_hill.jpg", watermark: "XP", year: 2001,
         name: { zh: "Windows XP 蓝天草原", en: "Windows XP Bliss Hill" },
         desc: { zh: "2001 年伴随十亿台电脑开机的加州绿丘实拍照片，全球曝光度最高的数字视觉图腾。", en: "The real 2001 California hillside viewed by billions on every PC boot." },
         flavor: { zh: "“只要响起那四声开机和弦，瞬间回到放学偷开电脑的下午。”", en: "\"Four startup notes and you are instantly back in 2003.\"" },
@@ -89,7 +89,7 @@ const CARDS = [
         rarityReason: { zh: "底框 SR（全球数字时代记忆），写实度破格 102 EX + 破圈蜡封", en: "SR universal digital nostalgia breaking 102 EX in Realism" }
       },
       {
-        id: "blue_screen", pool: "basic", rarity: "R", img: null, watermark: ":(", year: 1995,
+        id: "blue_screen", pool: "basic", rarity: "R", img: "assets/blue_screen.jpg", watermark: ":(", year: 1995,
         name: { zh: "经典蓝屏死机 BSOD", en: "Classic Blue Screen (BSOD)" },
         desc: { zh: "1995 年以来令所有打工人与学生瞬间心跳骤停的纯蓝绝望界面，写完三千字忘保存时的终极噩梦。", en: "The stark blue dread screen haunting unsaved essays since 1995." },
         flavor: { zh: "“你的文档没有保存，但你的血压已经成功保存了。”", en: "\"Your 3,000-word draft is gone, yet the memory remains forever.\"" },
@@ -97,7 +97,7 @@ const CARDS = [
         rarityReason: { zh: "底框 R（全人类共通痛点），自带 1995 元老蜡封", en: "R universal tech trauma with 1995 Veteran Seal" }
       },
       {
-        id: "ikun_ball", pool: "zh", rarity: "SSR", img: null, watermark: "2.5Y", year: 2019,
+        id: "ikun_ball", pool: "zh", rarity: "SSR", img: "assets/ikun_ball.jpg", watermark: "2.5Y", year: 2019,
         name: { zh: "练习时长两年半", en: "2.5-Year Trainee Ball" },
         desc: { zh: "从一段自我介绍与运球视频发酵而成的中文鬼畜区永恒太阳，衍生出成千上万部跨界二创。", en: "Iconic 2019 Chinese remix cornerstone spawning tens of thousands of edits." },
         flavor: { zh: "“你干嘛——哈哈哎哟！全网鬼畜区的底层操作系统。”", en: "\"The unofficial operating system of Chinese video-remix culture.\"" },
@@ -105,7 +105,7 @@ const CARDS = [
         rarityReason: { zh: "底框 SSR（现象级二创核弹），二创活性破格 115 EX + 棱镜神印", en: "SSR remix juggernaut shattering 115 EX Remixability" }
       },
       {
-        id: "doge_shiba", pool: "en", rarity: "UR", img: null, watermark: "WOW", year: 2013,
+        id: "doge_shiba", pool: "en", rarity: "UR", img: "assets/doge_shiba.jpg", watermark: "WOW", year: 2013,
         name: { zh: "神烦狗 Doge 原版", en: "Original Doge (Kabosu)" },
         desc: { zh: "2013 年风靡全球的斜眼柴犬与 Comic Sans 彩色短句，从表情包一路改写加密金融史。", en: "The side-eye Shiba Inu with Comic Sans captions that reshaped internet culture." },
         flavor: { zh: "“Such Wow. Much Foil. Very Gacha.”", en: "\"Such Wow. Much Foil. Very Gacha.\"" },
@@ -194,7 +194,7 @@ const CARDS = [
     "id": "subor_fc",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/subor_fc.jpg",
     "watermark": "其乐无穷",
     "year": 1993,
     "name": {
@@ -236,7 +236,7 @@ const CARDS = [
     "id": "bbk_tape",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/bbk_tape.jpg",
     "watermark": "A-B",
     "year": 1998,
     "name": {
@@ -320,7 +320,7 @@ const CARDS = [
     "id": "walkman",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/walkman.jpg",
     "watermark": "SONY",
     "year": 1979,
     "name": {
@@ -362,7 +362,7 @@ const CARDS = [
     "id": "modem_56k",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/modem_56k.jpg",
     "watermark": "56K",
     "year": 1996,
     "name": {
@@ -446,7 +446,7 @@ const CARDS = [
     "id": "winrar_trial",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/winrar_trial.jpg",
     "watermark": "40D",
     "year": 1995,
     "name": {
@@ -488,7 +488,7 @@ const CARDS = [
     "id": "ball_mouse",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/ball_mouse.jpg",
     "watermark": "BALL",
     "year": 1992,
     "name": {
@@ -530,7 +530,7 @@ const CARDS = [
     "id": "enamel_mug",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/enamel_mug.jpg",
     "watermark": "为人民",
     "year": 1985,
     "name": {
@@ -572,7 +572,7 @@ const CARDS = [
     "id": "green_train",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/green_train.jpg",
     "watermark": "硬座",
     "year": 1990,
     "name": {
@@ -614,7 +614,7 @@ const CARDS = [
     "id": "cafe_ashtray",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/cafe_ashtray.jpg",
     "watermark": "黑网吧",
     "year": 2002,
     "name": {
@@ -698,7 +698,7 @@ const CARDS = [
     "id": "qq_sun",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/qq_sun.jpg",
     "watermark": "☀",
     "year": 2004,
     "name": {
@@ -740,7 +740,7 @@ const CARDS = [
     "id": "ttplayer",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/ttplayer.jpg",
     "watermark": "千千",
     "year": 2003,
     "name": {
@@ -782,7 +782,7 @@ const CARDS = [
     "id": "clippy",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/clippy.jpg",
     "watermark": "📎",
     "year": 1997,
     "name": {
@@ -824,7 +824,7 @@ const CARDS = [
     "id": "crt_monitor",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/crt_monitor.jpg",
     "watermark": "CRT",
     "year": 1998,
     "name": {
@@ -908,7 +908,7 @@ const CARDS = [
     "id": "nokia_n95",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/nokia_n95.jpg",
     "watermark": "N95",
     "year": 2007,
     "name": {
@@ -950,7 +950,7 @@ const CARDS = [
     "id": "mp3_stick",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/mp3_stick.jpg",
     "watermark": "256M",
     "year": 2005,
     "name": {
@@ -992,7 +992,7 @@ const CARDS = [
     "id": "shoe_covers",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/shoe_covers.jpg",
     "watermark": "机房",
     "year": 2001,
     "name": {
@@ -1034,7 +1034,7 @@ const CARDS = [
     "id": "imac_g3",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/imac_g3.jpg",
     "watermark": "G3",
     "year": 1998,
     "name": {
@@ -1076,7 +1076,7 @@ const CARDS = [
     "id": "kingsoft_lion",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/kingsoft_lion.jpg",
     "watermark": "🦁",
     "year": 2000,
     "name": {
@@ -1118,7 +1118,7 @@ const CARDS = [
     "id": "jgz_laugh",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/jgz_laugh.jpg",
     "watermark": "哈哈",
     "year": 2007,
     "name": {
@@ -1160,7 +1160,7 @@ const CARDS = [
     "id": "yaoming_face",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/yaoming_face.jpg",
     "watermark": "囧笑",
     "year": 2009,
     "name": {
@@ -1202,7 +1202,7 @@ const CARDS = [
     "id": "huaji_emoji",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/huaji_emoji.jpg",
     "watermark": "😏",
     "year": 2014,
     "name": {
@@ -1244,7 +1244,7 @@ const CARDS = [
     "id": "doge_shield",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/doge_shield.jpg",
     "watermark": "[狗头]",
     "year": 2016,
     "name": {
@@ -1286,7 +1286,7 @@ const CARDS = [
     "id": "zhenxiang",
     "pool": "zh",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/zhenxiang.jpg",
     "watermark": "真香",
     "year": 2014,
     "name": {
@@ -1328,7 +1328,7 @@ const CARDS = [
     "id": "aoligei",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/aoligei.jpg",
     "watermark": "冲!",
     "year": 2019,
     "name": {
@@ -1370,7 +1370,7 @@ const CARDS = [
     "id": "tui_tui_tui",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/tui_tui_tui.jpg",
     "watermark": "退!",
     "year": 2022,
     "name": {
@@ -1412,7 +1412,7 @@ const CARDS = [
     "id": "huaqiang_melon",
     "pool": "zh",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/huaqiang_melon.jpg",
     "watermark": "保熟?",
     "year": 2003,
     "name": {
@@ -1454,7 +1454,7 @@ const CARDS = [
     "id": "crazy_thursday",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/crazy_thursday.jpg",
     "watermark": "V我50",
     "year": 2021,
     "name": {
@@ -1496,7 +1496,7 @@ const CARDS = [
     "id": "digital_muyu",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/digital_muyu.jpg",
     "watermark": "功德+1",
     "year": 2022,
     "name": {
@@ -1538,7 +1538,7 @@ const CARDS = [
     "id": "salted_fish",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/salted_fish.jpg",
     "watermark": "躺平",
     "year": 2018,
     "name": {
@@ -1580,7 +1580,7 @@ const CARDS = [
     "id": "malou",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/malou.jpg",
     "watermark": "吗喽",
     "year": 2023,
     "name": {
@@ -1622,7 +1622,7 @@ const CARDS = [
     "id": "hakimi",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/hakimi.jpg",
     "watermark": "哈基米",
     "year": 2023,
     "name": {
@@ -1664,7 +1664,7 @@ const CARDS = [
     "id": "subject_three",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/subject_three.jpg",
     "watermark": "丝滑",
     "year": 2023,
     "name": {
@@ -1706,7 +1706,7 @@ const CARDS = [
     "id": "crispy_student",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/crispy_student.jpg",
     "watermark": "脆皮",
     "year": 2023,
     "name": {
@@ -1748,7 +1748,7 @@ const CARDS = [
     "id": "pure_love",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/pure_love.jpg",
     "watermark": "纯爱",
     "year": 2022,
     "name": {
@@ -1790,7 +1790,7 @@ const CARDS = [
     "id": "coffee_life",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/coffee_life.jpg",
     "watermark": "冰美式",
     "year": 2021,
     "name": {
@@ -1832,7 +1832,7 @@ const CARDS = [
     "id": "zundu_jiadu",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/zundu_jiadu.jpg",
     "watermark": "尊嘟?",
     "year": 2023,
     "name": {
@@ -1874,7 +1874,7 @@ const CARDS = [
     "id": "eye_catcher",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/eye_catcher.jpg",
     "watermark": "显眼包",
     "year": 2023,
     "name": {
@@ -1916,7 +1916,7 @@ const CARDS = [
     "id": "dragon_king",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/dragon_king.jpg",
     "watermark": "歪嘴",
     "year": 2020,
     "name": {
@@ -1958,7 +1958,7 @@ const CARDS = [
     "id": "polite_cat",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/polite_cat.jpg",
     "watermark": "礼貌?",
     "year": 2021,
     "name": {
@@ -2000,7 +2000,7 @@ const CARDS = [
     "id": "ahead_by_far",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ahead_by_far.jpg",
     "watermark": "领先",
     "year": 2023,
     "name": {
@@ -2042,7 +2042,7 @@ const CARDS = [
     "id": "thank_you_song",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/thank_you_song.jpg",
     "watermark": "谢谢你",
     "year": 2022,
     "name": {
@@ -2084,7 +2084,7 @@ const CARDS = [
     "id": "snow_leopard",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/snow_leopard.jpg",
     "watermark": "闭嘴",
     "year": 2022,
     "name": {
@@ -2126,7 +2126,7 @@ const CARDS = [
     "id": "rat_lit",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/rat_lit.jpg",
     "watermark": "鼠鼠",
     "year": 2022,
     "name": {
@@ -2168,7 +2168,7 @@ const CARDS = [
     "id": "early_8am",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/early_8am.jpg",
     "watermark": "早八",
     "year": 2022,
     "name": {
@@ -2210,7 +2210,7 @@ const CARDS = [
     "id": "cyber_pickles",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/cyber_pickles.jpg",
     "watermark": "下饭",
     "year": 2022,
     "name": {
@@ -2252,7 +2252,7 @@ const CARDS = [
     "id": "work_fish",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/work_fish.jpg",
     "watermark": "摸鱼",
     "year": 2021,
     "name": {
@@ -2294,7 +2294,7 @@ const CARDS = [
     "id": "rickroll",
     "pool": "en",
     "rarity": "LR",
-    "img": null,
+    "img": "assets/rickroll.jpg",
     "watermark": "NEVER",
     "year": 2007,
     "name": {
@@ -2336,7 +2336,7 @@ const CARDS = [
     "id": "pepe_frog",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/pepe_frog.jpg",
     "watermark": "FEELS",
     "year": 2005,
     "name": {
@@ -2378,7 +2378,7 @@ const CARDS = [
     "id": "trollface",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/trollface.jpg",
     "watermark": "UMAD?",
     "year": 2008,
     "name": {
@@ -2420,7 +2420,7 @@ const CARDS = [
     "id": "nyan_cat",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/nyan_cat.jpg",
     "watermark": "NYAN",
     "year": 2011,
     "name": {
@@ -2462,7 +2462,7 @@ const CARDS = [
     "id": "this_is_fine",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/this_is_fine.jpg",
     "watermark": "FINE",
     "year": 2013,
     "name": {
@@ -2504,7 +2504,7 @@ const CARDS = [
     "id": "stonks",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/stonks.jpg",
     "watermark": "📈",
     "year": 2017,
     "name": {
@@ -2546,7 +2546,7 @@ const CARDS = [
     "id": "distracted_bf",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/distracted_bf.jpg",
     "watermark": "👀",
     "year": 2017,
     "name": {
@@ -2588,7 +2588,7 @@ const CARDS = [
     "id": "woman_yelling_cat",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/woman_yelling_cat.jpg",
     "watermark": "🥗",
     "year": 2019,
     "name": {
@@ -2630,7 +2630,7 @@ const CARDS = [
     "id": "gigachad",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/gigachad.jpg",
     "watermark": "CHAD",
     "year": 2017,
     "name": {
@@ -2672,7 +2672,7 @@ const CARDS = [
     "id": "cheems",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/cheems.jpg",
     "watermark": "BONK",
     "year": 2019,
     "name": {
@@ -2714,7 +2714,7 @@ const CARDS = [
     "id": "wojak",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/wojak.jpg",
     "watermark": "FEEL",
     "year": 2010,
     "name": {
@@ -2756,7 +2756,7 @@ const CARDS = [
     "id": "harold_pain",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/harold_pain.jpg",
     "watermark": "😬",
     "year": 2011,
     "name": {
@@ -2798,7 +2798,7 @@ const CARDS = [
     "id": "galaxy_brain",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/galaxy_brain.jpg",
     "watermark": "🧠",
     "year": 2017,
     "name": {
@@ -2840,7 +2840,7 @@ const CARDS = [
     "id": "spidey_point",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/spidey_point.jpg",
     "watermark": "👉👈",
     "year": 2011,
     "name": {
@@ -2882,7 +2882,7 @@ const CARDS = [
     "id": "press_f",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/press_f.jpg",
     "watermark": "F",
     "year": 2014,
     "name": {
@@ -2924,7 +2924,7 @@ const CARDS = [
     "id": "leeroy",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/leeroy.jpg",
     "watermark": "LEEROY",
     "year": 2005,
     "name": {
@@ -2966,7 +2966,7 @@ const CARDS = [
     "id": "among_us",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/among_us.jpg",
     "watermark": "SUS",
     "year": 2020,
     "name": {
@@ -3008,7 +3008,7 @@ const CARDS = [
     "id": "coffin_dance",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/coffin_dance.jpg",
     "watermark": "⚰️",
     "year": 2020,
     "name": {
@@ -3050,7 +3050,7 @@ const CARDS = [
     "id": "drake_format",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/drake_format.jpg",
     "watermark": "✋👉",
     "year": 2015,
     "name": {
@@ -3134,7 +3134,7 @@ const CARDS = [
     "id": "loss_comic",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/loss_comic.jpg",
     "watermark": "| || || |_",
     "year": 2008,
     "name": {
@@ -3176,7 +3176,7 @@ const CARDS = [
     "id": "keyboard_cat",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/keyboard_cat.jpg",
     "watermark": "🎹",
     "year": 2007,
     "name": {
@@ -3218,7 +3218,7 @@ const CARDS = [
     "id": "sigma_stare",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/sigma_stare.jpg",
     "watermark": "SIGMA",
     "year": 2021,
     "name": {
@@ -3260,7 +3260,7 @@ const CARDS = [
     "id": "skibidi",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/skibidi.jpg",
     "watermark": "BOP",
     "year": 2023,
     "name": {
@@ -3302,7 +3302,7 @@ const CARDS = [
     "id": "big_chungus",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/big_chungus.jpg",
     "watermark": "CHUNG",
     "year": 2018,
     "name": {
@@ -3344,7 +3344,7 @@ const CARDS = [
     "id": "harambe",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/harambe.jpg",
     "watermark": "2016",
     "year": 2016,
     "name": {
@@ -3386,7 +3386,7 @@ const CARDS = [
     "id": "master_sword",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/master_sword.jpg",
     "watermark": "ZELDA",
     "year": 1991,
     "name": {
@@ -3428,7 +3428,7 @@ const CARDS = [
     "id": "diamond_pick",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/diamond_pick.jpg",
     "watermark": "⛏️",
     "year": 2010,
     "name": {
@@ -3470,7 +3470,7 @@ const CARDS = [
     "id": "dark_bonfire",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/dark_bonfire.jpg",
     "watermark": "🔥",
     "year": 2011,
     "name": {
@@ -3512,7 +3512,7 @@ const CARDS = [
     "id": "dr_boom",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/dr_boom.jpg",
     "watermark": "7/7/7",
     "year": 2014,
     "name": {
@@ -3554,7 +3554,7 @@ const CARDS = [
     "id": "yasuo_010",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/yasuo_010.jpg",
     "watermark": "0-10",
     "year": 2013,
     "name": {
@@ -3596,7 +3596,7 @@ const CARDS = [
     "id": "master_ball",
     "pool": "basic",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/master_ball.jpg",
     "watermark": "M-BALL",
     "year": 1996,
     "name": {
@@ -3638,7 +3638,7 @@ const CARDS = [
     "id": "paimon_food",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/paimon_food.jpg",
     "watermark": "应急",
     "year": 2020,
     "name": {
@@ -3680,7 +3680,7 @@ const CARDS = [
     "id": "pot_boy",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/pot_boy.jpg",
     "watermark": "JAR",
     "year": 2022,
     "name": {
@@ -3722,7 +3722,7 @@ const CARDS = [
     "id": "hesitation_defeat",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/hesitation_defeat.jpg",
     "watermark": "败北",
     "year": 2019,
     "name": {
@@ -3764,7 +3764,7 @@ const CARDS = [
     "id": "dust2_flash",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/dust2_flash.jpg",
     "watermark": "WHITE",
     "year": 2001,
     "name": {
@@ -3853,7 +3853,7 @@ const CARDS = [
     "id": "psp_1000",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/psp_1000.jpg",
     "watermark": "PSP",
     "year": 2004,
     "name": {
@@ -3895,7 +3895,7 @@ const CARDS = [
     "id": "flash_player",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/flash_player.jpg",
     "watermark": "FLASH",
     "year": 1996,
     "name": {
@@ -3937,7 +3937,7 @@ const CARDS = [
     "id": "dvd_logo",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/dvd_logo.jpg",
     "watermark": "DVD",
     "year": 2001,
     "name": {
@@ -3979,7 +3979,7 @@ const CARDS = [
     "id": "ms_paint",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/ms_paint.jpg",
     "watermark": "画图",
     "year": 1985,
     "name": {
@@ -4063,7 +4063,7 @@ const CARDS = [
     "id": "solitaire_win",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/solitaire_win.jpg",
     "watermark": "♠A",
     "year": 1990,
     "name": {
@@ -4105,7 +4105,7 @@ const CARDS = [
     "id": "pinball_3d",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/pinball_3d.jpg",
     "watermark": "PINBALL",
     "year": 1995,
     "name": {
@@ -4189,7 +4189,7 @@ const CARDS = [
     "id": "vhs_tape",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/vhs_tape.jpg",
     "watermark": "VHS",
     "year": 1982,
     "name": {
@@ -4273,7 +4273,7 @@ const CARDS = [
     "id": "usb_superposition",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/usb_superposition.jpg",
     "watermark": "USB-A",
     "year": 1996,
     "name": {
@@ -4315,7 +4315,7 @@ const CARDS = [
     "id": "nokia_brick_charger",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/nokia_brick_charger.jpg",
     "watermark": "细孔",
     "year": 2001,
     "name": {
@@ -4357,7 +4357,7 @@ const CARDS = [
     "id": "icq_uhoh",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/icq_uhoh.jpg",
     "watermark": "OICQ",
     "year": 1996,
     "name": {
@@ -4399,7 +4399,7 @@ const CARDS = [
     "id": "flash_drive_mp4",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/flash_drive_mp4.jpg",
     "watermark": "MP4",
     "year": 2006,
     "name": {
@@ -4483,7 +4483,7 @@ const CARDS = [
     "id": "vergil_chair",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/vergil_chair.jpg",
     "watermark": "CHAIR",
     "year": 2020,
     "name": {
@@ -4525,7 +4525,7 @@ const CARDS = [
     "id": "captcha_bus",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/captcha_bus.jpg",
     "watermark": "🚦",
     "year": 2015,
     "name": {
@@ -4567,7 +4567,7 @@ const CARDS = [
     "id": "low_battery_1",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/low_battery_1.jpg",
     "watermark": "1%",
     "year": 2012,
     "name": {
@@ -4609,7 +4609,7 @@ const CARDS = [
     "id": "rick_portal_gun",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/rick_portal_gun.jpg",
     "watermark": "C-137",
     "year": 2013,
     "name": {
@@ -4651,7 +4651,7 @@ const CARDS = [
     "id": "ge_you_slouch",
     "pool": "zh",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/ge_you_slouch.jpg",
     "watermark": "葛优躺",
     "year": 1993,
     "name": {
@@ -4693,7 +4693,7 @@ const CARDS = [
     "id": "hei_ren_wenhao",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/hei_ren_wenhao.jpg",
     "watermark": "???",
     "year": 2015,
     "name": {
@@ -4735,7 +4735,7 @@ const CARDS = [
     "id": "xiao_ma_ge",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/xiao_ma_ge.jpg",
     "watermark": "发哥",
     "year": 1986,
     "name": {
@@ -4777,7 +4777,7 @@ const CARDS = [
     "id": "ruhua_nose",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/ruhua_nose.jpg",
     "watermark": "如花",
     "year": 1994,
     "name": {
@@ -4819,7 +4819,7 @@ const CARDS = [
     "id": "zhuge_scold",
     "pool": "zh",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/zhuge_scold.jpg",
     "watermark": "从未见过",
     "year": 1994,
     "name": {
@@ -4861,7 +4861,7 @@ const CARDS = [
     "id": "kunkun_tie",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/kunkun_tie.jpg",
     "watermark": "背带裤",
     "year": 2018,
     "name": {
@@ -4903,7 +4903,7 @@ const CARDS = [
     "id": "chengdu_rap",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/chengdu_rap.jpg",
     "watermark": "迪士尼",
     "year": 2024,
     "name": {
@@ -4945,7 +4945,7 @@ const CARDS = [
     "id": "city_not_city",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/city_not_city.jpg",
     "watermark": "CITY",
     "year": 2024,
     "name": {
@@ -4987,7 +4987,7 @@ const CARDS = [
     "id": "hard_control",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/hard_control.jpg",
     "watermark": "硬控",
     "year": 2024,
     "name": {
@@ -5029,7 +5029,7 @@ const CARDS = [
     "id": "ban_wei",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/ban_wei.jpg",
     "watermark": "班味",
     "year": 2024,
     "name": {
@@ -5071,7 +5071,7 @@ const CARDS = [
     "id": "passionate_water",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/passionate_water.jpg",
     "watermark": "快乐水",
     "year": 2019,
     "name": {
@@ -5113,7 +5113,7 @@ const CARDS = [
     "id": "ac_wifi_melon",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ac_wifi_melon.jpg",
     "watermark": "夏神",
     "year": 2015,
     "name": {
@@ -5155,7 +5155,7 @@ const CARDS = [
     "id": "read_no_reply",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/read_no_reply.jpg",
     "watermark": "轮回",
     "year": 2018,
     "name": {
@@ -5197,7 +5197,7 @@ const CARDS = [
     "id": "typing_forever",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/typing_forever.jpg",
     "watermark": "输入中",
     "year": 2017,
     "name": {
@@ -5239,7 +5239,7 @@ const CARDS = [
     "id": "voice_60s",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/voice_60s.jpg",
     "watermark": "60\"",
     "year": 2016,
     "name": {
@@ -5281,7 +5281,7 @@ const CARDS = [
     "id": "final_v8",
     "pool": "zh",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/final_v8.jpg",
     "watermark": "终版",
     "year": 2017,
     "name": {
@@ -5323,7 +5323,7 @@ const CARDS = [
     "id": "cat_loaf",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/cat_loaf.jpg",
     "watermark": "猫砖",
     "year": 2016,
     "name": {
@@ -5365,7 +5365,7 @@ const CARDS = [
     "id": "gong_xi_fa_cai",
     "pool": "zh",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/gong_xi_fa_cai.jpg",
     "watermark": "恭喜发财",
     "year": 2005,
     "name": {
@@ -5407,7 +5407,7 @@ const CARDS = [
     "id": "hotpot_yuan_yang",
     "pool": "zh",
     "rarity": "R",
-    "img": null,
+    "img": "assets/hotpot_yuan_yang.jpg",
     "watermark": "鸳鸯锅",
     "year": 2015,
     "name": {
@@ -5449,7 +5449,7 @@ const CARDS = [
     "id": "milk_tea_zero",
     "pool": "zh",
     "rarity": "N",
-    "img": null,
+    "img": "assets/milk_tea_zero.jpg",
     "watermark": "三分糖",
     "year": 2020,
     "name": {
@@ -5575,7 +5575,7 @@ const CARDS = [
     "id": "expanding_math",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/expanding_math.jpg",
     "watermark": "√π",
     "year": 2016,
     "name": {
@@ -5617,7 +5617,7 @@ const CARDS = [
     "id": "roll_safe",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/roll_safe.jpg",
     "watermark": "👉🧠",
     "year": 2017,
     "name": {
@@ -5659,7 +5659,7 @@ const CARDS = [
     "id": "change_my_mind",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/change_my_mind.jpg",
     "watermark": "DEBATE",
     "year": 2018,
     "name": {
@@ -5701,7 +5701,7 @@ const CARDS = [
     "id": "always_has_been",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/always_has_been.jpg",
     "watermark": "🔫👨‍🚀",
     "year": 2020,
     "name": {
@@ -5743,7 +5743,7 @@ const CARDS = [
     "id": "surprised_pika",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/surprised_pika.jpg",
     "watermark": ":O",
     "year": 2018,
     "name": {
@@ -5785,7 +5785,7 @@ const CARDS = [
     "id": "cat_vibing",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/cat_vibing.jpg",
     "watermark": "🥁🐱",
     "year": 2020,
     "name": {
@@ -5827,7 +5827,7 @@ const CARDS = [
     "id": "mariah_defrost",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/mariah_defrost.jpg",
     "watermark": "🎄",
     "year": 2019,
     "name": {
@@ -5869,7 +5869,7 @@ const CARDS = [
     "id": "grumpy_cat",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/grumpy_cat.jpg",
     "watermark": "NO.",
     "year": 2012,
     "name": {
@@ -5911,7 +5911,7 @@ const CARDS = [
     "id": "success_kid",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/success_kid.jpg",
     "watermark": "✊",
     "year": 2007,
     "name": {
@@ -5953,7 +5953,7 @@ const CARDS = [
     "id": "disaster_girl",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/disaster_girl.jpg",
     "watermark": "🔥😏",
     "year": 2005,
     "name": {
@@ -5995,7 +5995,7 @@ const CARDS = [
     "id": "is_this_pigeon",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/is_this_pigeon.jpg",
     "watermark": "🦋",
     "year": 2011,
     "name": {
@@ -6037,7 +6037,7 @@ const CARDS = [
     "id": "two_buttons",
     "pool": "en",
     "rarity": "R",
-    "img": null,
+    "img": "assets/two_buttons.jpg",
     "watermark": "🔴🔴",
     "year": 2015,
     "name": {
@@ -6079,7 +6079,7 @@ const CARDS = [
     "id": "doom_bfg",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/doom_bfg.jpg",
     "watermark": "BFG",
     "year": 1993,
     "name": {
@@ -6163,7 +6163,7 @@ const CARDS = [
     "id": "arrow_knee",
     "pool": "en",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/arrow_knee.jpg",
     "watermark": "🏹",
     "year": 2011,
     "name": {
@@ -6205,7 +6205,7 @@ const CARDS = [
     "id": "sans_eye",
     "pool": "en",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/sans_eye.jpg",
     "watermark": "💀🔵",
     "year": 2015,
     "name": {
@@ -6247,7 +6247,7 @@ const CARDS = [
     "id": "tetris_line",
     "pool": "en",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/tetris_line.jpg",
     "watermark": "████",
     "year": 1984,
     "name": {
@@ -6289,7 +6289,7 @@ const CARDS = [
     "id": "konami_code",
     "pool": "en",
     "rarity": "LR",
-    "img": null,
+    "img": "assets/konami_code.jpg",
     "watermark": "↑↑↓↓",
     "year": 1986,
     "name": {
@@ -6381,7 +6381,7 @@ const CARDS = [
     "id": "raccoon_cards",
     "pool": "retro",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/raccoon_cards.jpg",
     "watermark": "水浒108",
     "year": 1999,
     "name": {
@@ -6465,7 +6465,7 @@ const CARDS = [
     "id": "wenquxing",
     "pool": "retro",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/wenquxing.jpg",
     "watermark": "英雄坛说",
     "year": 1999,
     "name": {
@@ -6507,7 +6507,7 @@ const CARDS = [
     "id": "tin_frog",
     "pool": "retro",
     "rarity": "R",
-    "img": null,
+    "img": "assets/tin_frog.jpg",
     "watermark": "发条",
     "year": 1988,
     "name": {
@@ -6549,7 +6549,7 @@ const CARDS = [
     "id": "white_rabbit",
     "pool": "retro",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/white_rabbit.jpg",
     "watermark": "大白兔",
     "year": 1959,
     "name": {
@@ -6591,7 +6591,7 @@ const CARDS = [
     "id": "jianlibao",
     "pool": "retro",
     "rarity": "R",
-    "img": null,
+    "img": "assets/jianlibao.jpg",
     "watermark": "魔水",
     "year": 1984,
     "name": {
@@ -6633,7 +6633,7 @@ const CARDS = [
     "id": "kartrider",
     "pool": "retro",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/kartrider.jpg",
     "watermark": "漂移",
     "year": 2006,
     "name": {
@@ -6675,7 +6675,7 @@ const CARDS = [
     "id": "mir2_saber",
     "pool": "retro",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/mir2_saber.jpg",
     "watermark": "屠龙",
     "year": 2001,
     "name": {
@@ -6717,7 +6717,7 @@ const CARDS = [
     "id": "pal_sword",
     "pool": "retro",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/pal_sword.jpg",
     "watermark": "仙剑",
     "year": 1995,
     "name": {
@@ -6759,7 +6759,7 @@ const CARDS = [
     "id": "ra2_apoc",
     "pool": "retro",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/ra2_apoc.jpg",
     "watermark": "天启",
     "year": 2000,
     "name": {
@@ -6801,7 +6801,7 @@ const CARDS = [
     "id": "bubble_wrap",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/bubble_wrap.jpg",
     "watermark": "POP!",
     "year": 1960,
     "name": {
@@ -6843,7 +6843,7 @@ const CARDS = [
     "id": "rubber_duck",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/rubber_duck.jpg",
     "watermark": "🦆",
     "year": 1999,
     "name": {
@@ -6885,7 +6885,7 @@ const CARDS = [
     "id": "wifi_router_reboot",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/wifi_router_reboot.jpg",
     "watermark": "重启",
     "year": 2005,
     "name": {
@@ -6927,7 +6927,7 @@ const CARDS = [
     "id": "ctrl_z",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ctrl_z.jpg",
     "watermark": "Ctrl+Z",
     "year": 1983,
     "name": {
@@ -6969,7 +6969,7 @@ const CARDS = [
     "id": "dark_mode",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/dark_mode.jpg",
     "watermark": "🌙",
     "year": 2018,
     "name": {
@@ -7011,7 +7011,7 @@ const CARDS = [
     "id": "incognito_hat",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/incognito_hat.jpg",
     "watermark": "🕶️",
     "year": 2008,
     "name": {
@@ -7053,7 +7053,7 @@ const CARDS = [
     "id": "battery_aa",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/battery_aa.jpg",
     "watermark": "AA",
     "year": 1990,
     "name": {
@@ -7095,7 +7095,7 @@ const CARDS = [
     "id": "instant_noodle_lid",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/instant_noodle_lid.jpg",
     "watermark": "泡面盖",
     "year": 1998,
     "name": {
@@ -7137,7 +7137,7 @@ const CARDS = [
     "id": "lego_brick",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/lego_brick.jpg",
     "watermark": "🧱",
     "year": 1958,
     "name": {
@@ -7179,7 +7179,7 @@ const CARDS = [
     "id": "tangled_earbuds",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/tangled_earbuds.jpg",
     "watermark": "🎧",
     "year": 2004,
     "name": {
@@ -7221,7 +7221,7 @@ const CARDS = [
     "id": "alarm_snooze",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/alarm_snooze.jpg",
     "watermark": "再睡5分",
     "year": 2008,
     "name": {
@@ -7263,7 +7263,7 @@ const CARDS = [
     "id": "captcha_loading",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/captcha_loading.jpg",
     "watermark": "99%",
     "year": 2006,
     "name": {
@@ -7305,7 +7305,7 @@ const CARDS = [
     "id": "sticky_note_pwd",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/sticky_note_pwd.jpg",
     "watermark": "123456",
     "year": 1995,
     "name": {
@@ -7347,7 +7347,7 @@ const CARDS = [
     "id": "new_pwd_same",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/new_pwd_same.jpg",
     "watermark": "密码",
     "year": 2012,
     "name": {
@@ -7389,7 +7389,7 @@ const CARDS = [
     "id": "skip_intro",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/skip_intro.jpg",
     "watermark": "跳过片头",
     "year": 2017,
     "name": {
@@ -7431,7 +7431,7 @@ const CARDS = [
     "id": "tab_hoarder",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/tab_hoarder.jpg",
     "watermark": "99+",
     "year": 2015,
     "name": {
@@ -7473,7 +7473,7 @@ const CARDS = [
     "id": "autocorrect_fail",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/autocorrect_fail.jpg",
     "watermark": "手滑",
     "year": 2011,
     "name": {
@@ -7515,7 +7515,7 @@ const CARDS = [
     "id": "unsend_mystery",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/unsend_mystery.jpg",
     "watermark": "已撤回",
     "year": 2015,
     "name": {
@@ -7557,7 +7557,7 @@ const CARDS = [
     "id": "capybara_zen",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/capybara_zen.jpg",
     "watermark": "卡皮巴拉",
     "year": 2022,
     "name": {
@@ -7599,7 +7599,7 @@ const CARDS = [
     "id": "orange_cat_brain",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/orange_cat_brain.jpg",
     "watermark": "橘猫",
     "year": 2021,
     "name": {
@@ -7641,7 +7641,7 @@ const CARDS = [
     "id": "midnight_fridge",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/midnight_fridge.jpg",
     "watermark": "冰箱",
     "year": 2010,
     "name": {
@@ -7683,7 +7683,7 @@ const CARDS = [
     "id": "ikea_shark",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ikea_shark.jpg",
     "watermark": "🦈",
     "year": 2014,
     "name": {
@@ -7725,7 +7725,7 @@ const CARDS = [
     "id": "mechanical_kb",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/mechanical_kb.jpg",
     "watermark": "青轴",
     "year": 2015,
     "name": {
@@ -7767,7 +7767,7 @@ const CARDS = [
     "id": "chair_clothes",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/chair_clothes.jpg",
     "watermark": "椅子",
     "year": 2005,
     "name": {
@@ -7809,7 +7809,7 @@ const CARDS = [
     "id": "grocery_bag_bag",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/grocery_bag_bag.jpg",
     "watermark": "袋中袋",
     "year": 1995,
     "name": {
@@ -7851,7 +7851,7 @@ const CARDS = [
     "id": "pen_click",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/pen_click.jpg",
     "watermark": "咔哒",
     "year": 2000,
     "name": {
@@ -7893,7 +7893,7 @@ const CARDS = [
     "id": "math_eraser",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/math_eraser.jpg",
     "watermark": "橡皮",
     "year": 1998,
     "name": {
@@ -7935,7 +7935,7 @@ const CARDS = [
     "id": "missing_sock",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/missing_sock.jpg",
     "watermark": "🧦",
     "year": 1992,
     "name": {
@@ -7977,7 +7977,7 @@ const CARDS = [
     "id": "wifi_1bar",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/wifi_1bar.jpg",
     "watermark": "📶",
     "year": 2010,
     "name": {
@@ -8019,7 +8019,7 @@ const CARDS = [
     "id": "dice_d20_nat20",
     "pool": "basic",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/dice_d20_nat20.jpg",
     "watermark": "NAT 20",
     "year": 1974,
     "name": {
@@ -8061,7 +8061,7 @@ const CARDS = [
     "id": "dice_d20_nat1",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/dice_d20_nat1.jpg",
     "watermark": "NAT 1",
     "year": 1974,
     "name": {
@@ -8103,7 +8103,7 @@ const CARDS = [
     "id": "save_twice",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/save_twice.jpg",
     "watermark": "2×SAVE",
     "year": 1996,
     "name": {
@@ -8145,7 +8145,7 @@ const CARDS = [
     "id": "boss_2nd_phase",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/boss_2nd_phase.jpg",
     "watermark": "PHASE 2",
     "year": 2005,
     "name": {
@@ -8187,7 +8187,7 @@ const CARDS = [
     "id": "water_bottle_flip",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/water_bottle_flip.jpg",
     "watermark": "FLIP",
     "year": 2016,
     "name": {
@@ -8271,7 +8271,7 @@ const CARDS = [
     "id": "minecraft_creeper",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/minecraft_creeper.jpg",
     "watermark": "SSSS!",
     "year": 2009,
     "name": {
@@ -8313,7 +8313,7 @@ const CARDS = [
     "id": "skyrim_cart",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/skyrim_cart.jpg",
     "watermark": "AWAKE",
     "year": 2011,
     "name": {
@@ -8355,7 +8355,7 @@ const CARDS = [
     "id": "mario_blue_shell",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/mario_blue_shell.jpg",
     "watermark": "🐢💙",
     "year": 1996,
     "name": {
@@ -8397,7 +8397,7 @@ const CARDS = [
     "id": "pokemon_missingno",
     "pool": "basic",
     "rarity": "UR",
-    "img": null,
+    "img": "assets/pokemon_missingno.jpg",
     "watermark": "M'NO",
     "year": 1996,
     "name": {
@@ -8439,7 +8439,7 @@ const CARDS = [
     "id": "sims_ladder",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/sims_ladder.jpg",
     "watermark": "🏊",
     "year": 2000,
     "name": {
@@ -8481,7 +8481,7 @@ const CARDS = [
     "id": "goose_honk",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/goose_honk.jpg",
     "watermark": "HONK!",
     "year": 2019,
     "name": {
@@ -8523,7 +8523,7 @@ const CARDS = [
     "id": "coffee_spill_kb",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/coffee_spill_kb.jpg",
     "watermark": "☕💻",
     "year": 2008,
     "name": {
@@ -8565,7 +8565,7 @@ const CARDS = [
     "id": "delivery_map",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/delivery_map.jpg",
     "watermark": "🛵",
     "year": 2018,
     "name": {
@@ -8607,7 +8607,7 @@ const CARDS = [
     "id": "shopping_cart_wheel",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/shopping_cart_wheel.jpg",
     "watermark": "🛒",
     "year": 2005,
     "name": {
@@ -8649,7 +8649,7 @@ const CARDS = [
     "id": "elevator_close",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/elevator_close.jpg",
     "watermark": "▶|◀",
     "year": 2002,
     "name": {
@@ -8691,7 +8691,7 @@ const CARDS = [
     "id": "umbrella_flip",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/umbrella_flip.jpg",
     "watermark": "☂️",
     "year": 2006,
     "name": {
@@ -8733,7 +8733,7 @@ const CARDS = [
     "id": "usb_c_savior",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/usb_c_savior.jpg",
     "watermark": "USB-C",
     "year": 2015,
     "name": {
@@ -8775,7 +8775,7 @@ const CARDS = [
     "id": "ai_prompt_please",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ai_prompt_please.jpg",
     "watermark": "PLEASE",
     "year": 2023,
     "name": {
@@ -8817,7 +8817,7 @@ const CARDS = [
     "id": "weekend_blink",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/weekend_blink.jpg",
     "watermark": "咻—",
     "year": 2016,
     "name": {
@@ -8867,7 +8867,7 @@ const CARDS = [
     "id": "ctrl_c_v",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ctrl_c_v.jpg",
     "watermark": "C+V",
     "year": 1983,
     "name": {
@@ -8909,7 +8909,7 @@ const CARDS = [
     "id": "capslock_accident",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/capslock_accident.jpg",
     "watermark": "CAPS",
     "year": 1981,
     "name": {
@@ -8951,7 +8951,7 @@ const CARDS = [
     "id": "airplane_mode",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/airplane_mode.jpg",
     "watermark": "✈️",
     "year": 2005,
     "name": {
@@ -8993,7 +8993,7 @@ const CARDS = [
     "id": "screenshot_crop",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/screenshot_crop.jpg",
     "watermark": "✂️",
     "year": 2014,
     "name": {
@@ -9035,7 +9035,7 @@ const CARDS = [
     "id": "low_res_jpeg",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/low_res_jpeg.jpg",
     "watermark": "JPEG",
     "year": 2008,
     "name": {
@@ -9077,7 +9077,7 @@ const CARDS = [
     "id": "wifi_guest_pwd",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/wifi_guest_pwd.jpg",
     "watermark": "8个8",
     "year": 2012,
     "name": {
@@ -9119,7 +9119,7 @@ const CARDS = [
     "id": "cookie_accept",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/cookie_accept.jpg",
     "watermark": "COOKIE",
     "year": 2018,
     "name": {
@@ -9161,7 +9161,7 @@ const CARDS = [
     "id": "update_restart",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/update_restart.jpg",
     "watermark": "更新中",
     "year": 2015,
     "name": {
@@ -9203,7 +9203,7 @@ const CARDS = [
     "id": "qr_menu",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/qr_menu.jpg",
     "watermark": "扫码点餐",
     "year": 2019,
     "name": {
@@ -9245,7 +9245,7 @@ const CARDS = [
     "id": "earworm_bgm",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/earworm_bgm.jpg",
     "watermark": "♫",
     "year": 2016,
     "name": {
@@ -9287,7 +9287,7 @@ const CARDS = [
     "id": "parcel_arrived",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/parcel_arrived.jpg",
     "watermark": "已签收",
     "year": 2017,
     "name": {
@@ -9329,7 +9329,7 @@ const CARDS = [
     "id": "receipt_scroll",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/receipt_scroll.jpg",
     "watermark": "2米小票",
     "year": 2015,
     "name": {
@@ -9371,7 +9371,7 @@ const CARDS = [
     "id": "cold_pillow",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/cold_pillow.jpg",
     "watermark": "翻面",
     "year": 2000,
     "name": {
@@ -9413,7 +9413,7 @@ const CARDS = [
     "id": "green_light_wave",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/green_light_wave.jpg",
     "watermark": "一路绿灯",
     "year": 2005,
     "name": {
@@ -9455,7 +9455,7 @@ const CARDS = [
     "id": "extra_nugget",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/extra_nugget.jpg",
     "watermark": "多一块!",
     "year": 2010,
     "name": {
@@ -9497,7 +9497,7 @@ const CARDS = [
     "id": "vending_double",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/vending_double.jpg",
     "watermark": "掉两瓶!",
     "year": 2004,
     "name": {
@@ -9539,7 +9539,7 @@ const CARDS = [
     "id": "vending_stuck",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/vending_stuck.jpg",
     "watermark": "卡住了",
     "year": 2004,
     "name": {
@@ -9581,7 +9581,7 @@ const CARDS = [
     "id": "chair_spin",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/chair_spin.jpg",
     "watermark": "转转椅",
     "year": 2006,
     "name": {
@@ -9623,7 +9623,7 @@ const CARDS = [
     "id": "pen_spin",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/pen_spin.jpg",
     "watermark": "转笔",
     "year": 2003,
     "name": {
@@ -9665,7 +9665,7 @@ const CARDS = [
     "id": "paper_plane",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/paper_plane.jpg",
     "watermark": "纸飞机",
     "year": 1990,
     "name": {
@@ -9707,7 +9707,7 @@ const CARDS = [
     "id": "dice_monopoly",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/dice_monopoly.jpg",
     "watermark": "大富翁",
     "year": 1995,
     "name": {
@@ -9749,7 +9749,7 @@ const CARDS = [
     "id": "rock_paper_mind",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/rock_paper_mind.jpg",
     "watermark": "✊✋✌️",
     "year": 1990,
     "name": {
@@ -9791,7 +9791,7 @@ const CARDS = [
     "id": "claw_machine",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/claw_machine.jpg",
     "watermark": "娃娃机",
     "year": 2008,
     "name": {
@@ -9833,7 +9833,7 @@ const CARDS = [
     "id": "gacha_pity_90",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/gacha_pity_90.jpg",
     "watermark": "小保底",
     "year": 2020,
     "name": {
@@ -9875,7 +9875,7 @@ const CARDS = [
     "id": "gacha_single_gold",
     "pool": "basic",
     "rarity": "SSR",
-    "img": null,
+    "img": "assets/gacha_single_gold.jpg",
     "watermark": "单抽出金",
     "year": 2019,
     "name": {
@@ -9917,7 +9917,7 @@ const CARDS = [
     "id": "steam_backlog",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/steam_backlog.jpg",
     "watermark": "喜加一",
     "year": 2014,
     "name": {
@@ -9959,7 +9959,7 @@ const CARDS = [
     "id": "npc_walk_speed",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/npc_walk_speed.jpg",
     "watermark": "跟随NPC",
     "year": 2011,
     "name": {
@@ -10001,7 +10001,7 @@ const CARDS = [
     "id": "invisible_wall",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/invisible_wall.jpg",
     "watermark": "空气墙",
     "year": 2005,
     "name": {
@@ -10043,7 +10043,7 @@ const CARDS = [
     "id": "tutorial_skip",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/tutorial_skip.jpg",
     "watermark": "跳过教程",
     "year": 2012,
     "name": {
@@ -10085,7 +10085,7 @@ const CARDS = [
     "id": "ping_999",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/ping_999.jpg",
     "watermark": "999ms",
     "year": 2008,
     "name": {
@@ -10127,7 +10127,7 @@ const CARDS = [
     "id": "quick_save_chaos",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/quick_save_chaos.jpg",
     "watermark": "F5",
     "year": 2006,
     "name": {
@@ -10169,7 +10169,7 @@ const CARDS = [
     "id": "cat_on_keyboard",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/cat_on_keyboard.jpg",
     "watermark": "asdfjkl",
     "year": 2009,
     "name": {
@@ -10211,7 +10211,7 @@ const CARDS = [
     "id": "dog_homework",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/dog_homework.jpg",
     "watermark": "作业",
     "year": 1985,
     "name": {
@@ -10253,7 +10253,7 @@ const CARDS = [
     "id": "friday_559",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/friday_559.jpg",
     "watermark": "17:59",
     "year": 2016,
     "name": {
@@ -10295,7 +10295,7 @@ const CARDS = [
     "id": "monday_mug",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/monday_mug.jpg",
     "watermark": "周一",
     "year": 2010,
     "name": {
@@ -10337,7 +10337,7 @@ const CARDS = [
     "id": "meeting_email",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/meeting_email.jpg",
     "watermark": "发邮件",
     "year": 2018,
     "name": {
@@ -10379,7 +10379,7 @@ const CARDS = [
     "id": "mic_muted",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/mic_muted.jpg",
     "watermark": "🔇",
     "year": 2020,
     "name": {
@@ -10421,7 +10421,7 @@ const CARDS = [
     "id": "password_cap",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/password_cap.jpg",
     "watermark": "****",
     "year": 2015,
     "name": {
@@ -10463,7 +10463,7 @@ const CARDS = [
     "id": "dark_pattern_x",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/dark_pattern_x.jpg",
     "watermark": "×",
     "year": 2017,
     "name": {
@@ -10505,7 +10505,7 @@ const CARDS = [
     "id": "battery_charger_angle",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/battery_charger_angle.jpg",
     "watermark": "⚡角度",
     "year": 2014,
     "name": {
@@ -10547,7 +10547,7 @@ const CARDS = [
     "id": "sleep_3am_genius",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/sleep_3am_genius.jpg",
     "watermark": "3AM",
     "year": 2018,
     "name": {
@@ -10589,7 +10589,7 @@ const CARDS = [
     "id": "fridge_light_test",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/fridge_light_test.jpg",
     "watermark": "🚪💡",
     "year": 1995,
     "name": {
@@ -10631,7 +10631,7 @@ const CARDS = [
     "id": "microwave_001",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/microwave_001.jpg",
     "watermark": "00:01",
     "year": 2002,
     "name": {
@@ -10673,7 +10673,7 @@ const CARDS = [
     "id": "shower_comeback",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/shower_comeback.jpg",
     "watermark": "🚿",
     "year": 2013,
     "name": {
@@ -10715,7 +10715,7 @@ const CARDS = [
     "id": "coin_flip_truth",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/coin_flip_truth.jpg",
     "watermark": "🪙",
     "year": 1998,
     "name": {
@@ -10757,7 +10757,7 @@ const CARDS = [
     "id": "headphones_no_music",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/headphones_no_music.jpg",
     "watermark": "🎧🔇",
     "year": 2017,
     "name": {
@@ -10799,7 +10799,7 @@ const CARDS = [
     "id": "sunglasses_indoors",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/sunglasses_indoors.jpg",
     "watermark": "🕶️",
     "year": 2005,
     "name": {
@@ -10841,7 +10841,7 @@ const CARDS = [
     "id": "lucky_clover",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/lucky_clover.jpg",
     "watermark": "🍀",
     "year": 1990,
     "name": {
@@ -10883,7 +10883,7 @@ const CARDS = [
     "id": "paper_cut",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/paper_cut.jpg",
     "watermark": "📄",
     "year": 1995,
     "name": {
@@ -10925,7 +10925,7 @@ const CARDS = [
     "id": "stubbed_toe",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/stubbed_toe.jpg",
     "watermark": "🦶💥",
     "year": 1990,
     "name": {
@@ -10967,7 +10967,7 @@ const CARDS = [
     "id": "sneeze_vanish",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/sneeze_vanish.jpg",
     "watermark": "阿嚏…",
     "year": 2000,
     "name": {
@@ -11009,7 +11009,7 @@ const CARDS = [
     "id": "deja_vu",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/deja_vu.jpg",
     "watermark": "既视感",
     "year": 1999,
     "name": {
@@ -11051,7 +11051,7 @@ const CARDS = [
     "id": "earbuds_one_side",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/earbuds_one_side.jpg",
     "watermark": "L/R",
     "year": 2007,
     "name": {
@@ -11093,7 +11093,7 @@ const CARDS = [
     "id": "popcorn_unpopped",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/popcorn_unpopped.jpg",
     "watermark": "🍿",
     "year": 2000,
     "name": {
@@ -11135,7 +11135,7 @@ const CARDS = [
     "id": "umbrella_forget",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/umbrella_forget.jpg",
     "watermark": "☔",
     "year": 2004,
     "name": {
@@ -11177,7 +11177,7 @@ const CARDS = [
     "id": "sock_wet_step",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/sock_wet_step.jpg",
     "watermark": "💧🧦",
     "year": 1998,
     "name": {
@@ -11219,7 +11219,7 @@ const CARDS = [
     "id": "elevator_mirror",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/elevator_mirror.jpg",
     "watermark": "🪞",
     "year": 2010,
     "name": {
@@ -11261,7 +11261,7 @@ const CARDS = [
     "id": "pen_cap_chew",
     "pool": "basic",
     "rarity": "N",
-    "img": null,
+    "img": "assets/pen_cap_chew.jpg",
     "watermark": "笔帽",
     "year": 1995,
     "name": {
@@ -11303,7 +11303,7 @@ const CARDS = [
     "id": "blanket_foot_out",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/blanket_foot_out.jpg",
     "watermark": "🦶❄️",
     "year": 2002,
     "name": {
@@ -11345,7 +11345,7 @@ const CARDS = [
     "id": "scroll_thumb",
     "pool": "basic",
     "rarity": "R",
-    "img": null,
+    "img": "assets/scroll_thumb.jpg",
     "watermark": "👍",
     "year": 2019,
     "name": {
@@ -11387,7 +11387,7 @@ const CARDS = [
     "id": "phone_drop_face",
     "pool": "basic",
     "rarity": "SR",
-    "img": null,
+    "img": "assets/phone_drop_face.jpg",
     "watermark": "📱💥",
     "year": 2013,
     "name": {

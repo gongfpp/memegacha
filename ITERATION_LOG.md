@@ -149,3 +149,17 @@
   - Anchored 23 globally verifiable icon cards to real cultural-reach tiers while preserving the v2.7 rarity spread.
 - **Next Iteration Plan (v3.4)**:
   - Promote next visually-audited Wikipedia PageImages batch into `assets/` + launch **PSA 1–10 Grading Slab & 0.3% Misprint Easter Egg** + **9-Slot Shareable Museum Showcase**.
+
+## v3.4 — 2026-12-08 20:05 (Swiss PSA 1–10 Grading Lab, 0.3% Misprint Easter Egg & 9-Slot Shareable Museum Showcase)
+- **Swiss Precision Grading Lab (`PSA 7–10` Acrylic Slab)**:
+  - Added `🏛️ 送去评级 (20碎片)` inside the Card Inspect Modal: triggers a laser scan beam + scanner synth (`playLaserScan`) and rolls a weighted PSA grade (`GRADE 7`, `GRADE 8`, `MINT 9`, `GEM MINT 10`, with +5% bonus odds for EX or Holo/Poly/Neg coatings).
+  - Graded cards render a Swiss Acrylic Slab header bar (`.psa-slab-bar`) across Pack Reveal, Dex, Inspect, and Vault views, persist their highest grade in `state.grades`, award `+40 XP` on first Grade 10, and unlock the new **`psa_10` achievement trophy** (`+2 怀旧包 · 150 XP`).
+- **0.3% Misprint Easter Egg (`MISPRINT`)**:
+  - Every pulled card independently rolls a `0.3%` chance for a chromatic-offset print defect (`.ed-misprint` RGB channel shift + `MISPRINT · 0.3%` badge), persisted in `state.misprints`.
+- **9-Slot Magnetic Museum Showcase (`🖼️ 9格展柜`) + D1 Shareable Vault Links (`?vault=XXXXXX`)**:
+  - Added as the 3rd sub-tab inside `#view-dex` (`🃏 卡牌图鉴` | `📚 主题收集册` | `🖼️ 9格展柜`), keeping Pack #0 and top nav clean.
+  - Supports editable vault title, pinning/unpinning from both Inspect Modal and an inline card picker, `⚡ 自动填满最强9张`, `📸 导出9格海报` (Canvas 3×3 PNG poster), and `🔗 生成分享展馆链接` backed by Cloudflare D1 (`functions/api/vault.js`: `POST/GET/PUT /api/vault`).
+  - Opening `/?vault=XXXXXX` launches the **「🏛️ 好友镇馆展柜」** viewer modal displaying the exact `edition`, `grade`, and `misprint` states with a `🔥 馆藏认证 +1` upvote button and `⚡ 我也来撕 3 包` CTA.
+- **Verification**: `node --check` passed on both `functions/api/vault.js` and the extracted inline `<script>` of `index.html`.
+- **Next Iteration Plan (v3.5)**:
+  - Launch **🌐 Wonder Trade 陌生人漂流换卡 (D1)** + **收集册解锁限定皮肤 (`CRT 绿屏黑客风` & `Risograph 蓝白海报风`)** + 批量精准补图视觉验收。

@@ -2142,6 +2142,453 @@
       85%  { opacity: 1; transform: scaleX(1.04); }
       100% { top: 88%; opacity: 0; transform: scaleX(0.6); }
     }
+
+    /* ============================================================
+       v3.4 SWISS PSA GRADING SLAB + 0.3% MISPRINT + 9-SLOT VAULT
+       ============================================================ */
+    .wg-card.is-graded {
+      padding-top: 26px !important;
+      box-shadow: var(--card-shadow), inset 0 0 0 2px rgba(255,255,255,0.45) !important;
+    }
+    .wg-card.grade-10 {
+      box-shadow: var(--card-shadow), 0 0 26px rgba(255, 77, 0, 0.28), inset 0 0 0 2px rgba(253, 224, 71, 0.8) !important;
+    }
+    .psa-slab-bar {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      right: 6px;
+      height: 19px;
+      border-radius: 5px;
+      background: #141416;
+      color: #F4F4F5;
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      z-index: 16;
+      pointer-events: none;
+    }
+    .psa-slab-bar.g10 {
+      background: linear-gradient(90deg, #141416 0%, #3A1905 55%, #FF4D00 100%);
+      border-color: #FDE047;
+      color: #FEF08A;
+    }
+    .psa-slab-bar.g9 {
+      background: linear-gradient(90deg, #141416 0%, #1E293B 100%);
+      border-color: #93C5FD;
+      color: #DBEAFE;
+    }
+    .wg-card.is-graded .ed-chip { top: 60px; }
+    .wg-card.is-graded .wax-seal-stack { top: 58px; }
+
+    /* 0.3% Misprint Chromatic Offset Easter Egg */
+    .wg-card.ed-misprint .wg-media img {
+      filter: contrast(1.12) saturate(1.25) drop-shadow(-3px 0 0 rgba(255,0,90,0.65)) drop-shadow(3px 0 0 rgba(0,235,255,0.65));
+    }
+    .wg-card.ed-misprint .wg-title {
+      text-shadow: -1.5px 0 rgba(255, 0, 90, 0.72), 1.5px 0 rgba(0, 220, 255, 0.72);
+    }
+    .misprint-chip {
+      position: absolute;
+      bottom: 54px;
+      left: 12px;
+      z-index: 15;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #141416;
+      color: #00F5D4;
+      border: 1px solid #FF005A;
+      letter-spacing: 0.08em;
+      box-shadow: -2px 0 0 rgba(255,0,90,0.7), 2px 0 0 rgba(0,245,212,0.7);
+      pointer-events: none;
+    }
+
+    /* 9-Slot Magnetic Museum Showcase inside Dex */
+    .vault-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      justify-items: center;
+      margin-top: 14px;
+    }
+    .vault-cell {
+      width: 100%;
+      max-width: 244px;
+      min-height: 344px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vault-cell .dex-slot {
+      width: 100%;
+      max-width: 236px;
+      height: 344px;
+    }
+    .vault-empty {
+      width: 100%;
+      max-width: 236px;
+      height: 344px;
+      border-radius: var(--card-radius);
+      border: 1.5px dashed var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      padding: 16px;
+    }
+    .vault-empty:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .vault-rm-btn {
+      position: absolute;
+      top: -8px;
+      left: -6px;
+      z-index: 22;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: #141416;
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+    .vault-rm-btn:hover { background: #E11D48; }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+    .picker-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .picker-item:hover { border-color: var(--gold); background: var(--accent-soft); }
+    .friend-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-height: 62vh;
+      overflow-y: auto;
+      margin: 12px 0;
+      padding: 4px 2px;
+      justify-items: center;
+    }
+    .friend-vault-grid .dex-slot {
+      width: 100%;
+      max-width: 210px;
+      height: 310px;
+    }
+    .friend-vault-grid .wg-media { height: 112px !important; }
+    @media (max-width: 780px) {
+      .vault-grid, .friend-vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .vault-cell, .vault-cell .dex-slot, .vault-empty { min-height: 256px; height: 256px; }
+      .vault-cell .wg-media { height: 90px !important; }
+      .friend-vault-grid .dex-slot { height: 248px; }
+      .friend-vault-grid .wg-media { height: 84px !important; }
+    }
+
+    /* ============================================================
+       MEMEGACHA v4.0 — 3D COLLECTOR'S VAULT & GACHA RITUAL OVERHAUL
+       ============================================================ */
+    /* 1. Architectural Topbar & Vault HUD */
+    .topbar {
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 1px 0 var(--line), 0 8px 28px rgba(0, 0, 0, 0.04);
+    }
+    :root[data-theme="obsidian-chrome"] .topbar {
+      box-shadow: 0 1px 0 rgba(255,255,255,0.08), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .nav-tab {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .nav-tab:hover { transform: translateY(-1px); }
+    .player-hud {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    :root[data-theme="obsidian-chrome"] .player-hud {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 2. Museum Spotlight Podium & Studio Stage */
+    .gl-stage {
+      position: relative;
+      isolation: isolate;
+    }
+    .stage-podium {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: min(320px, 78%);
+      height: 54px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 77, 0, 0.14) 0%, rgba(0, 0, 0, 0.09) 42%, transparent 74%);
+      filter: blur(2px);
+    }
+    .stage-podium::before {
+      content: "";
+      position: absolute;
+      inset: 10px 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.22);
+      box-shadow: 0 0 24px rgba(255, 77, 0, 0.12);
+    }
+    .stage-podium::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -210px;
+      width: 240px;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 10%, rgba(255, 255, 255, 0.22), transparent 72%);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    :root[data-theme="obsidian-chrome"] .stage-podium {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(245, 196, 81, 0.24) 0%, rgba(168, 85, 247, 0.12) 45%, transparent 74%);
+    }
+    :root[data-theme="obsidian-chrome"] .stage-podium::before {
+      border-color: rgba(245, 196, 81, 0.28);
+      box-shadow: 0 0 32px rgba(245, 196, 81, 0.2);
+    }
+    :root[data-theme="rose-gallery"] .stage-podium {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(190, 24, 93, 0.16) 0%, rgba(244, 114, 182, 0.08) 45%, transparent 74%);
+    }
+
+    /* 3. Tactile Zipper Track with Animated Foil Sheen */
+    .zip-track {
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14), 0 8px 22px rgba(0, 0, 0, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .zip-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.24) 48%, transparent 72%);
+      transform: translateX(-120%);
+      animation: zipSheen 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    @keyframes zipSheen {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+    .zip-track:hover {
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14), 0 10px 28px rgba(255, 77, 0, 0.18);
+    }
+    .zip-knob {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    .zip-track:hover .zip-knob {
+      transform: scale(1.06);
+    }
+
+    /* 4. Pre-Tear Lucky Signature Pad (玄学画符 / 签名板) */
+    .sig-pad {
+      position: absolute;
+      inset: 14px 18px;
+      width: calc(100% - 36px);
+      height: calc(100% - 28px);
+      z-index: 6;
+      border-radius: 18px;
+      cursor: crosshair;
+      touch-action: none;
+      background: rgba(15, 16, 22, 0.08);
+      border: 1.5px dashed rgba(245, 196, 81, 0.62);
+      box-shadow: inset 0 0 36px rgba(245, 196, 81, 0.12), 0 0 24px rgba(245, 196, 81, 0.14);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    :root[data-theme="swiss-tech"] .sig-pad {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 77, 0, 0.58);
+      box-shadow: inset 0 0 28px rgba(255, 77, 0, 0.08), 0 0 20px rgba(255, 77, 0, 0.12);
+    }
+    .sig-pad.sig-passive {
+      pointer-events: none;
+      border-color: transparent;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+    .sig-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #FEF08A;
+      background: rgba(15, 16, 24, 0.84);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.24);
+      pointer-events: none;
+      white-space: nowrap;
+      animation: sigPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes sigPulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(250, 204, 21, 0.22); }
+      50% { box-shadow: 0 4px 24px rgba(250, 204, 21, 0.48); }
+    }
+    .btn.sig-active {
+      border-color: rgba(245, 196, 81, 0.78) !important;
+      color: #F59E0B !important;
+      box-shadow: 0 0 0 2px rgba(245, 196, 81, 0.18);
+    }
+
+    /* 5. Hearthstone-Style Hover Rarity Anticipation & Dramatic Flip */
+    .hs-spread .flip-scene {
+      animation: cardFloat 3.6s ease-in-out infinite;
+      animation-delay: calc(var(--idx, 0) * -0.55s);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+    .hs-spread .flip-scene.flipped {
+      animation: none;
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .hs-spread .flip-scene:not(.flipped):hover {
+      transform: translateY(-14px) scale(1.045);
+      z-index: 8;
+    }
+    .hs-spread .flip-scene:not(.flipped):hover .flip-back {
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.36),
+        0 0 34px var(--rar-glow, rgba(255, 255, 255, 0.45)),
+        inset 0 0 20px var(--rar-glow, rgba(255, 255, 255, 0.32));
+    }
+    .flip-inner {
+      transition: transform 0.72s cubic-bezier(0.22, 1.22, 0.36, 1);
+    }
+
+    /* 6. Multi-Layer 3D Relief Card & PBR Acrylic Grading Slab */
+    .wg-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .wg-card .wg-media {
+      transform: translateZ(14px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .wg-card .wg-title, .wg-card .wg-stats {
+      transform: translateZ(10px);
+    }
+    .wg-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.34), transparent 56%);
+      mix-blend-mode: overlay;
+      z-index: 4;
+    }
+    .wg-card:hover::after { opacity: 1; }
+    .wg-card.ed-foil::after, .wg-card.ed-holo::after, .wg-card.ed-poly::after {
+      opacity: 0.72;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.48), transparent 48%),
+        linear-gradient(var(--ang, 125deg), rgba(255, 0, 128, 0.18), rgba(0, 224, 255, 0.18), rgba(250, 204, 21, 0.22));
+      mix-blend-mode: color-dodge;
+    }
+    .wg-card.is-graded {
+      padding: 5px;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.78) 0%, rgba(226, 232, 240, 0.32) 38%, rgba(255, 255, 255, 0.56) 100%) !important;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 6px rgba(15, 23, 42, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.65) !important;
+    }
+    .wg-card.is-graded::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 11px;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        linear-gradient(118deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 24%, transparent 48%, rgba(255,255,255,0.18) 82%, transparent 100%),
+        radial-gradient(circle 3px at 8px 8px, rgba(255,255,255,0.75) 60%, transparent 100%),
+        radial-gradient(circle 3px at calc(100% - 8px) 8px, rgba(255,255,255,0.75) 60%, transparent 100%),
+        radial-gradient(circle 3px at 8px calc(100% - 8px), rgba(255,255,255,0.75) 60%, transparent 100%),
+        radial-gradient(circle 3px at calc(100% - 8px) calc(100% - 8px), rgba(255,255,255,0.75) 60%, transparent 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .wg-card.is-graded .psa-slab-bar {
+      position: relative;
+      z-index: 6;
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    @media (max-width: 640px) {
+      .sig-pad { inset: 10px 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+      .stage-podium { width: 82%; height: 42px; }
+    }
   </style>
 </head>
 <body>
@@ -2189,9 +2636,12 @@
         </div>
 
         <div class="gl-stage" id="gl-stage">
+          <div class="stage-podium"></div>
           <div class="rarity-aura" id="rarity-aura"></div>
           <div class="laser-scan-beam" id="laser-scan-beam"></div>
           <canvas id="pack-gl"></canvas>
+          <canvas id="sig-pad" class="sig-pad hidden"></canvas>
+          <div class="sig-badge hidden" id="sig-badge">✦ 欧气符已加持</div>
         </div>
 
         <div class="zip-track" id="zip-track">
@@ -2201,6 +2651,8 @@
         </div>
 
         <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-sig-toggle">✍️ 玄学画符</button>
+          <button class="btn btn-ghost hidden" id="btn-sig-clear">↺ 重画</button>
           <button class="btn btn-ghost hidden" id="btn-multi-open">⚡ 一键连拆 ×5</button>
           <button class="btn btn-ghost hidden" id="btn-fast-toggle">⚡ 跳过翻牌: 关</button>
           <button class="btn btn-white hidden" id="btn-go-recycle">♻️ 去回收空包</button>
@@ -2229,11 +2681,13 @@
           <div class="dex-subtabs">
             <button type="button" class="filter-pill active" id="dex-sub-cards">🃏 卡牌图鉴</button>
             <button type="button" class="filter-pill" id="dex-sub-sets">📚 主题收集册</button>
+            <button type="button" class="filter-pill" id="dex-sub-vault">🖼️ 9格展柜</button>
           </div>
         </div>
         <span class="badge" id="dex-stats">0 / 0</span>
       </div>
       <div id="dex-sets-wrap" class="sets-grid hidden"></div>
+      <div id="dex-vault-wrap" class="hidden"></div>
       <div id="dex-cards-wrap" style="display:flex;flex-direction:column;gap:14px;">
       <div class="dex-controls">
         <div class="dex-filters" id="dex-filters"></div>
@@ -2375,17 +2829,20 @@
   <!-- FULLSCREEN CARD INSPECT MODAL (3D Flip Front/Back + Share Poster) -->
   <div class="modal-bg" id="inspect-modal">
     <div class="inspect-wrap">
-      <div class="inspect-scene" id="inspect-scene">
+      <div class="inspect-scene" id="inspect-scene" style="position:relative;">
+        <div class="laser-scan-beam" id="inspect-laser-beam"></div>
         <div class="inspect-flipper">
           <div class="inspect-face" id="inspect-card-slot"></div>
           <div class="inspect-face inspect-back" id="inspect-card-back"></div>
         </div>
       </div>
       <div class="btn-row" style="gap:8px;">
-        <button class="btn btn-gold" id="btn-inspect-flip" style="padding:8px 14px;font-size:12px;">🔄 翻转卡背</button>
-        <button class="btn btn-ghost" id="btn-inspect-fav" style="padding:8px 14px;font-size:12px;">☆ 收藏</button>
-        <button class="btn btn-white" id="btn-inspect-poster" style="padding:8px 14px;font-size:12px;">📸 晒卡海报</button>
-        <button class="btn btn-ghost" id="btn-inspect-gift" style="padding:8px 14px;font-size:12px;">✉️ 送卡口令</button>
+        <button class="btn btn-gold" id="btn-inspect-flip" style="padding:8px 13px;font-size:12px;">🔄 翻转卡背</button>
+        <button class="btn btn-ghost" id="btn-inspect-grade" style="padding:8px 13px;font-size:12px;">🏛️ 评级 (20碎片)</button>
+        <button class="btn btn-ghost" id="btn-inspect-vault" style="padding:8px 13px;font-size:12px;">🖼️ 放入展柜</button>
+        <button class="btn btn-ghost" id="btn-inspect-fav" style="padding:8px 13px;font-size:12px;">☆ 收藏</button>
+        <button class="btn btn-white" id="btn-inspect-poster" style="padding:8px 13px;font-size:12px;">📸 晒卡海报</button>
+        <button class="btn btn-ghost" id="btn-inspect-gift" style="padding:8px 13px;font-size:12px;">✉️ 送卡口令</button>
       </div>
       <button class="btn btn-ghost" id="inspect-close" style="padding:7px 18px;font-size:12px;">关闭检视</button>
     </div>
@@ -2489,6 +2946,34 @@
       </form>
 
       <div class="fb-list" id="fb-list"></div>
+    </div>
+  </div>
+
+  <!-- VAULT SLOT PICKER MODAL -->
+  <div class="modal-bg" id="vault-picker-modal">
+    <div class="modal-box" style="max-width:520px;">
+      <button class="modal-close" id="vault-picker-close">✕</button>
+      <h3 style="font-family:var(--font-serif);font-size:18px;" id="vault-picker-title">🖼️ 选择镇馆藏品</h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;" id="vault-picker-desc">挑选一张已拥有的卡牌磁吸装裱进 9 格展柜。</p>
+      <div class="picker-grid" id="vault-picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- FRIEND MUSEUM SHOWCASE MODAL (?vault=XXXXXX) -->
+  <div class="modal-bg" id="friend-vault-modal">
+    <div class="modal-box" style="max-width:740px;">
+      <button class="modal-close" id="friend-vault-close">✕</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:34px;">
+        <div>
+          <span class="badge" id="fv-id-badge">VAULT · ------</span>
+          <h3 style="font-family:var(--font-serif);font-size:20px;margin-top:6px;" id="fv-title">🏛️ 好友镇馆展柜</h3>
+        </div>
+        <div class="btn-row" style="gap:8px;">
+          <button class="btn btn-ghost" id="btn-fv-like" style="padding:7px 14px;font-size:12px;">🔥 馆藏认证 (0)</button>
+          <button class="btn btn-gold" id="btn-fv-play" style="padding:7px 14px;font-size:12px;">⚡ 我也来撕 3 包</button>
+        </div>
+      </div>
+      <div class="friend-vault-grid" id="fv-grid"></div>
     </div>
   </div>
 
@@ -2856,6 +3341,10 @@
         quotaClaims: 0,
         claimedTrophies: {},
         claimedSets: {},
+        grades: {},
+        misprints: {},
+        vaultSlots: [],
+        vaultTitle: "",
         bonusXp: 0,
         claimedGifts: {},
         fastReveal: false,
@@ -2884,6 +3373,10 @@
           serials: p.serials || {},
           claimedTrophies: p.claimedTrophies || {},
           claimedSets: p.claimedSets || {},
+          grades: p.grades || {},
+          misprints: p.misprints || {},
+          vaultSlots: Array.isArray(p.vaultSlots) ? p.vaultSlots.slice(0, 9) : [],
+          vaultTitle: typeof p.vaultTitle === "string" ? p.vaultTitle : "",
           claimedGifts: p.claimedGifts || {}
         });
       } catch (e) { return initialState(); }
@@ -3010,6 +3503,8 @@
     const fxCtx = fxCanvas.getContext("2d");
     let particles = [];
     let shockwaves = [];
+    let lightRays = [];
+    let lightningBolts = [];
 
     function resizeFx() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3022,29 +3517,128 @@
 
     function spawnBurst(x, y, hex, count = 42, big = true) {
       if (big) {
-        shockwaves.push({ x, y, r: 14, maxR: Math.min(window.innerWidth, 560) * 0.65, alpha: 0.9, color: hex });
+        shockwaves.push({ x, y, r: 14, maxR: Math.min(window.innerWidth, 560) * 0.65, alpha: 0.9, color: hex, lw: 4.5 });
       }
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = (big ? 3.2 : 1.8) + Math.random() * (big ? 9.5 : 5.5);
+        const isEmber = big && Math.random() < 0.24;
         particles.push({
           x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - (big ? 1.5 : 0.8),
-          size: 2.2 + Math.random() * 4.8,
+          vx: Math.cos(ang) * spd * (isEmber ? 0.55 : 1),
+          vy: Math.sin(ang) * spd - (isEmber ? 3.2 : (big ? 1.5 : 0.8)),
+          size: isEmber ? (2.0 + Math.random() * 2.8) : (2.2 + Math.random() * 4.8),
           rot: Math.random() * 6.28,
-          vrot: (Math.random() - 0.5) * 0.25,
+          vrot: (Math.random() - 0.5) * 0.28,
           life: 1,
-          decay: 0.016 + Math.random() * 0.018,
-          color: Math.random() < 0.3 ? "#FFFFFF" : hex
+          decay: isEmber ? (0.011 + Math.random() * 0.012) : (0.016 + Math.random() * 0.018),
+          gravity: isEmber ? -0.05 : 0.14,
+          shape: isEmber ? "spark" : "confetti",
+          color: Math.random() < 0.28 ? "#FFFFFF" : (isEmber ? "#FDE047" : hex)
         });
+      }
+    }
+
+    function spawnLightning(x, y, hex, bolts = 4) {
+      for (let b = 0; b < bolts; b++) {
+        const ang = (Math.PI * 2 / bolts) * b + (Math.random() - 0.5) * 0.65;
+        const dist = 120 + Math.random() * 140;
+        const segs = 7;
+        const pts = [{ x, y }];
+        for (let s = 1; s <= segs; s++) {
+          const t = s / segs;
+          const jitter = (1 - Math.abs(t - 0.5) * 1.4) * 34;
+          const perp = ang + Math.PI / 2;
+          pts.push({
+            x: x + Math.cos(ang) * dist * t + Math.cos(perp) * (Math.random() - 0.5) * jitter,
+            y: y + Math.sin(ang) * dist * t + Math.sin(perp) * (Math.random() - 0.5) * jitter
+          });
+        }
+        lightningBolts.push({ pts, color: hex, alpha: 1.0, decay: 0.065 + Math.random() * 0.03 });
+      }
+    }
+
+    function spawnTieredBurst(x, y, hex, rarity, isEx = false) {
+      const rank = RARITY_RANK[rarity] || 1;
+      const epic = rank >= 5 || isEx;
+      const rare = rank >= 4;
+      spawnBurst(x, y, hex, epic ? 72 : rare ? 48 : rank >= 3 ? 28 : 16, rank >= 3 || isEx);
+      if (rare || epic) {
+        shockwaves.push({ x, y, r: 8, maxR: Math.min(window.innerWidth, 680) * (epic ? 0.88 : 0.66), alpha: 0.95, color: "#FFFFFF", lw: 2.5 });
+        lightRays.push({
+          x, y,
+          rot: Math.random() * Math.PI,
+          vrot: epic ? 0.022 : 0.014,
+          count: epic ? 10 : 6,
+          maxR: Math.min(window.innerWidth, 720) * (epic ? 0.72 : 0.48),
+          r: 24,
+          alpha: epic ? 0.72 : 0.42,
+          decay: epic ? 0.018 : 0.026,
+          color: hex
+        });
+      }
+      if (epic) {
+        spawnLightning(x, y, hex, isEx ? 6 : 4);
+      }
+    }
+
+    function spawnSigBurst(points, hex) {
+      if (!points || !points.length) return;
+      const step = Math.max(1, Math.floor(points.length / 48));
+      for (let i = 0; i < points.length; i += step) {
+        const pt = points[i];
+        for (let k = 0; k < 2; k++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.4 + Math.random() * 4.4;
+          particles.push({
+            x: pt.x, y: pt.y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.6,
+            size: 2.2 + Math.random() * 3.0,
+            rot: Math.random() * 6.28,
+            vrot: (Math.random() - 0.5) * 0.2,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.015,
+            gravity: -0.04,
+            shape: "spark",
+            color: k === 0 ? "#FDE047" : hex
+          });
+        }
       }
     }
 
     function fxLoop() {
       requestAnimationFrame(fxLoop);
-      if (!particles.length && !shockwaves.length) return;
+      if (!particles.length && !shockwaves.length && !lightRays.length && !lightningBolts.length) return;
       fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = lightRays.length - 1; i >= 0; i--) {
+        const lr = lightRays[i];
+        lr.r += (lr.maxR - lr.r) * 0.16;
+        lr.rot += lr.vrot;
+        lr.alpha -= lr.decay;
+        if (lr.alpha <= 0) { lightRays.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.translate(lr.x, lr.y);
+        fxCtx.rotate(lr.rot);
+        fxCtx.globalCompositeOperation = "lighter";
+        fxCtx.globalAlpha = lr.alpha;
+        const wedge = (Math.PI * 2) / lr.count;
+        for (let k = 0; k < lr.count; k++) {
+          const a0 = k * wedge;
+          const grad = fxCtx.createRadialGradient(0, 0, 6, 0, 0, lr.r);
+          grad.addColorStop(0, "#FFFFFF");
+          grad.addColorStop(0.28, lr.color);
+          grad.addColorStop(1, "rgba(0,0,0,0)");
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, 0);
+          fxCtx.arc(0, 0, lr.r, a0, a0 + wedge * 0.34);
+          fxCtx.closePath();
+          fxCtx.fillStyle = grad;
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
 
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const s = shockwaves[i];
@@ -3056,7 +3650,28 @@
         fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         fxCtx.strokeStyle = s.color;
         fxCtx.globalAlpha = s.alpha;
-        fxCtx.lineWidth = 4 * s.alpha + 1;
+        fxCtx.lineWidth = (s.lw || 4) * s.alpha + 1;
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+
+      for (let i = lightningBolts.length - 1; i >= 0; i--) {
+        const b = lightningBolts[i];
+        b.alpha -= b.decay;
+        if (b.alpha <= 0) { lightningBolts.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = "lighter";
+        fxCtx.lineCap = "round";
+        fxCtx.lineJoin = "round";
+        fxCtx.beginPath();
+        b.pts.forEach((p, idx) => idx === 0 ? fxCtx.moveTo(p.x, p.y) : fxCtx.lineTo(p.x, p.y));
+        fxCtx.strokeStyle = b.color;
+        fxCtx.globalAlpha = b.alpha * 0.65;
+        fxCtx.lineWidth = 6 * b.alpha + 1.5;
+        fxCtx.stroke();
+        fxCtx.strokeStyle = "#FFFFFF";
+        fxCtx.globalAlpha = b.alpha;
+        fxCtx.lineWidth = 2 * b.alpha + 0.6;
         fxCtx.stroke();
         fxCtx.restore();
       }
@@ -3065,7 +3680,7 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.14;
+        p.vy += (p.gravity !== undefined ? p.gravity : 0.14);
         p.vx *= 0.985;
         p.rot += p.vrot;
         p.life -= p.decay;
@@ -3075,7 +3690,13 @@
         fxCtx.rotate(p.rot);
         fxCtx.globalAlpha = p.life;
         fxCtx.fillStyle = p.color;
-        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        if (p.shape === "spark") {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else {
+          fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
         fxCtx.restore();
       }
     }
@@ -3140,7 +3761,7 @@
       precision highp float;
       uniform sampler2D uTexFront, uTexBack;
       uniform mat3 uM;
-      uniform float uTear, uPass, uTime, uAlpha, uGlow;
+      uniform float uTear, uPass, uTime, uAlpha, uGlow, uSigGlow;
       uniform vec3 uLeakColor;
       varying vec2 vUV;
       varying float vSide, vTheta;
@@ -3204,15 +3825,20 @@
         vec3 col = albedo * (0.46 + 0.60 * diff1 + 0.22 * diff2);
         float iridPhase = dot(N.xy, vec2(4.2, 3.1)) + uTime * 0.35;
         vec3 foilSheen = 0.5 + 0.5 * cos(iridPhase + vec3(0.0, 2.094, 4.188));
-        col += vec3(1.0, 0.99, 0.95) * (spec1 * (0.55 + 0.45 * sealMask) + spec2 * 0.22);
-        col += mix(vec3(0.9, 0.94, 1.0), foilSheen, 0.38) * fresnel * 0.28;
-        col += foilSheen * spec1 * (0.14 + 0.12 * sealMask);
+        float crimpSparkle = pow(max(0.0, sin(uv.x * 190.0 + uTime * 2.8 + N.x * 9.0)), 14.0) * sealMask;
+        col += vec3(1.0, 0.99, 0.95) * (spec1 * (0.58 + 0.48 * sealMask) + spec2 * 0.24 + crimpSparkle * 0.35);
+        col += mix(vec3(0.92, 0.96, 1.0), foilSheen, 0.44) * fresnel * 0.36;
+        col += foilSheen * spec1 * (0.18 + 0.16 * sealMask);
+        if (uSigGlow > 0.01) {
+          float runeWave = 0.5 + 0.5 * sin((uv.x * 4.2 + uv.y * 5.6) - uTime * 3.4);
+          col += mix(vec3(1.0, 0.84, 0.32), foilSheen, 0.35) * uSigGlow * (0.14 + 0.26 * runeWave * (0.4 + fresnel));
+        }
 
-        float seamGlow = smoothstep(0.045, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.02) * smoothstep(0.02, 0.25, uTear);
-        col += uLeakColor * seamGlow * 1.25;
-        float ripEdge = smoothstep(0.0065, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.006);
-        col = mix(col, mix(vec3(1.0), uLeakColor, 0.6), ripEdge * 0.92);
-        col += uLeakColor * uGlow * 0.65;
+        float seamGlow = smoothstep(0.052, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.025) * smoothstep(0.02, 0.24, uTear);
+        col += uLeakColor * seamGlow * 1.45;
+        float ripEdge = smoothstep(0.007, 0.0, abs(uv.y - jag)) * step(uv.x, uTear + 0.007);
+        col = mix(col, mix(vec3(1.0), uLeakColor, 0.55), ripEdge * 0.94);
+        col += uLeakColor * uGlow * 0.72;
 
         gl_FragColor = vec4(col * uAlpha, uAlpha);
       }
@@ -3221,7 +3847,7 @@
     const glPack = {
       ok: false, gl: null, loc: {}, count: 0,
       rotX: 0.06, rotY: -0.2, targetX: 0.06, targetY: -0.2,
-      tear: 0, fly: 0, alpha: 1, glow: 0, scale: 1,
+      tear: 0, fly: 0, alpha: 1, glow: 0, sigBoost: 0, scale: 1,
       opening: false, texFront: null, texBack: null,
       leakColor: [0.9, 0.9, 0.95]
     };
@@ -3389,7 +4015,7 @@
 
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       const loc = {};
-      ["uM","uTear","uPass","uFly","uAspect","uKappa","uScale","uTexFront","uTexBack","uTime","uAlpha","uGlow","uLeakColor"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+      ["uM","uTear","uPass","uFly","uAspect","uKappa","uScale","uTexFront","uTexBack","uTime","uAlpha","uGlow","uSigGlow","uLeakColor"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
       gl.uniform1i(loc.uTexFront, 0); gl.uniform1i(loc.uTexBack, 1);
 
       Object.assign(glPack, { ok: true, gl, loc, count: indices.length });
@@ -3459,7 +4085,7 @@
         gl.uniform1f(loc.uAspect, canvas.width / Math.max(1, canvas.height));
         gl.uniform1f(loc.uTime, t); gl.uniform1f(loc.uTear, glPack.tear); gl.uniform1f(loc.uFly, glPack.fly);
         gl.uniform1f(loc.uKappa, 1.38); gl.uniform1f(loc.uScale, glPack.scale); gl.uniform1f(loc.uAlpha, glPack.alpha);
-        gl.uniform1f(loc.uGlow, glPack.glow); gl.uniform3fv(loc.uLeakColor, glPack.leakColor);
+        gl.uniform1f(loc.uGlow, glPack.glow); gl.uniform1f(loc.uSigGlow, glPack.sigBoost || 0); gl.uniform3fv(loc.uLeakColor, glPack.leakColor);
 
         gl.uniform1f(loc.uPass, 0.0); gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0);
         if (glPack.tear > 0.005) { gl.uniform1f(loc.uPass, 1.0); gl.drawElements(gl.TRIANGLES, glPack.count, gl.UNSIGNED_SHORT, 0); }
@@ -3504,8 +4130,8 @@
       const alreadyHigh = ["SSR","UR","LR"].includes(c1.rarity);
       const c2 = rollCardFromPool(packType, hitPity && !alreadyHigh);
       const items = [
-        { card: c1, edition: rollEdition(packType) },
-        { card: c2, edition: rollEdition(packType) }
+        { card: c1, edition: rollEdition(packType), misprint: Math.random() < 0.003 },
+        { card: c2, edition: rollEdition(packType), misprint: Math.random() < 0.003 }
       ];
       let unlockKey = null;
       if (simulatedOpenedNum === 3 && !state.unlocks.redeem) { items.push({ card: UTILITY_CARDS.redeem_code, edition: "none" }); unlockKey = "redeem"; }
@@ -3515,7 +4141,7 @@
       else if (simulatedOpenedNum === 7 && !state.unlocks.recycle) { items.push({ card: UTILITY_CARDS.unlock_recycle, edition: "none" }); unlockKey = "recycle"; }
       else if (simulatedOpenedNum === 9 && !state.unlocks.multi) { items.push({ card: UTILITY_CARDS.unlock_multi, edition: "none" }); unlockKey = "multi"; }
       else if (simulatedOpenedNum > 3 && Math.random() < 0.22) { items.push({ card: UTILITY_CARDS.luck_magnet, edition: "none" }); unlockKey = "magnet"; }
-      else { items.push({ card: rollCardFromPool(packType), edition: rollEdition(packType) }); }
+      else { items.push({ card: rollCardFromPool(packType), edition: rollEdition(packType), misprint: Math.random() < 0.003 }); }
 
       let best = "N";
       items.forEach(it => { if ((RARITY_RANK[it.card.rarity] || 1) > (RARITY_RANK[best] || 1)) best = it.card.rarity; });
@@ -3599,8 +4225,12 @@
           }
           const prevEd = state.bestEditions[c.id] || "none";
           if (ED_RANK[entry.edition] > ED_RANK[prevEd]) state.bestEditions[c.id] = entry.edition;
+          if (entry.misprint) {
+            state.misprints[c.id] = true;
+            showToast(state.lang === "zh" ? "⚡ 触发 0.3% 错版印刷彩蛋 (MISPRINT)！" : "⚡ 0.3% MISPRINT Easter Egg pulled!");
+          }
         }
-        return { card: c, edition: entry.edition, isNew, flipped: false };
+        return { card: c, edition: entry.edition, misprint: !!entry.misprint, isNew, flipped: false };
       });
     }
 
@@ -3631,9 +4261,10 @@
       const rect = document.getElementById("gl-stage").getBoundingClientRect();
       const bx = rect.left + rect.width / 2;
       const by = rect.top + rect.height * 0.44;
-      spawnBurst(bx, by, col.hex, bestRar === "UR" || bestRar === "LR" ? 64 : 42, true);
+      if (typeof consumeSigPadForBurst === "function") consumeSigPadForBurst(col.hex);
+      spawnTieredBurst(bx, by, col.hex, bestRar, hasExPull);
       flashScreen(col.rgba);
-      if (RARITY_RANK[bestRar] >= 4) triggerShake();
+      if (RARITY_RANK[bestRar] >= 4 || hasExPull) triggerShake();
 
       const start = performance.now();
       function stepAnim(now) {
@@ -3689,7 +4320,7 @@
       return `<div class="wg-stat-cell"><span class="wg-stat-lbl">${lbl}</span><span class="wg-stat-val ${cls}">${val}${ex}</span></div>`;
     }
 
-    function buildWGCardInner(card, edition = "none", isNew = false) {
+    function buildWGCardInner(card, edition = "none", isNew = false, opts = {}) {
       const t = I18N[state.lang];
       const sl = t.statLabels;
       const showStar = ["R","SR","SSR","UR","LR","ITEM"].includes(card.rarity);
@@ -3725,10 +4356,19 @@
       }
 
       const isExCard = !card.isUtility && (card.popVal >= 100 || card.decVal >= 100 || card.rmxVal >= 100);
+      const gradeVal = card.isUtility ? 0 : (opts.grade != null ? opts.grade : ((state.grades && state.grades[card.id]) || 0));
+      const isMisprint = !card.isUtility && (opts.misprint != null ? !!opts.misprint : !!(state.misprints && state.misprints[card.id]));
+      const gradeLabel = gradeVal === 10 ? "GEM MINT 10" : gradeVal === 9 ? "MINT 9" : gradeVal >= 7 ? `GRADE ${gradeVal}` : "";
+      const slabHTML = gradeVal >= 7
+        ? `<div class="psa-slab-bar ${gradeVal === 10 ? "g10" : gradeVal === 9 ? "g9" : ""}"><span>SWISS · PSA</span><span>${gradeLabel}</span></div>`
+        : "";
+      const misprintChip = isMisprint ? `<span class="misprint-chip">MISPRINT · 0.3%</span>` : "";
       return `
-        <div class="wg-card r-${card.rarity} ${edition !== "none" ? "ed-" + edition : ""} ${isExCard ? "is-ex-card" : ""}">
+        <div class="wg-card r-${card.rarity} ${edition !== "none" ? "ed-" + edition : ""} ${isExCard ? "is-ex-card" : ""} ${gradeVal >= 7 ? "is-graded" : ""} ${gradeVal === 10 ? "grade-10" : ""} ${isMisprint ? "ed-misprint" : ""}">
+          ${slabHTML}
           ${showStar ? `<span class="wg-star">★</span>` : ""}
           ${edChip}
+          ${misprintChip}
           ${sealHTML}
           <div class="wg-spot-glint"></div>
           <div class="wg-ed-layer"></div>
@@ -3750,18 +4390,43 @@
     }
 
     function bindCardTilt(el) {
+      if (el.dataset.tiltBound) return;
+      el.dataset.tiltBound = "1";
+      let curRx = 0, curRy = 0, tgtRx = 0, tgtRy = 0;
+      let curMx = 50, curMy = 50, tgtMx = 50, tgtMy = 50;
+      let rafId = 0;
+      function tick() {
+        curRx += (tgtRx - curRx) * 0.16;
+        curRy += (tgtRy - curRy) * 0.16;
+        curMx += (tgtMx - curMx) * 0.18;
+        curMy += (tgtMy - curMy) * 0.18;
+        el.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+        el.style.setProperty("--mx", `${curMx.toFixed(1)}%`);
+        el.style.setProperty("--my", `${curMy.toFixed(1)}%`);
+        if (Math.abs(tgtRx - curRx) > 0.03 || Math.abs(tgtRy - curRy) > 0.03 || Math.abs(tgtMx - curMx) > 0.15 || Math.abs(tgtMy - curMy) > 0.15) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          el.style.transform = tgtRx === 0 && tgtRy === 0 ? "rotateX(0deg) rotateY(0deg)" : `rotateX(${tgtRx.toFixed(2)}deg) rotateY(${tgtRy.toFixed(2)}deg)`;
+          rafId = 0;
+        }
+      }
+      function wake() { if (!rafId) rafId = requestAnimationFrame(tick); }
       el.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch") return;
         const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        el.style.transform = `rotateX(${(0.5 - py) * 16}deg) rotateY(${(px - 0.5) * 16}deg)`;
-        el.style.setProperty("--mx", `${Math.round(px * 100)}%`);
-        el.style.setProperty("--my", `${Math.round(py * 100)}%`);
+        if (r.width < 1 || r.height < 1) return;
+        const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        tgtRx = (0.5 - py) * 18;
+        tgtRy = (px - 0.5) * 18;
+        tgtMx = px * 100;
+        tgtMy = py * 100;
         el.style.setProperty("--ang", `${Math.round(Math.atan2(py - 0.5, px - 0.5) * 180 / Math.PI + 180)}deg`);
+        wake();
       });
       el.addEventListener("pointerleave", () => {
-        el.style.transform = "rotateX(0deg) rotateY(0deg)";
+        tgtRx = 0; tgtRy = 0; tgtMx = 50; tgtMy = 50;
+        wake();
       });
     }
 
@@ -3784,7 +4449,7 @@
                 <div class="back-tap-hint">TAP TO REVEAL</div>
               </div>
               <div class="card-face card-front">
-                ${buildWGCardInner(it.card, it.edition, it.isNew)}
+                ${buildWGCardInner(it.card, it.edition, it.isNew, { misprint: it.misprint || !!(state.misprints && state.misprints[it.card.id]) })}
               </div>
             </div>
           </div>
@@ -3834,8 +4499,9 @@
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const rank = RARITY_RANK[it.card.rarity] || 1;
-      spawnBurst(cx, cy, col.hex, rank >= 5 ? 48 : rank >= 3 ? 24 : 12, rank >= 4);
-      if (rank >= 5) {
+      const isEx = !it.card.isUtility && (it.card.popVal >= 100 || it.card.decVal >= 100 || it.card.rmxVal >= 100);
+      spawnTieredBurst(cx, cy, col.hex, it.card.rarity, isEx);
+      if (rank >= 5 || isEx) {
         flashScreen(col.rgba);
         triggerShake();
       }
@@ -3987,6 +4653,37 @@
       if (giftBtn) {
         giftBtn.textContent = t.giftBtn;
         giftBtn.classList.toggle("hidden", !inspectedCard || !!inspectedCard.isUtility);
+      }
+      const zh = state.lang === "zh";
+      const gradeBtn = document.getElementById("btn-inspect-grade");
+      if (gradeBtn) {
+        if (!inspectedCard || inspectedCard.isUtility || !(state.owned[inspectedCard.id] > 0)) {
+          gradeBtn.classList.add("hidden");
+        } else {
+          gradeBtn.classList.remove("hidden");
+          const g = (state.grades && state.grades[inspectedCard.id]) || 0;
+          if (g >= 10) {
+            gradeBtn.textContent = "🏆 GEM MINT 10";
+            gradeBtn.disabled = true;
+          } else {
+            gradeBtn.disabled = false;
+            gradeBtn.textContent = g >= 7
+              ? (zh ? `🏛️ 重评 PSA ${g}→10 (20碎片)` : `🏛️ Re-Grade ${g}→10 (20)`)
+              : (zh ? "🏛️ 送去评级 (20碎片)" : "🏛️ Grade (20 Shards)");
+          }
+        }
+      }
+      const vaultBtn = document.getElementById("btn-inspect-vault");
+      if (vaultBtn) {
+        if (!inspectedCard || inspectedCard.isUtility || !(state.owned[inspectedCard.id] > 0)) {
+          vaultBtn.classList.add("hidden");
+        } else {
+          vaultBtn.classList.remove("hidden");
+          const pinned = (state.vaultSlots || []).includes(inspectedCard.id);
+          vaultBtn.textContent = pinned
+            ? (zh ? "🖼️ 移出展柜" : "🖼️ Unpin Vault")
+            : (zh ? "🖼️ 放入展柜" : "🖼️ Pin to Vault");
+        }
       }
     }
 
@@ -4212,7 +4909,8 @@
       { id: "dex_5", zh: ["图鉴半壁", "收集 5 张不同的模因卡"], en: ["Halfway Archivist", "Collect 5 unique meme cards"], rewardZh: "碎片 +100", rewardEn: "+100 Shards", check: () => Object.keys(state.owned).length >= 5, grant: () => { state.shards += 100; } },
       { id: "daily_3", zh: ["补给达人", "累计领取 3 次滚动/周额度"], en: ["Quota Pro", "Claim recharge quota 3 times"], rewardZh: "怀旧包 +1", rewardEn: "+1 Retro Pack", check: () => (state.quotaClaims || 0) >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 1; } },
       { id: "set_1", zh: ["策展新人", "完成任意 1 套主题收集册"], en: ["Curator I", "Complete 1 Themed Collection Set"], rewardZh: "基础包 +2 · 100 XP", rewardEn: "+2 Basic · 100 XP", check: () => countCompletedSets() >= 1, grant: () => { state.packs.basic += 2; state.bonusXp = (state.bonusXp || 0) + 100; } },
-      { id: "set_3", zh: ["博物馆馆长", "完成 3 套主题收集册"], en: ["Museum Director", "Complete 3 Themed Collection Sets"], rewardZh: "怀旧包 +2 · 200 XP", rewardEn: "+2 Retro · 200 XP", check: () => countCompletedSets() >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 200; } }
+      { id: "set_3", zh: ["博物馆馆长", "完成 3 套主题收集册"], en: ["Museum Director", "Complete 3 Themed Collection Sets"], rewardZh: "怀旧包 +2 · 200 XP", rewardEn: "+2 Retro · 200 XP", check: () => countCompletedSets() >= 3, grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 200; } },
+      { id: "psa_10", zh: ["完美品相 · GEM MINT 10", "在评级实验室评出任意 1 张 GRADE 10 卡牌"], en: ["Gem Mint 10", "Grade any card to PSA GRADE 10 · GEM MINT"], rewardZh: "怀旧包 +2 · 150 XP", rewardEn: "+2 Retro · 150 XP", check: () => Object.values(state.grades || {}).some(g => g >= 10), grant: () => { state.packs.retro = (state.packs.retro || 0) + 2; state.bonusXp = (state.bonusXp || 0) + 150; } }
     ];
 
     function hasClaimableTrophy() {
@@ -4353,11 +5051,15 @@
       const zhD = state.lang === "zh";
       document.getElementById("dex-sub-cards").textContent = zhD ? "🃏 卡牌图鉴" : "🃏 Cards";
       document.getElementById("dex-sub-sets").textContent = zhD ? `📚 主题收集册 (${countCompletedSets()}/${THEMED_SETS.length})` : `📚 Sets (${countCompletedSets()}/${THEMED_SETS.length})`;
+      document.getElementById("dex-sub-vault").textContent = zhD ? `🖼️ 9格展柜 (${(state.vaultSlots || []).length}/9)` : `🖼️ Vault (${(state.vaultSlots || []).length}/9)`;
       document.getElementById("dex-sub-cards").classList.toggle("active", dexSubTab === "cards");
       document.getElementById("dex-sub-sets").classList.toggle("active", dexSubTab === "sets");
+      document.getElementById("dex-sub-vault").classList.toggle("active", dexSubTab === "vault");
       document.getElementById("dex-cards-wrap").classList.toggle("hidden", dexSubTab !== "cards");
       document.getElementById("dex-sets-wrap").classList.toggle("hidden", dexSubTab !== "sets");
+      document.getElementById("dex-vault-wrap").classList.toggle("hidden", dexSubTab !== "vault");
       if (dexSubTab === "sets") renderDexSets();
+      if (dexSubTab === "vault") renderDexVault();
       const allOwned = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
       document.getElementById("dex-stats").textContent = `${allOwned.length} / ${CARDS.length}`;
       const pBars = document.getElementById("dex-pool-bars");
@@ -4856,6 +5558,17 @@
       document.getElementById("btn-multi-open").textContent = t.multiOpen;
       document.getElementById("btn-go-recycle").textContent = t.goRecycle;
       document.getElementById("inspect-close").textContent = t.closeInspect;
+      const sigToggleBtn = document.getElementById("btn-sig-toggle");
+      const sigClearBtn = document.getElementById("btn-sig-clear");
+      const sigBadgeEl = document.getElementById("sig-badge");
+      if (sigToggleBtn) {
+        const isDrawing = sigToggleBtn.classList.contains("sig-active");
+        sigToggleBtn.textContent = state.lang === "zh"
+          ? (isDrawing ? "✦ 完成画符" : "✍️ 玄学画符")
+          : (isDrawing ? "✦ Done Rune" : "✍️ Lucky Rune");
+      }
+      if (sigClearBtn) sigClearBtn.textContent = state.lang === "zh" ? "↺ 重画" : "↺ Clear";
+      if (sigBadgeEl) sigBadgeEl.textContent = state.lang === "zh" ? "✦ 欧气符已加持" : "✦ Lucky Rune Charged";
 
       document.getElementById("btn-multi-open").classList.toggle("hidden", !(state.unlocks.multi && cnt >= 5));
       document.getElementById("btn-go-recycle").classList.toggle("hidden", !(state.unlocks.recycle && cnt === 0 && state.emptyPacks >= 10));
@@ -4995,6 +5708,7 @@
     document.getElementById("dex-search").addEventListener("input", () => renderDex());
     document.getElementById("dex-sub-cards").addEventListener("click", () => { dexSubTab = "cards"; renderDex(); });
     document.getElementById("dex-sub-sets").addEventListener("click", () => { dexSubTab = "sets"; renderDex(); });
+    document.getElementById("dex-sub-vault").addEventListener("click", () => { dexSubTab = "vault"; renderDex(); });
     document.addEventListener("click", (e) => {
       const sealEl = e.target.closest && e.target.closest(".wax-seal");
       if (sealEl) {
@@ -5355,9 +6069,558 @@
       cardEl.style.setProperty("--holo", "1");
     });
 
+
+    /* ============================================================
+       v3.4 SWISS PSA GRADING LAB + 9-SLOT VAULT + D1 SHAREABLE LINK
+       ============================================================ */
+    const GRADE_COST = 20;
+    let gradingBusy = false;
+
+    function rollPSAGrade(card, edition) {
+      const isEx = card.popVal >= 100 || card.decVal >= 100 || card.rmxVal >= 100;
+      const rareCoat = ["holo", "poly", "neg"].includes(edition);
+      const tenChance = 15 + (isEx ? 5 : 0) + (rareCoat ? 5 : 0);
+      const r = Math.random() * 100;
+      if (r < tenChance) return 10;
+      if (r < tenChance + 30) return 9;
+      if (r < tenChance + 63) return 8;
+      return 7;
+    }
+
+    document.getElementById("btn-inspect-grade").addEventListener("click", () => {
+      if (gradingBusy || !inspectedCard || inspectedCard.isUtility) return;
+      const zh = state.lang === "zh";
+      const curGrade = (state.grades && state.grades[inspectedCard.id]) || 0;
+      if (curGrade >= 10) return;
+      if ((state.shards || 0) < GRADE_COST) {
+        showToast(zh ? `碎片不足！送去评级需要 ${GRADE_COST} 碎片（当前 ${state.shards || 0}）` : `Need ${GRADE_COST} Shards to grade (you have ${state.shards || 0})`);
+        return;
+      }
+      gradingBusy = true;
+      state.shards -= GRADE_COST;
+      const scene = document.getElementById("inspect-scene");
+      scene.classList.remove("show-back");
+      const beam = document.getElementById("inspect-laser-beam");
+      if (beam) {
+        beam.classList.remove("scanning");
+        void beam.offsetWidth;
+        beam.classList.add("scanning");
+      }
+      playLaserScan();
+      const btn = document.getElementById("btn-inspect-grade");
+      btn.disabled = true;
+      btn.textContent = zh ? "🔬 激光扫描定级中..." : "🔬 Laser Grading...";
+
+      setTimeout(() => {
+        const rolled = rollPSAGrade(inspectedCard, inspectedEdition);
+        const finalGrade = Math.max(curGrade, rolled);
+        const firstTen = finalGrade === 10 && curGrade < 10;
+        state.grades = state.grades || {};
+        state.grades[inspectedCard.id] = finalGrade;
+        if (firstTen) state.bonusXp = (state.bonusXp || 0) + 40;
+        saveState();
+        syncUI();
+
+        const slot = document.getElementById("inspect-card-slot");
+        slot.innerHTML = buildWGCardInner(inspectedCard, inspectedEdition, false);
+        const cEl = slot.querySelector(".wg-card");
+        if (cEl) bindCardTilt(cEl);
+
+        playCardFlip(finalGrade === 10 ? "UR" : finalGrade === 9 ? "SSR" : "SR");
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.42, finalGrade === 10 ? "#FF4D00" : "#60A5FA", finalGrade === 10 ? 58 : 28, finalGrade >= 9);
+        if (finalGrade === 10) triggerShake();
+        trackEvent("card_grade", { card: inspectedCard.id, rolled, best: finalGrade });
+
+        const msg = finalGrade === 10
+          ? (zh ? "🏆 鉴定完成：PSA GRADE 10 · GEM MINT！（+40 XP）" : "🏆 PSA GRADE 10 · GEM MINT! (+40 XP)")
+          : (zh ? `🏛️ 鉴定完成：PSA GRADE ${rolled}（当前最高 ${finalGrade}）` : `🏛️ Graded PSA ${rolled} (Best: ${finalGrade})`);
+        showToast(msg);
+        gradingBusy = false;
+        updateInspectButtons();
+        if (currentView === "dex") renderDex();
+      }, 520);
+    });
+
+    document.getElementById("btn-inspect-vault").addEventListener("click", () => {
+      if (!inspectedCard || inspectedCard.isUtility) return;
+      const zh = state.lang === "zh";
+      state.vaultSlots = Array.isArray(state.vaultSlots) ? state.vaultSlots : [];
+      const idx = state.vaultSlots.indexOf(inspectedCard.id);
+      if (idx >= 0) {
+        state.vaultSlots.splice(idx, 1);
+        showToast(zh ? "已从 9 格展柜移出" : "Removed from 9-Slot Vault");
+      } else {
+        if (state.vaultSlots.length >= 9) {
+          showToast(zh ? "9 格展柜已满！请先在图鉴 → 9格展柜中移除一张" : "9-Slot Vault is full! Remove a card first");
+          return;
+        }
+        state.vaultSlots.push(inspectedCard.id);
+        showToast(zh ? `🖼️ 已磁吸装裱进 9 格展柜 (${state.vaultSlots.length}/9)` : `🖼️ Pinned to Vault (${state.vaultSlots.length}/9)`);
+      }
+      saveState();
+      updateInspectButtons();
+      if (currentView === "dex") renderDex();
+    });
+
+    function openVaultPicker() {
+      const zh = state.lang === "zh";
+      document.getElementById("vault-picker-title").textContent = zh ? "🖼️ 选择镇馆藏品" : "🖼️ Pick a Card for Your Vault";
+      document.getElementById("vault-picker-desc").textContent = zh
+        ? "点击任意已拥有的卡牌装裱进 9 格展柜（按综合分从高到低排列）。"
+        : "Tap any owned card to pin into your 9-slot showcase.";
+      const pinnedSet = new Set(state.vaultSlots || []);
+      const cands = CARDS
+        .filter(c => (state.owned[c.id] || 0) > 0 && !pinnedSet.has(c.id))
+        .sort((a, b) => ((state.grades[b.id] || 0) * 50 + cardTotalScore(b)) - ((state.grades[a.id] || 0) * 50 + cardTotalScore(a)));
+      const grid = document.getElementById("vault-picker-grid");
+      if (!cands.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);padding:16px 0;text-align:center;">${zh ? "没有更多可装裱的已拥有卡牌了，快去拆包吧！" : "No more owned cards available—rip more packs!"}</div>`;
+      } else {
+        grid.innerHTML = cands.map(c => {
+          const g = (state.grades && state.grades[c.id]) || 0;
+          const ed = state.bestEditions[c.id] || "none";
+          return `<button type="button" class="picker-item" data-pick-cid="${c.id}">
+            <div style="font-size:12.5px;font-weight:700;color:var(--ink);">${c.rarity} · ${c.name[state.lang]}</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">
+              ${g >= 7 ? `PSA ${g} · ` : ""}${ed !== "none" ? ed.toUpperCase() + " · " : ""}${c.year}
+            </div>
+          </button>`;
+        }).join("");
+        grid.querySelectorAll("[data-pick-cid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-pick-cid");
+            state.vaultSlots = state.vaultSlots || [];
+            if (state.vaultSlots.length < 9 && !state.vaultSlots.includes(cid)) {
+              state.vaultSlots.push(cid);
+              saveState();
+              document.getElementById("vault-picker-modal").classList.remove("open");
+              renderDex();
+            }
+          });
+        });
+      }
+      document.getElementById("vault-picker-modal").classList.add("open");
+    }
+
+    document.getElementById("vault-picker-close").addEventListener("click", () => document.getElementById("vault-picker-modal").classList.remove("open"));
+    document.getElementById("vault-picker-modal").addEventListener("click", (e) => { if (e.target.id === "vault-picker-modal") e.target.classList.remove("open"); });
+
+    function exportVaultPoster() {
+      const zh = state.lang === "zh";
+      const slots = (state.vaultSlots || []).map(id => CARDS.find(c => c.id === id)).filter(Boolean);
+      if (!slots.length) {
+        showToast(zh ? "请先至少装裱 1 张卡牌到 9 格展柜！" : "Pin at least 1 card to your vault first!");
+        return;
+      }
+      const cv = document.createElement("canvas");
+      cv.width = 1080; cv.height = 1380;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#F3F2EE";
+      ctx.fillRect(0, 0, 1080, 1380);
+      // Swiss drafting grid
+      ctx.strokeStyle = "rgba(20,20,22,0.06)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1080; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1380); ctx.stroke(); }
+      for (let y = 0; y < 1380; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+      ctx.fillStyle = "#FF4D00";
+      ctx.fillRect(48, 44, 984, 8);
+      ctx.fillStyle = "#141416";
+      ctx.font = "900 42px Georgia, serif";
+      ctx.fillText(state.vaultTitle || (zh ? "我的 MEMEGACHA 镇馆展柜" : "MY MEMEGACHA MUSEUM VAULT"), 48, 112);
+      ctx.font = "700 18px monospace";
+      ctx.fillStyle = "#68665E";
+      ctx.fillText(`SWISS MAGNETIC ARCHIVE · ${slots.length} / 9 SPECIMENS`, 48, 146);
+
+      const cw = 304, ch = 368, gap = 28, ox = 56, oy = 182;
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const x = ox + col * (cw + gap), y = oy + row * (ch + gap);
+        const c = slots[i];
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(x, y, cw, ch);
+        ctx.strokeStyle = c ? (RARITY_COLORS[c.rarity]?.hex || "#141416") : "rgba(20,20,22,0.18)";
+        ctx.lineWidth = c ? 4 : 2;
+        ctx.strokeRect(x, y, cw, ch);
+        if (!c) {
+          ctx.fillStyle = "#9A968C"; ctx.font = "700 18px monospace"; ctx.textAlign = "center";
+          ctx.fillText(`SLOT 0${i + 1}`, x + cw / 2, y + ch / 2);
+          ctx.textAlign = "left";
+          continue;
+        }
+        const g = (state.grades && state.grades[c.id]) || 0;
+        if (g >= 7) {
+          ctx.fillStyle = g === 10 ? "#FF4D00" : "#141416";
+          ctx.fillRect(x + 10, y + 10, cw - 20, 26);
+          ctx.fillStyle = "#FFFFFF"; ctx.font = "800 13px monospace";
+          ctx.fillText(`PSA · ${g === 10 ? "GEM MINT 10" : "GRADE " + g}`, x + 18, y + 28);
+        }
+        ctx.fillStyle = "#141416"; ctx.font = "800 20px Georgia, serif";
+        ctx.fillText(`${c.rarity} · ${c.name[state.lang].slice(0, 11)}`, x + 14, y + (g >= 7 ? 62 : 42));
+        // Try grabbing already-loaded img from DOM
+        const domImg = document.querySelector(`#dex-vault-wrap [data-cid="${c.id}"] img`);
+        const imgY = y + (g >= 7 ? 74 : 56);
+        ctx.fillStyle = "#EAE8E1";
+        ctx.fillRect(x + 14, imgY, cw - 28, 178);
+        if (domImg && domImg.complete && domImg.naturalWidth > 0) {
+          const iw = domImg.naturalWidth, ih = domImg.naturalHeight;
+          const sc = Math.max((cw - 28) / iw, 178 / ih);
+          ctx.save();
+          ctx.beginPath(); ctx.rect(x + 14, imgY, cw - 28, 178); ctx.clip();
+          ctx.drawImage(domImg, x + 14 + (cw - 28 - iw * sc) / 2, imgY + (178 - ih * sc) / 2, iw * sc, ih * sc);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#68665E"; ctx.font = "900 44px Georgia, serif"; ctx.textAlign = "center";
+          ctx.fillText(c.watermark || "M", x + cw / 2, imgY + 104);
+          ctx.textAlign = "left";
+        }
+        ctx.fillStyle = "#68665E"; ctx.font = "700 14px monospace";
+        const ed = state.bestEditions[c.id] || "none";
+        const mp = state.misprints && state.misprints[c.id] ? " · MISPRINT" : "";
+        ctx.fillText(`${c.year} · ${ed.toUpperCase()}${mp}`, x + 14, y + ch - 24);
+      }
+
+      const a = document.createElement("a");
+      a.download = "memegacha-9slot-vault.png";
+      a.href = cv.toDataURL("image/png");
+      a.click();
+      trackEvent("vault_poster_export", { count: slots.length });
+      showToast(zh ? "📸 已生成并下载 9 格镇馆展柜海报 PNG！" : "📸 9-Slot Vault Poster PNG downloaded!");
+    }
+
+    function renderDexVault() {
+      const zh = state.lang === "zh";
+      const wrap = document.getElementById("dex-vault-wrap");
+      state.vaultSlots = (state.vaultSlots || []).filter(id => (state.owned[id] || 0) > 0).slice(0, 9);
+      const titleVal = state.vaultTitle || (zh ? "我的镇馆模因展柜" : "My MEMEGACHA Vault");
+
+      const cellsHTML = Array.from({ length: 9 }, (_, i) => {
+        const cid = state.vaultSlots[i];
+        const card = cid ? CARDS.find(x => x.id === cid) : null;
+        if (!card) {
+          return `<div class="vault-cell">
+            <button type="button" class="vault-empty" data-vadd="${i}">
+              <span style="font-size:26px;font-weight:300;">＋</span>
+              <strong style="font-family:var(--font-mono);font-size:11px;">SLOT 0${i + 1}</strong>
+              <span style="font-size:11.5px;">${zh ? "点击挑选镇馆卡" : "Tap to pin a card"}</span>
+            </button>
+          </div>`;
+        }
+        return `<div class="vault-cell">
+          <button type="button" class="vault-rm-btn" data-vrm="${card.id}" title="${zh ? "移出展柜" : "Remove"}">✕</button>
+          <div class="dex-slot" data-cid="${card.id}">
+            ${buildWGCardInner(card, state.bestEditions[card.id] || "none", false)}
+          </div>
+        </div>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="vault-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:220px;">
+            <input type="text" id="vault-title-input" class="dex-sort" maxlength="32" value="${escHTML(titleVal)}" style="flex:1;min-width:170px;cursor:text;" />
+            <span class="badge">${state.vaultSlots.length} / 9</span>
+          </div>
+          <div class="btn-row" style="gap:7px;">
+            <button type="button" class="btn btn-ghost" id="btn-vault-autofill" style="padding:7px 12px;font-size:12px;">⚡ ${zh ? "自动填满最强9张" : "Auto-Fill Top 9"}</button>
+            <button type="button" class="btn btn-ghost" id="btn-vault-png" style="padding:7px 12px;font-size:12px;">📸 ${zh ? "导出9格海报" : "Export 3×3 PNG"}</button>
+            <button type="button" class="btn btn-gold" id="btn-vault-share" style="padding:7px 14px;font-size:12px;">🔗 ${zh ? "生成分享展馆链接" : "Share Vault Link"}</button>
+          </div>
+        </div>
+        <div class="vault-grid">${cellsHTML}</div>
+      `;
+
+      document.getElementById("vault-title-input").addEventListener("input", (e) => {
+        state.vaultTitle = e.target.value;
+        saveState();
+      });
+      document.getElementById("btn-vault-autofill").addEventListener("click", () => {
+        const top9 = CARDS
+          .filter(c => (state.owned[c.id] || 0) > 0)
+          .sort((a, b) => ((state.grades[b.id] || 0) * 50 + (RARITY_RANK[b.rarity] || 1) * 40 + cardTotalScore(b)) - ((state.grades[a.id] || 0) * 50 + (RARITY_RANK[a.rarity] || 1) * 40 + cardTotalScore(a)))
+          .slice(0, 9)
+          .map(c => c.id);
+        state.vaultSlots = top9;
+        saveState();
+        renderDex();
+        showToast(zh ? `⚡ 已自动装裱综合最强 ${top9.length} 张镇馆卡！` : `⚡ Auto-pinned top ${top9.length} cards!`);
+      });
+      document.getElementById("btn-vault-png").addEventListener("click", exportVaultPoster);
+      document.getElementById("btn-vault-share").addEventListener("click", async () => {
+        if (!state.vaultSlots.length) {
+          showToast(zh ? "展柜是空的！先点「自动填满最强9张」或挑选卡牌吧" : "Pin at least 1 card first!");
+          return;
+        }
+        const btn = document.getElementById("btn-vault-share");
+        btn.disabled = true;
+        try {
+          const payload = {
+            title: (state.vaultTitle || (zh ? "我的镇馆模因展柜" : "My MEMEGACHA Vault")).slice(0, 36),
+            slots: state.vaultSlots.map(id => ({
+              id,
+              edition: state.bestEditions[id] || "none",
+              grade: (state.grades && state.grades[id]) || 0,
+              misprint: !!(state.misprints && state.misprints[id])
+            }))
+          };
+          const res = await fetch("/api/vault", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.id) {
+            showToast(zh ? "当前为离线模式，线上版支持一键生成可分享展馆短链" : "Online mode required to create shareable vault links");
+            return;
+          }
+          const shareUrl = `${location.origin}${location.pathname}?vault=${data.id}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).catch(() => {});
+          }
+          trackEvent("vault_share_create", { vaultId: data.id, count: state.vaultSlots.length });
+          showToast(zh ? `🔗 已生成并复制展馆短链：?vault=${data.id}` : `🔗 Vault link copied: ?vault=${data.id}`);
+        } catch (e) {
+          showToast(zh ? "网络异常或离线模式，无法生成展馆短链" : "Network error creating vault link");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      wrap.querySelectorAll("[data-vadd]").forEach(btn => btn.addEventListener("click", openVaultPicker));
+      wrap.querySelectorAll("[data-vrm]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const rid = btn.getAttribute("data-vrm");
+          state.vaultSlots = (state.vaultSlots || []).filter(x => x !== rid);
+          saveState();
+          renderDex();
+        });
+      });
+      wrap.querySelectorAll(".dex-slot").forEach(slot => {
+        const cid = slot.getAttribute("data-cid");
+        const c = CARDS.find(x => x.id === cid);
+        const cardEl = slot.querySelector(".wg-card");
+        if (cardEl) bindCardTilt(cardEl);
+        slot.addEventListener("click", () => { if (c) openInspect(c, state.bestEditions[c.id] || "none"); });
+      });
+    }
+
+    /* Friend Shared Vault Viewer (?vault=XXXXXX) */
+    let activeFriendVaultId = "";
+    function closeFriendVaultModal() {
+      document.getElementById("friend-vault-modal").classList.remove("open");
+      try {
+        const u = new URL(location.href);
+        if (u.searchParams.has("vault")) {
+          u.searchParams.delete("vault");
+          history.replaceState({}, "", u.pathname + (u.search || ""));
+        }
+      } catch (e) {}
+    }
+    document.getElementById("friend-vault-close").addEventListener("click", closeFriendVaultModal);
+    document.getElementById("btn-fv-play").addEventListener("click", closeFriendVaultModal);
+    document.getElementById("friend-vault-modal").addEventListener("click", (e) => { if (e.target.id === "friend-vault-modal") closeFriendVaultModal(); });
+
+    document.getElementById("btn-fv-like").addEventListener("click", async () => {
+      if (!activeFriendVaultId) return;
+      const zh = state.lang === "zh";
+      const k = "memegacha_fv_liked_v1";
+      const liked = (() => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } })();
+      if (liked[activeFriendVaultId]) {
+        showToast(zh ? "你已经给这座展馆点过认证啦！" : "You already endorsed this vault!");
+        return;
+      }
+      try {
+        const res = await fetch("/api/vault", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: activeFriendVaultId })
+        });
+        const d = await res.json();
+        if (res.ok && d.ok) {
+          liked[activeFriendVaultId] = true;
+          try { localStorage.setItem(k, JSON.stringify(liked)); } catch (e) {}
+          document.getElementById("btn-fv-like").textContent = zh ? `🔥 已认证 (${d.likes})` : `🔥 Endorsed (${d.likes})`;
+          spawnBurst(window.innerWidth / 2, window.innerHeight * 0.35, "#FF4D00", 36, true);
+          trackEvent("vault_like", { vaultId: activeFriendVaultId });
+        }
+      } catch (e) {}
+    });
+
+    async function checkIncomingVaultParam() {
+      try {
+        const vid = (new URLSearchParams(location.search).get("vault") || "").trim().toUpperCase();
+        if (!/^[A-Z0-9]{6}$/.test(vid)) return;
+        const res = await fetch(`/api/vault?id=${encodeURIComponent(vid)}`);
+        const data = await res.json();
+        if (!res.ok || !data.ok || !Array.isArray(data.slots)) return;
+        activeFriendVaultId = data.id;
+        const zh = state.lang === "zh";
+        document.getElementById("fv-id-badge").textContent = `VAULT · ${data.id}`;
+        document.getElementById("fv-title").textContent = `🏛️ ${data.title || (zh ? "好友镇馆展柜" : "Friend's Vault")}`;
+        document.getElementById("btn-fv-like").textContent = zh ? `🔥 馆藏认证 (${data.likes || 0})` : `🔥 Endorse (${data.likes || 0})`;
+        document.getElementById("btn-fv-play").textContent = zh ? "⚡ 我也来撕 3 包" : "⚡ Rip 3 Free Packs";
+        const grid = document.getElementById("fv-grid");
+        grid.innerHTML = data.slots.map(s => {
+          const card = CARDS.find(x => x.id === s.id);
+          if (!card) return "";
+          return `<div class="dex-slot" data-fvcid="${card.id}">
+            ${buildWGCardInner(card, s.edition || "none", false, { grade: s.grade || 0, misprint: !!s.misprint })}
+          </div>`;
+        }).join("");
+        grid.querySelectorAll(".wg-card").forEach(el => bindCardTilt(el));
+        document.getElementById("friend-vault-modal").classList.add("open");
+        trackEvent("vault_view", { vaultId: data.id });
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       v4.0 PRE-TEAR LUCKY SIGNATURE PAD (玄学画符 / 签名板)
+       ============================================================ */
+    let sigPoints = [];
+    let sigModeActive = false;
+    let sigClearCanvasFn = null;
+
+    function playSigChime(step) {
+      try {
+        if (state.muted) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+        const freq = notes[step % notes.length];
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+      } catch (e) {}
+    }
+
+    function consumeSigPadForBurst(hex) {
+      if (sigPoints.length > 0) {
+        spawnSigBurst(sigPoints, hex);
+      }
+      if (sigClearCanvasFn) sigClearCanvasFn();
+    }
+
+    function initSigPad() {
+      const pad = document.getElementById("sig-pad");
+      const btnToggle = document.getElementById("btn-sig-toggle");
+      const btnClear = document.getElementById("btn-sig-clear");
+      const badge = document.getElementById("sig-badge");
+      if (!pad || !btnToggle) return;
+      const ctx = pad.getContext("2d");
+      let drawing = false;
+      let lastX = 0, lastY = 0, chimeStep = 0, lastChimeAt = 0;
+
+      function resizePad() {
+        const r = pad.getBoundingClientRect();
+        if (r.width < 10 || r.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nw = Math.round(r.width * dpr);
+        const nh = Math.round(r.height * dpr);
+        if (pad.width !== nw || pad.height !== nh) {
+          pad.width = nw; pad.height = nh;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      }
+
+      function clearPad() {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, pad.width, pad.height);
+        sigPoints = [];
+        glPack.sigBoost = 0;
+        sigModeActive = false;
+        pad.classList.add("hidden");
+        pad.classList.remove("sig-passive");
+        btnToggle.classList.remove("sig-active");
+        if (btnClear) btnClear.classList.add("hidden");
+        if (badge) badge.classList.add("hidden");
+        syncUI();
+      }
+      sigClearCanvasFn = clearPad;
+
+      btnToggle.addEventListener("click", () => {
+        if (!sigModeActive) {
+          sigModeActive = true;
+          pad.classList.remove("hidden", "sig-passive");
+          btnToggle.classList.add("sig-active");
+          requestAnimationFrame(resizePad);
+        } else {
+          sigModeActive = false;
+          btnToggle.classList.remove("sig-active");
+          if (sigPoints.length > 0) {
+            pad.classList.add("sig-passive");
+          } else {
+            pad.classList.add("hidden");
+          }
+        }
+        syncUI();
+      });
+
+      if (btnClear) btnClear.addEventListener("click", clearPad);
+
+      function strokeColor() {
+        return state.theme === "swiss-tech" ? "#FF4D00" : "#FDE047";
+      }
+
+      pad.addEventListener("pointerdown", (e) => {
+        if (!sigModeActive) return;
+        e.stopPropagation();
+        resizePad();
+        drawing = true;
+        const r = pad.getBoundingClientRect();
+        lastX = e.clientX - r.left;
+        lastY = e.clientY - r.top;
+        pad.setPointerCapture(e.pointerId);
+        sigPoints.push({ x: e.clientX, y: e.clientY });
+        playSigChime(chimeStep++);
+      });
+
+      pad.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        e.stopPropagation();
+        const r = pad.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = strokeColor();
+        ctx.shadowColor = strokeColor();
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+        lastX = x; lastY = y;
+        sigPoints.push({ x: e.clientX, y: e.clientY });
+        glPack.sigBoost = Math.min(1, sigPoints.length / 26);
+        if (badge && sigPoints.length >= 4) badge.classList.remove("hidden");
+        if (btnClear && sigPoints.length >= 2) btnClear.classList.remove("hidden");
+        const now = performance.now();
+        if (now - lastChimeAt > 95) { lastChimeAt = now; playSigChime(chimeStep++); }
+      });
+
+      function endDraw() { drawing = false; }
+      pad.addEventListener("pointerup", endDraw);
+      pad.addEventListener("pointercancel", endDraw);
+    }
+
     syncUI();
     initWebGLPack();
+    initSigPad();
     fetchGlobalStats();
+    checkIncomingVaultParam();
   </script>
 </body>
 </html>
